@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đền Dâu & Đền Quán Cháo – Di Sản Văn Hóa Ninh Bình</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Thanh điều hướng cố định -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
+        <div>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+        </div>
+      </a>
+
+      <!-- Menu trên máy tính -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+        <div class="relative group">
+          <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
+            Địa danh Văn hóa
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
+            <ul id="nav-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-stone-100"></ul>
+          </div>
+        </div>
+        <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
+          Bản đồ & Chỉ đường
+        </a>
+      </nav>
+
+      <!-- Nút mở menu trên điện thoại -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ngăn kéo Menu trên điện thoại -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
+      <div class="flex flex-col gap-1">
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ & chỉ đường</a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+    <!-- Đường dẫn điều hướng (Breadcrumb) -->
+    <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <span>/</span>
+      <span class="text-amber-800 font-medium">Tín ngưỡng Dân gian</span>
+      <span>/</span>
+      <span class="text-stone-800 font-semibold">Đền Dâu & Đền Quán Cháo</span>
+    </nav>
+
+    <!-- Tiêu đề bài viết -->
+    <header class="mb-6">
+      <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+        Địa danh số 10 • Tín ngưỡng Dân gian
+      </span>
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
+        Đền Dâu & Đền Quán Cháo
+      </h1>
+      <p class="text-lg text-stone-600 leading-relaxed">Điểm sáng tín ngưỡng thờ Mẫu Tam Phủ và huyền tích hào khí Tây Sơn</p>
+    </header>
+
+    <!-- Khung ảnh minh họa chính -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+      <img src="../images/10-den-dau-quan-chao.jpg"
+           alt="Đền Dâu & Đền Quán Cháo"
+           class="w-full max-h-[480px] object-cover"
+           onerror="handlePublicFallbackImage(this, 'Đền Dâu & Đền Quán Cháo')">
+    </figure>
+
+    <!-- Bảng thông tin nhanh di tích -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
+        <p class="text-sm text-stone-800 font-medium">Phường Nam Sơn và phường Tây Sơn, Tam Điệp, Ninh Bình</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
+        <p class="text-sm text-stone-800 font-medium">Di tích Lịch sử – Văn hóa cấp Tỉnh / Trung tâm Tín ngưỡng thờ Mẫu Tam Phủ</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
+        <p class="text-sm text-stone-800 font-medium">Rằm tháng Giêng đến mùng 3 tháng 3 Âm lịch (Tiệc Mẫu Liễu Hạnh)</p>
+      </div>
+    </div>
+
+    <!-- Nội dung chi tiết bài viết -->
+    <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
+        1. Bối cảnh lịch sử và nguồn gốc hình thành
+      </h2>
+      <p>Cụm di tích Đền Dâu (tên chữ là 'Tang Dã Linh Từ' – Đền thiêng nương Dâu) và Đền Quán Cháo (tên chữ là 'Chúc Sơn Tiên Từ' – Đền Tiên núi Cháo) cách nhau khoảng 1 km dưới chân dãy núi Tam Điệp hùng vĩ. Cả hai ngôi đền đều thờ Thánh Mẫu Liễu Hạnh – một trong 'Tứ bất tử' của dân tộc. Vào mùa xuân năm Kỷ Dậu (1789), trên đường hành quân thần tốc ra Thăng Long đại phá 29 vạn quân Thanh, vua Quang Trung – Nguyễn Huệ dừng quân tại phòng tuyến Tam Điệp – Biện Sơn và được Thánh Mẫu hiển linh dâng cháo thuốc cứu quân sĩ vượt qua lam sơn chướng khí.</p>
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+      </h2>
+      <p>Hai ngôi đền mang đậm phong cách kiến trúc tín ngưỡng Tứ Phủ truyền thống:</p>
+      <p>Đền Quán Cháo: Đóng vai trò là 'đền trình' nằm sát Quốc lộ 1A dưới chân đèo Ba Dội, có không gian ấm cúng, cổ kính thờ Mẫu Liễu Hạnh cùng các giá đồng Tứ Phủ.</p>
+      <p>Đền Dâu: Quy mô bề thế gồm ba cung (Đệ Tam, Đệ Nhị và Đệ Nhất/Cung Cấm) với hệ thống cột gỗ lim sơn son thếp vàng và các cột đá xanh nguyên khối chạm khắc hoa văn tinh xảo. Trong Cung Cấm đặt ba pho tượng Tam Tòa Thánh Mẫu tạc từ thời Nguyễn.</p>
+
+      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2.jpg trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+        <img src="../images/10-den-dau-quan-chao-2.jpg"
+             alt="Cảnh quan Đền Dâu & Đền Quán Cháo"
+             class="w-full max-h-[420px] object-cover"
+             onerror="this.closest('figure').style.display='none'">
+      </figure>
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        3. Giá trị văn hóa – tâm linh tiêu biểu
+      </h2>
+      <p>Cụm di tích Đền Dâu – Đền Quán Cháo là nơi bảo tồn sống động Di sản văn hóa phi vật thể đại diện của nhân loại – Thực hành Tín ngưỡng thờ Mẫu Tam Phủ của người Việt (nghi lễ chầu văn, hầu đồng), đồng thời ghi dấu trang sử vàng chống ngoại xâm của người anh hùng áo vải Quang Trung.</p>
+    </article>
+
+    <!-- Khối Bản đồ & Chỉ đường Google Maps -->
+    <section id="google-map-section"
+             data-map-query="Đền Dâu, Nam Sơn, Tam Điệp, Ninh Bình"
+             data-place-title="Đền Dâu & Đền Quán Cháo">
+    </section>
+
+    <!-- Thanh chuyển bài Trước / Sau -->
+    <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
+      <a href="chua-non-nuoc-nui-duc-thuy.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">← Bài trước</span><span class="font-serif-display font-bold text-emerald-950">09. Chùa Non Nước & Núi Dục Thúy</span></a>
+      <div class="flex-1"></div>
+    </div>
+  </main>
+
+  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
+        <p class="text-sm text-stone-400 leading-relaxed">
+          Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../index.html" class="hover:text-white transition">← Quay về Trang chủ</a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
+      Cẩm nang Văn hóa & Du lịch Ninh Bình.
+    </div>
+  </footer>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

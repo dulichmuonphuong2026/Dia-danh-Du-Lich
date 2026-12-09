@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đền Thái Vi – Di Sản Văn Hóa Ninh Bình</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Thanh điều hướng cố định -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
+        <div>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+        </div>
+      </a>
+
+      <!-- Menu trên máy tính -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+        <div class="relative group">
+          <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
+            Địa danh Văn hóa
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
+            <ul id="nav-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-stone-100"></ul>
+          </div>
+        </div>
+        <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
+          Bản đồ & Chỉ đường
+        </a>
+      </nav>
+
+      <!-- Nút mở menu trên điện thoại -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ngăn kéo Menu trên điện thoại -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
+      <div class="flex flex-col gap-1">
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ & chỉ đường</a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+    <!-- Đường dẫn điều hướng (Breadcrumb) -->
+    <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <span>/</span>
+      <span class="text-amber-800 font-medium">Lịch sử Vương triều</span>
+      <span>/</span>
+      <span class="text-stone-800 font-semibold">Đền Thái Vi</span>
+    </nav>
+
+    <!-- Tiêu đề bài viết -->
+    <header class="mb-6">
+      <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+        Địa danh số 07 • Lịch sử Vương triều
+      </span>
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
+        Đền Thái Vi
+      </h1>
+      <p class="text-lg text-stone-600 leading-relaxed">Dấu ấn Hành cung Vũ Lâm và hào khí Đông A triều đại nhà Trần</p>
+    </header>
+
+    <!-- Khung ảnh minh họa chính -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+      <img src="../images/07-den-thai-vi.jpg"
+           alt="Đền Thái Vi"
+           class="w-full max-h-[480px] object-cover"
+           onerror="handlePublicFallbackImage(this, 'Đền Thái Vi')">
+    </figure>
+
+    <!-- Bảng thông tin nhanh di tích -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
+        <p class="text-sm text-stone-800 font-medium">Thôn Văn Lâm, khu vực Tam Cốc, Hoa Lư, Ninh Bình</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
+        <p class="text-sm text-stone-800 font-medium">Di tích Lịch sử – Văn hóa cấp Quốc gia (1994) / Vùng di sản Tràng An</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
+        <p class="text-sm text-stone-800 font-medium">Dịp Lễ hội Đền Thái Vi (ngày 14 – 17 tháng 3 Âm lịch hằng năm)</p>
+      </div>
+    </div>
+
+    <!-- Nội dung chi tiết bài viết -->
+    <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
+        1. Bối cảnh lịch sử và nguồn gốc hình thành
+      </h2>
+      <p>Sau chiến thắng quân xâm lược Mông Cổ lần thứ nhất năm 1258, vua Trần Thái Tông nhường ngôi cho con trai là Trần Thánh Tông rồi lui về vùng núi rừng Trường Yên – Vũ Lâm lập am Thái Vi để tu hành. Trong các cuộc kháng chiến chống quân Nguyên – Mông lần thứ hai và thứ ba (1285, 1288), vùng núi đá vôi hiểm trở này được triều đình nhà Trần xây dựng thành Hành cung Vũ Lâm – căn cứ địa chiến lược để củng cố lực lượng, tích trữ lương thảo và làm bàn đạp phản công giải phóng Thăng Long.</p>
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+      </h2>
+      <p>Đền Thái Vi được xây dựng theo kiểu 'nội công ngoại quốc' với điểm nhấn đặc sắc là chất liệu đá xanh nguyên khối:</p>
+      <p>Hệ thống cột đá: Toàn bộ các cột cái, cột quân, ngưỡng cửa, bệ thờ và tường hồi của đền đều được làm bằng đá xanh chạm khắc công phu đề tài rồng chầu, phượng múa, cá hóa rồng và hoa lá mang phong cách nghệ thuật Trần – Nguyễn.</p>
+      <p>Không gian thờ tự: Đền thờ bốn vị vua đầu triều Trần (Trần Thái Tông, Trần Thánh Tông, Trần Nhân Tông, Trần Anh Tông) cùng Hoàng hậu Hiển Từ và Hưng Đạo Đại Vương Trần Quốc Tuấn. Phía trước đền có giếng Ngọc bằng đá xanh và gác chuông hai tầng tám mái cổ kính.</p>
+
+      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2.jpg trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+        <img src="../images/07-den-thai-vi-2.jpg"
+             alt="Cảnh quan Đền Thái Vi"
+             class="w-full max-h-[420px] object-cover"
+             onerror="this.closest('figure').style.display='none'">
+      </figure>
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        3. Giá trị văn hóa – tâm linh tiêu biểu
+      </h2>
+      <p>Đền Thái Vi là sự kết nối thiêng liêng giữa tinh thần nhập thế cứu nước của hào khí Đông A và tư tưởng thiền định Trúc Lâm. Ngôi đền cũng là trung tâm sinh hoạt văn hóa cộng đồng của làng nghề thêu ren truyền thống Văn Lâm.</p>
+    </article>
+
+    <!-- Khối Bản đồ & Chỉ đường Google Maps -->
+    <section id="google-map-section"
+             data-map-query="Đền Thái Vi, Ninh Hải, Hoa Lư, Ninh Bình"
+             data-place-title="Đền Thái Vi">
+    </section>
+
+    <!-- Thanh chuyển bài Trước / Sau -->
+    <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
+      <a href="dong-am-tien.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">← Bài trước</span><span class="font-serif-display font-bold text-emerald-950">06. Chùa và Động Am Tiên</span></a>
+      <a href="den-thanh-nguyen.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right"><span class="text-xs text-stone-500 block">Bài tiếp theo →</span><span class="font-serif-display font-bold text-emerald-950">08. Đền Thánh Nguyễn</span></a>
+    </div>
+  </main>
+
+  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
+        <p class="text-sm text-stone-400 leading-relaxed">
+          Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../index.html" class="hover:text-white transition">← Quay về Trang chủ</a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
+      Cẩm nang Văn hóa & Du lịch Ninh Bình.
+    </div>
+  </footer>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

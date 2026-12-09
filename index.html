@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Di Sản Văn Hóa Ninh Bình – Cẩm Nang Du Lịch & Lịch Sử</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+  <!-- Lớp ảnh nền toàn trang (tùy chỉnh độ trong suốt từ Admin) -->
+  <div id="global-page-bg" class="fixed inset-0 -z-10 pointer-events-none bg-cover bg-center bg-fixed transition-opacity duration-300" style="opacity: 0;"></div>
+
+  <!-- Thanh điều hướng cố định -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
+        <div>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+        </div>
+      </a>
+
+      <!-- Menu trên máy tính -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+        <div class="relative group">
+          <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
+            Địa danh Văn hóa
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
+            <ul id="nav-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-stone-100"></ul>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/search/Du+lich+van+hoa+Ninh+Binh" target="_blank" rel="noopener noreferrer"
+           class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
+          Bản đồ Du lịch
+        </a>
+      </nav>
+
+      <!-- Nút mở menu trên điện thoại -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ngăn kéo Menu trên điện thoại -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
+      <div class="flex flex-col gap-1">
+        <a href="index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Trang chủ (Nâng cấp giao diện & Hỗ trợ tùy chỉnh ảnh + độ trong suốt) -->
+  <section class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-stone-900 text-white overflow-hidden">
+    <img id="home-banner-img"
+         src="images/banner-ninh-binh.jpg"
+         alt="Toàn cảnh non nước Ninh Bình"
+         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+         style="opacity: 0.45;"
+         onerror="this.style.display='none'">
+    <!-- Lớp phủ chuyển sắc giúp chữ luôn sắc nét dù độ trong suốt ảnh cao -->
+    <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/85 via-emerald-950/55 to-transparent pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-5 backdrop-blur-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          Cẩm nang Du lịch Văn hóa & Di sản
+        </span>
+        <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5 drop-shadow-sm">
+          Khám Phá Di Sản Văn Hóa & Danh Thắng <span class="text-amber-300">Ninh Bình</span>
+        </h1>
+        <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+          Hành trình tìm về chiều sâu lịch sử vùng đất Cố đô Hoa Lư, chiêm ngưỡng kiến trúc tôn giáo độc đáo và những kỳ quan thiên nhiên được UNESCO vinh danh.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#danh-sach-bai-viet" class="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg shadow-amber-900/30 transition text-sm">
+            <span>Khám phá các địa danh</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thanh điểm nhấn Di sản (Tạo nhịp điệu thị giác cho Trang chủ) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-10 w-full">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white/95 backdrop-blur rounded-2xl border border-stone-200/90 shadow-lg p-5 sm:p-6">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center font-serif-display font-bold text-lg shrink-0">968</div>
+        <div>
+          <p class="text-sm font-bold text-emerald-950">Cố Đô Hoa Lư</p>
+          <p class="text-xs text-stone-500">Kinh đô nhà nước phong kiến tập quyền đầu tiên</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5 sm:border-l sm:border-stone-200 sm:pl-4">
+        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-serif-display font-bold text-sm shrink-0">UNESCO</div>
+        <div>
+          <p class="text-sm font-bold text-emerald-950">Di Sản Hỗn Hợp</p>
+          <p class="text-xs text-stone-500">Văn hóa & Thiên nhiên Thế giới Tràng An</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5 sm:border-l sm:border-stone-200 sm:pl-4">
+        <div id="stat-total-places" class="w-11 h-11 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shrink-0">11+</div>
+        <div>
+          <p class="text-sm font-bold text-emerald-950">Địa Danh Tiêu Biểu</p>
+          <p class="text-xs text-stone-500">Tích hợp video giới thiệu & bản đồ chỉ đường</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Khu vực Tìm kiếm & Lọc danh mục -->
+  <main id="danh-sach-bai-viet" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex-1 w-full">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Hành trình khám phá</span>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-emerald-950 mt-0.5">Danh Mục Địa Danh Tiêu Biểu</h2>
+        <p class="text-sm text-stone-600 mt-1">Chọn từng địa danh để xem chi tiết lịch sử, kiến trúc, video và chỉ đường Google Maps.</p>
+      </div>
+      <div>
+        <input id="search-input" type="text" placeholder="Tìm tên địa danh (VD: Hoa Lư, Tràng An...)"
+               class="w-full md:w-80 px-4 py-2.5 text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-emerald-700 shadow-sm">
+      </div>
+    </div>
+
+    <!-- Thanh lọc chủ đề -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+      <button data-filter="all" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-emerald-900 text-white border-emerald-900 transition">Tất cả</button>
+      <button data-filter="lich-su" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Lịch sử Vương triều</button>
+      <button data-filter="di-san" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Di sản & Thi ca</button>
+      <button data-filter="tam-linh" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Kiến trúc Tâm linh</button>
+      <button data-filter="tin-nguong" class="filter-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border bg-white text-stone-700 border-stone-300 hover:border-emerald-700 transition">Tín ngưỡng Dân gian</button>
+    </div>
+
+    <!-- Lưới bài viết tự động dựng từ assets/data.js -->
+    <div id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div id="empty-result" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200 mt-4">
+      <p class="text-stone-600 font-medium">Không tìm thấy địa danh phù hợp với từ khóa của bạn.</p>
+    </div>
+  </main>
+
+  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
+        <p class="text-sm text-stone-400 leading-relaxed">
+          Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="bai-viet/co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
+          <li><a href="bai-viet/quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
+          <li><a href="bai-viet/chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-white transition">Trang chủ</a></li>
+          <li><a href="#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
+          <li><a href="admin.html" class="text-stone-400 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
+      Cẩm nang Văn hóa & Du lịch Ninh Bình.
+    </div>
+  </footer>
+
+  <script src="assets/site-config.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/script.js"></script>
+  <script>
+    // Áp dụng cấu hình Banner & Ảnh nền từ assets/site-config.js
+    if (typeof SITE_CONFIG !== 'undefined') {
+      const bannerImg = document.getElementById('home-banner-img');
+      if (bannerImg && SITE_CONFIG.bannerImage) {
+        bannerImg.src = SITE_CONFIG.bannerImage;
+        bannerImg.style.opacity = SITE_CONFIG.bannerOpacity ?? 0.45;
+      }
+      const pageBg = document.getElementById('global-page-bg');
+      if (pageBg && SITE_CONFIG.pageBgImage) {
+        pageBg.style.backgroundImage = `url('${SITE_CONFIG.pageBgImage}')`;
+        pageBg.style.opacity = SITE_CONFIG.pageBgOpacity ?? 0.08;
+      }
+    }
+    if (typeof ARTICLES_DATA !== 'undefined') {
+      const statEl = document.getElementById('stat-total-places');
+      if (statEl) statEl.textContent = ARTICLES_DATA.length;
+    }
+  </script>
+</body>
+</html>

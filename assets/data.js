@@ -1,0 +1,135 @@
+// Cơ sở dữ liệu danh sách bài viết Di Sản Văn Hóa Ninh Bình
+const ARTICLES_DATA = [
+  {
+    "id": "01",
+    "slug": "co-do-hoa-lu",
+    "title": "Cố đô Hoa Lư",
+    "subtitle": "Kinh đô đầu tiên của nhà nước phong kiến tập quyền Việt Nam (968–1010)",
+    "category": "lich-su",
+    "categoryLabel": "Lịch sử Vương triều",
+    "location": "Xã Trường Yên, Hoa Lư, Ninh Bình",
+    "mapQuery": "Cố đô Hoa Lư, Trường Yên, Hoa Lư, Ninh Bình",
+    "image": "01-co-do-hoa-lu.jpg",
+    "summary": "Gắn liền với ba triều đại Đinh, Tiền Lê và khởi đầu nhà Lý; nổi bật với Đền vua Đinh, Đền vua Lê và Long sàng đá nguyên khối thế kỷ XVII."
+  },
+  {
+    "id": "02",
+    "slug": "quan-the-danh-thang-trang-an",
+    "title": "Quần thể danh thắng Tràng An",
+    "subtitle": "Di sản Văn hóa và Thiên nhiên Thế giới hỗn hợp đầu tiên của Đông Nam Á",
+    "category": "di-san",
+    "categoryLabel": "Di sản & Thi ca",
+    "location": "Vùng lõi rộng 6.172 ha thuộc Hoa Lư và lân cận, Ninh Bình",
+    "mapQuery": "Khu du lịch sinh thái Tràng An, Ninh Bình",
+    "image": "02-trang-an.jpg",
+    "summary": "Kỳ quan hang động karst xuyên thủy kết hợp di chỉ khảo cổ người tiền sử hơn 30.000 năm và hệ thống đền phủ linh thiêng thời Đinh – Trần."
+  },
+  {
+    "id": "03",
+    "slug": "chua-bai-dinh",
+    "title": "Quần thể Chùa Bái Đính",
+    "subtitle": "Trung tâm Phật giáo lớn bậc nhất Việt Nam và những kỷ lục châu Á",
+    "category": "tam-linh",
+    "categoryLabel": "Kiến trúc Tâm linh",
+    "location": "Xã Gia Sinh, Gia Viễn (phía Bắc quần thể Tràng An), Ninh Bình",
+    "mapQuery": "Chùa Bái Đính, Gia Sinh, Gia Viễn, Ninh Bình",
+    "image": "03-chua-bai-dinh.jpg",
+    "summary": "Sự kết nối giữa ngôi chùa cổ gần 1.000 năm gắn với Thiền sư Nguyễn Minh Không và quần thể chùa mới quy mô hoành tráng."
+  },
+  {
+    "id": "04",
+    "slug": "nha-tho-da-phat-diem",
+    "title": "Nhà thờ đá Phát Diệm",
+    "subtitle": "Kiệt tác giao thoa kiến trúc Công giáo và đình chùa truyền thống Việt Nam",
+    "category": "tam-linh",
+    "categoryLabel": "Kiến trúc Tâm linh",
+    "location": "Thị trấn Phát Diệm, huyện Kim Sơn, Ninh Bình",
+    "mapQuery": "Nhà thờ đá Phát Diệm, Kim Sơn, Ninh Bình",
+    "image": "04-nha-tho-phat-diem.jpg",
+    "summary": "Quần thể thánh đường xây dựng hoàn toàn bằng đá xanh và gỗ lim cuối thế kỷ XIX dưới sự chủ trì của Linh mục Phêrô Trần Lục."
+  },
+  {
+    "id": "05",
+    "slug": "chua-bich-dong",
+    "title": "Chùa Bích Động",
+    "subtitle": "'Nam thiên đệ nhị động' với kiến trúc ba cấp 'Chùa trong động' độc đáo",
+    "category": "tam-linh",
+    "categoryLabel": "Kiến trúc Tâm linh",
+    "location": "Khu vực Tam Cốc – Bích Động, Hoa Lư, Ninh Bình",
+    "mapQuery": "Chùa Bích Động, Ninh Hải, Hoa Lư, Ninh Bình",
+    "image": "05-chua-bich-dong.jpg",
+    "summary": "Ngôi chùa cổ thời Hậu Lê nương theo sườn núi Ngũ Nhạc Sơn gồm Chùa Hạ, Chùa Trung và Chùa Thượng tạo nên cảnh sắc thanh tịnh."
+  },
+  {
+    "id": "06",
+    "slug": "dong-am-tien",
+    "title": "Chùa và Động Am Tiên",
+    "subtitle": "'Tuyệt Tình Cốc' trầm mặc gắn với Thái hậu Dương Vân Nga",
+    "category": "lich-su",
+    "categoryLabel": "Lịch sử Vương triều",
+    "location": "Cách cửa Đông đền vua Đinh khoảng 400 m, Hoa Lư, Ninh Bình",
+    "mapQuery": "Động Am Tiên, Trường Yên, Hoa Lư, Ninh Bình",
+    "image": "06-dong-am-tien.jpg",
+    "summary": "Thung lũng ngập nước biệt lập giữa bốn bề vách núi dựng đứng, từng là pháp trường thời Đinh và nơi tu hành cuối đời của Thái hậu Dương Vân Nga."
+  },
+  {
+    "id": "07",
+    "slug": "den-thai-vi",
+    "title": "Đền Thái Vi",
+    "subtitle": "Dấu ấn Hành cung Vũ Lâm và hào khí Đông A triều đại nhà Trần",
+    "category": "lich-su",
+    "categoryLabel": "Lịch sử Vương triều",
+    "location": "Thôn Văn Lâm, khu vực Tam Cốc, Hoa Lư, Ninh Bình",
+    "mapQuery": "Đền Thái Vi, Ninh Hải, Hoa Lư, Ninh Bình",
+    "image": "07-den-thai-vi.jpg",
+    "summary": "Căn cứ kháng chiến chống quân Nguyên – Mông thế kỷ XIII, nơi vua Trần Thái Tông lập am tu hành; nổi bật với kiến trúc cột đá chạm khắc tinh xảo."
+  },
+  {
+    "id": "08",
+    "slug": "den-thanh-nguyen",
+    "title": "Đền Thánh Nguyễn",
+    "subtitle": "Tôn vinh Lý Quốc Sư – ông tổ nghề đúc đồng Việt Nam",
+    "category": "tin-nguong",
+    "categoryLabel": "Tín ngưỡng Dân gian",
+    "location": "Làng Điềm Xá, xã Gia Thắng và Gia Tiến, huyện Gia Viễn, Ninh Bình",
+    "mapQuery": "Đền Thánh Nguyễn, Gia Thắng, Gia Viễn, Ninh Bình",
+    "image": "08-den-thanh-nguyen.jpg",
+    "summary": "Ngôi đền cổ dựng trên nền chùa Viên Quang thời Lý, thờ Thiền sư Nguyễn Minh Không với kiến trúc 'tiền nhất hậu công' đặc sắc."
+  },
+  {
+    "id": "09",
+    "slug": "chua-non-nuoc-nui-duc-thuy",
+    "title": "Chùa Non Nước & Núi Dục Thúy",
+    "subtitle": "'Bảo tàng thơ ca ngoài trời' với hơn 40 bài thơ khắc đá của các danh nhân",
+    "category": "di-san",
+    "categoryLabel": "Di sản & Thi ca",
+    "location": "Ngã ba sông Đáy và sông Vân, trung tâm tỉnh Ninh Bình",
+    "mapQuery": "Núi Non Nước, Thành phố Ninh Bình, Ninh Bình",
+    "image": "09-nui-non-nuoc.jpg",
+    "summary": "Ngọn núi thiêng án ngữ ngã ba sông Đáy – sông Vân, lưu giữ bút tích thơ văn của Trương Hán Siêu, Nguyễn Trãi, Lê Thánh Tông trên vách đá."
+  },
+  {
+    "id": "10",
+    "slug": "den-dau-den-quan-chao",
+    "title": "Đền Dâu & Đền Quán Cháo",
+    "subtitle": "Điểm sáng tín ngưỡng thờ Mẫu Tam Phủ và huyền tích hào khí Tây Sơn",
+    "category": "tin-nguong",
+    "categoryLabel": "Tín ngưỡng Dân gian",
+    "location": "Phường Nam Sơn và phường Tây Sơn, Tam Điệp, Ninh Bình",
+    "mapQuery": "Đền Dâu, Nam Sơn, Tam Điệp, Ninh Bình",
+    "image": "10-den-dau-quan-chao.jpg",
+    "summary": "Hai ngôi đền linh thiêng thờ Thánh Mẫu Liễu Hạnh dưới chân dãy Tam Điệp, gắn với sự tích dâng cháo thuốc giúp quân vua Quang Trung năm 1789."
+  },
+  {
+    "id": "11",
+    "slug": "thung-ui-ninh-binh",
+    "title": "Thung Ui Ninh Bình",
+    "subtitle": "Thung Ui Ninh Bình – điểm đến mới giữa quần thể di sản Tràng An",
+    "category": "tam-linh",
+    "categoryLabel": "Kiến trúc Tâm linh",
+    "location": "Trước đây, địa danh này thuộc địa phận xã Gia Sinh, huyện Gia Viễn. Tuy nhiên, theo cập nhật hành chính mới nhất, hiện nay Thung Ui Ninh Bình đã chính thức tọa lạc tại phường Tây Hoa Lư, tỉnh Ninh Bình",
+    "mapQuery": "Thung Ui",
+    "image": "11-thung-ui-ninh-binh.jpg",
+    "summary": "Nằm ẩn mình trong vùng lõi của Quần thể danh thắng Tràng An, Thung Ui đang dần trở thành điểm đến được nhiều du khách quan tâm nhờ vẻ đẹp thanh thoát, tựa một bức tranh thủy mặc bước ra từ những thước phim cổ trang. Không chỉ sở hữu cảnh quan thiên nhiên kỳ vĩ, nơi đây còn mở ra hành trình khám phá những giá trị văn hóa – lịch sử linh thiêng gắn liền với vùng đất Hành cung Hoa Lư xưa"
+  }
+];
