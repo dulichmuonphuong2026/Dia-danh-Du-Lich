@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Quản Trị Nội Dung & Tạo Mã QR - Di Sản Văn Hóa Ninh Bình</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/site-config.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f7f5; }
+    .tab-btn.active { background-color: #1b4332; color: #ffffff; border-color: #1b4332; }
+    #qr-preview-box svg { width: 200px; height: 200px; display: block; margin: 0 auto; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- Màn hình đăng nhập -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-lg max-w-md w-full p-8 border border-emerald-100">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-2">DỰ ÁN STEM NINH BÌNH</span>
+        <h1 class="text-2xl font-bold text-emerald-950">Hệ Thống Quản Trị Nội Dung</h1>
+        <p class="text-sm text-slate-500 mt-1">Đăng nhập để biên tập bài viết, tạo mã QR vector và đồng bộ lên GitHub</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu quản trị</label>
+          <input id="admin-pass" type="password" onkeydown="if(event.key==='Enter') checkLogin()" placeholder="Nhập mật khẩu (mặc định: ninhbinh2025)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+        </div>
+        <button onclick="checkLogin()" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl transition">Đăng Nhập</button>
+        <p id="login-err" class="text-red-600 text-sm text-center hidden">Mật khẩu không chính xác!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Giao diện quản trị chính -->
+  <div id="admin-panel" class="hidden min-h-screen pb-12">
+    <header class="bg-emerald-950 text-white shadow-md">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg font-bold">CẨM NANG SỐ DI SẢN NINH BÌNH – TRANG QUẢN TRỊ</h1>
+          <p class="text-xs text-emerald-200">Tích hợp xuất bản GitHub API & Tạo mã QR tĩnh chuẩn Vector (.SVG)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" target="_blank" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 rounded-lg text-sm font-medium">Xem Trang Chủ</a>
+          <button onclick="logout()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm">Đăng Xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 mt-6">
+      <!-- Cảnh báo file:// -->
+      <div id="file-protocol-warn" class="hidden mb-4 p-4 bg-amber-50 border border-amber-300 rounded-xl text-amber-900 text-sm">
+        <strong>Lưu ý môi trường mở tệp cục bộ:</strong> Bạn đang mở trực tiếp tệp từ ổ cứng (<code>file://</code>). Khi bấm <strong>Sửa</strong> bài viết cũ, hãy dùng nút <strong>Nạp từ tệp .html cũ</strong> ở khung soạn thảo để tải đầy đủ nội dung chi tiết.
+      </div>
+
+      <!-- Thanh chuyển Tab -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">1. Soạn / Sửa Bài Viết & Mã QR</button>
+        <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">2. Danh Sách Bài Viết</button>
+        <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">3. Giao Diện Trang Chủ</button>
+        <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">4. Cấu Hình GitHub API</button>
+      </div>
+
+      <!-- TAB 1: SOẠN / SỬA BÀI VIẾT & MÃ QR -->
+      <div id="tab-1" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+            <h2 id="form-heading" class="text-lg font-bold text-emerald-950">Thêm Địa Danh Di Sản Mới</h2>
+            <div class="flex gap-2">
+              <label class="cursor-pointer px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">
+                Nạp từ tệp .html cũ
+                <input type="file" accept=".html" onchange="loadOldHtmlFile(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetForm()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">Làm mới</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Số thứ tự (ID) *</label>
+              <input id="f-id" type="text" placeholder="12" class="w-full px-3 py-2 border rounded-xl text-sm font-mono bg-slate-50" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold mb-1">Tên địa danh / Di sản *</label>
+              <input id="f-title" type="text" oninput="autoSlugAndQR()" placeholder="Ví dụ: Cố đô Hoa Lư" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Tên tệp HTML (slug) *</label>
+              <input id="f-slug" type="text" oninput="updateLiveQR()" placeholder="co-do-hoa-lu" class="w-full px-3 py-2 border rounded-xl text-sm bg-slate-50 font-mono" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Chủ đề phân loại *</label>
+              <select id="f-cat" class="w-full px-3 py-2 border rounded-xl text-sm">
+                <option value="lich-su">Lịch sử Vương triều</option>
+                <option value="di-san">Di sản &amp; Thi ca</option>
+                <option value="tam-linh">Kiến trúc Tâm linh</option>
+                <option value="tin-nguong">Tín ngưỡng Dân gian</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-1">Tiêu đề phụ (Subtitle hiển thị dưới tên bài viết)</label>
+            <input id="f-subtitle" type="text" placeholder="Ví dụ: Kinh đô đầu tiên của nhà nước phong kiến tập quyền Việt Nam (968–1010)" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Vị trí địa lý</label>
+              <input id="f-loc" type="text" placeholder="Xã Trường Yên, Hoa Lư, Ninh Bình" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Xếp hạng / Danh hiệu</label>
+              <input id="f-rank" type="text" placeholder="Di tích Quốc gia đặc biệt" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Thời điểm lý tưởng</label>
+              <input id="f-time" type="text" placeholder="Tháng 1 – Tháng 3 Âm lịch" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-1">Tóm tắt ngắn ngoài thẻ Trang chủ (Summary) *</label>
+            <textarea id="f-desc" rows="2" placeholder="Tóm tắt 1-2 câu nổi bật về địa danh hiển thị trên thẻ Trang chủ..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Tên tệp ảnh trong thư mục <code>images/</code></label>
+              <input id="f-img-file" type="file" accept="image/*" onchange="handleImageFileSelect(event)" class="w-full text-xs mb-1.5" />
+              <input id="f-img-path" type="text" placeholder="12-ten-dia-danh.jpg" class="w-full px-3 py-1.5 border rounded-lg text-xs font-mono" />
+              <p class="text-[11px] text-slate-400 mt-1">Chỉ nhập tên tệp ảnh (VD: <code>01-co-do-hoa-lu.jpg</code>). Nếu chọn tệp từ máy và bấm Đẩy lên GitHub, ảnh sẽ tự tải vào <code>images/</code>.</p>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Liên kết Video YouTube giới thiệu (tùy chọn)</label>
+              <input id="f-video" type="text" oninput="previewYoutube()" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 border rounded-xl text-sm" />
+              <div id="yt-preview-wrap" class="mt-2">
+                <div id="yt-placeholder" class="w-full h-32 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-slate-400">
+                  Khung xem trước Video YouTube
+                </div>
+                <iframe id="yt-preview-frame" class="hidden w-full h-32 rounded-lg border" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-1">Từ khóa tìm kiếm Google Maps (mapQuery)</label>
+            <input id="f-map" type="text" placeholder="Ví dụ: Cố đô Hoa Lư, Trường Yên, Hoa Lư, Ninh Bình" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          </div>
+
+          <div class="space-y-3 pt-2 border-t">
+            <div>
+              <label class="block text-sm font-semibold mb-1">1. Bối cảnh lịch sử và nguồn gốc hình thành</label>
+              <textarea id="f-sec1" rows="3" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống (Enter)..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">2. Đặc điểm kiến trúc và cảnh quan văn hóa</label>
+              <textarea id="f-sec2" rows="4" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống (Enter)..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">3. Giá trị văn hóa – tâm linh tiêu biểu</label>
+              <textarea id="f-sec3" rows="3" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống (Enter)..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-3">
+            <button type="button" onclick="publishToGithub()" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-sm shadow">Lưu &amp; Đẩy Thẳng Lên GitHub</button>
+            <button type="button" onclick="downloadLocalFiles()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-semibold rounded-xl text-sm">Tải Tệp Về Máy (.html &amp; data.js)</button>
+          </div>
+          <p id="publish-status" class="text-sm font-medium text-emerald-700"></p>
+        </div>
+
+        <!-- Cột phải: Trình tạo mã QR Tĩnh Vĩnh Viễn chuẩn Vector SVG -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">TÍCH HỢP KHẮC LASER / IN 3D</span>
+            <h3 class="text-base font-bold text-emerald-950">Mã QR Tĩnh Vĩnh Viễn (.SVG)</h3>
+            <p class="text-xs text-slate-500 mt-1">Mã QR tĩnh không bao giờ hết hạn, xuất định dạng Vector sắc nét cho máy khắc Laser.</p>
+
+            <div class="mt-4">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Độ thoáng nét khắc (Mức sửa lỗi)</label>
+              <select id="qr-ecc-level" onchange="updateLiveQR()" class="w-full px-3 py-2 border rounded-xl text-xs bg-white font-medium">
+                <option value="L" selected>Siêu thoáng – Ít đường nét nhất (Level L - 7%)</option>
+                <option value="M">Cân bằng – Nét vừa phải (Level M - 15%)</option>
+                <option value="H">Dày đặc – Chống xước tối đa (Level H - 30%)</option>
+              </select>
+            </div>
+
+            <div class="mt-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tên miền GitHub Pages của dự án</label>
+              <input id="qr-base-url" type="text" oninput="updateLiveQR()" placeholder="https://username.github.io/ninh-binh-stem" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50" />
+            </div>
+
+            <div class="mt-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Đường dẫn đích được mã hóa (có thể sửa link ngắn)</label>
+              <input id="qr-target-url" type="text" oninput="renderQrFromInput()" class="w-full px-3 py-2 border rounded-xl text-xs bg-emerald-50 text-emerald-900 font-mono" />
+            </div>
+
+            <div class="mt-5 p-4 bg-white border-2 border-dashed border-slate-300 rounded-2xl text-center">
+              <div id="qr-preview-box" class="bg-white p-2 inline-block"></div>
+              <p class="text-[11px] font-bold tracking-wide text-slate-700 mt-2">QUÉT MÃ KHÁM PHÁ DI SẢN NINH BÌNH</p>
+              <p id="qr-spec-label" class="text-[10px] text-slate-400 mt-0.5">Chuẩn ISO/IEC 18004 • Sửa lỗi Level L (7%)</p>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-2">
+            <button type="button" onclick="downloadQrSvg()" class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl text-sm">Tải Mã QR Vector (.SVG)</button>
+            <button type="button" onclick="downloadQrPng()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-xs">Tải Ảnh Mã QR (.PNG độ nét cao)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DANH SÁCH BÀI VIẾT -->
+      <div id="tab-2" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-emerald-950">Danh Sách Địa Danh Hiện Có</h2>
+            <p class="text-xs text-slate-500">Dữ liệu đọc trực tiếp từ <code>assets/data.js</code> (ARTICLES_DATA)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="post-count-badge" class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">0 bài viết</span>
+            <button type="button" onclick="exportCurrentDataJs()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold">Tải data.js hiện tại</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-emerald-950 text-white">
+                <th class="p-3 w-14">STT</th>
+                <th class="p-3">Tên địa danh</th>
+                <th class="p-3">Chủ đề</th>
+                <th class="p-3">Tệp HTML</th>
+                <th class="p-3">Tệp ảnh</th>
+                <th class="p-3 text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="posts-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: TÙY CHỈNH GIAO DIỆN TRANG CHỦ -->
+      <div id="tab-3" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+        <h2 class="text-lg font-bold text-emerald-950 border-b pb-3">Tùy Biến Giao Diện Trang Chủ</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold">Đường dẫn ảnh bìa (Banner)</label>
+            <input id="cfg-banner" type="text" placeholder="images/banner-ninh-binh.jpg" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            <label class="block text-sm font-semibold">Độ rõ nét ảnh bìa: <span id="val-banner-op">45</span>%</label>
+            <input id="cfg-banner-op" type="range" min="0" max="100" value="45" oninput="document.getElementById('val-banner-op').innerText=this.value" class="w-full" />
+          </div>
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold">Đường dẫn ảnh nền chìm toàn trang</label>
+            <input id="cfg-bg" type="text" placeholder="images/nen-trang-chu.jpg" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            <label class="block text-sm font-semibold">Độ rõ nét ảnh nền chìm: <span id="val-bg-op">8</span>%</label>
+            <input id="cfg-bg-op" type="range" min="0" max="100" value="8" oninput="document.getElementById('val-bg-op').innerText=this.value" class="w-full" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="saveSiteConfigGithub()" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-sm">Lưu &amp; Đẩy site-config.js Lên GitHub</button>
+          <button type="button" onclick="saveSiteConfig()" class="px-5 py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-semibold rounded-xl text-sm">Tải Tệp site-config.js Về Máy</button>
+        </div>
+        <p id="cfg-status" class="text-sm text-emerald-700 font-medium"></p>
+      </div>
+
+      <!-- TAB 4: CẤU HÌNH GITHUB API -->
+      <div id="tab-4" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200 max-w-2xl space-y-4">
+        <h2 class="text-lg font-bold text-emerald-950 border-b pb-3">Cấu Hình Đồng Bộ GitHub API</h2>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Tên tài khoản GitHub (Owner) *</label>
+          <input id="gh-owner" type="text" placeholder="vidu-hocsinh" class="w-full px-3 py-2 border rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Tên kho chứa (Repository) *</label>
+          <input id="gh-repo" type="text" placeholder="cam-nang-di-san-ninh-binh" class="w-full px-3 py-2 border rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Nhánh lưu trữ (Branch)</label>
+          <input id="gh-branch" type="text" value="main" class="w-full px-3 py-2 border rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Personal Access Token (Quyền repo) *</label>
+          <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 border rounded-xl text-sm" />
+        </div>
+        <button type="button" onclick="saveGithubConfig()" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-sm">Lưu Cấu Hình GitHub</button>
+        <p id="gh-status" class="text-sm text-emerald-700 font-medium"></p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const CATEGORY_MAP = {
+      'lich-su': 'Lịch sử Vương triều',
+      'di-san': 'Di sản & Thi ca',
+      'tam-linh': 'Kiến trúc Tâm linh',
+      'tin-nguong': 'Tín ngưỡng Dân gian'
+    };
+
+    const CATEGORY_REVERSE_MAP = {
+      'Lịch sử Vương triều': 'lich-su',
+      'Di sản & Thi ca': 'di-san',
+      'Di sản và Thi ca': 'di-san',
+      'Kiến trúc Tâm linh': 'tam-linh',
+      'Tín ngưỡng Dân gian': 'tin-nguong'
+    };
+
+    // Đọc đúng biến const ARTICLES_DATA từ assets/data.js
+    let postsList = (typeof ARTICLES_DATA !== 'undefined' && Array.isArray(ARTICLES_DATA))
+      ? [...ARTICLES_DATA]
+      : (Array.isArray(window.DI_SAN_DATA) ? [...window.DI_SAN_DATA] : []);
+
+    let currentSvgString = "";
+    let selectedImageBase64 = "";
+
+    function getNextPostId() {
+      if (!postsList.length) return '01';
+      const maxNum = postsList.reduce((max, item) => {
+        const n = parseInt(item.id, 10);
+        return !isNaN(n) && n > max ? n : max;
+      }, 0);
+      return String(maxNum + 1).padStart(2, '0');
+    }
+
+    function checkLogin() {
+      const pass = document.getElementById('admin-pass').value;
+      const savedPass = localStorage.getItem('nb_admin_pass');
+      if (pass === 'ninhbinh2025' || pass === 'ninhbinh2026' || (savedPass && pass === savedPass)) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        initAdmin();
+      } else {
+        document.getElementById('login-err').classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      location.reload();
+    }
+
+    function initAdmin() {
+      if (window.location.protocol === 'file:') {
+        document.getElementById('file-protocol-warn').classList.remove('hidden');
+      }
+      const owner = localStorage.getItem('gh_owner') || '';
+      const repo = localStorage.getItem('gh_repo') || '';
+      const branch = localStorage.getItem('gh_branch') || 'main';
+      const token = localStorage.getItem('gh_token') || '';
+      document.getElementById('gh-owner').value = owner;
+      document.getElementById('gh-repo').value = repo;
+      document.getElementById('gh-branch').value = branch;
+      document.getElementById('gh-token').value = token;
+
+      const defaultBase = (owner && repo)
+        ? `https://${owner}.github.io/${repo}`
+        : (window.location.origin.startsWith('http') ? window.location.origin : 'https://username.github.io/di-san-ninh-binh');
+      document.getElementById('qr-base-url').value = localStorage.getItem('qr_base_url') || defaultBase;
+
+      // Đọc đúng biến const SITE_CONFIG từ assets/site-config.js
+      if (typeof SITE_CONFIG !== 'undefined') {
+        document.getElementById('cfg-banner').value = SITE_CONFIG.bannerImage || 'images/banner-ninh-binh.jpg';
+        document.getElementById('cfg-banner-op').value = Math.round((SITE_CONFIG.bannerOpacity ?? 0.45) * 100);
+        document.getElementById('val-banner-op').innerText = document.getElementById('cfg-banner-op').value;
+        document.getElementById('cfg-bg').value = SITE_CONFIG.pageBgImage || '';
+        document.getElementById('cfg-bg-op').value = Math.round((SITE_CONFIG.pageBgOpacity ?? 0.08) * 100);
+        document.getElementById('val-bg-op').innerText = document.getElementById('cfg-bg-op').value;
+      }
+
+      document.getElementById('f-id').value = getNextPostId();
+      renderPostsTable();
+      updateLiveQR();
+    }
+
+    function switchTab(num) {
+      [1, 2, 3, 4].forEach(i => {
+        document.getElementById('tab-' + i).classList.toggle('hidden', i !== num);
+        document.getElementById('tab-btn-' + i).classList.toggle('active', i === num);
+      });
+    }
+
+    function toSlug(str) {
+      return str.toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'd')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim().replace(/\s+/g, '-');
+    }
+
+    function autoSlugAndQR() {
+      const title = document.getElementById('f-title').value;
+      const slug = toSlug(title);
+      document.getElementById('f-slug').value = slug;
+      const idVal = document.getElementById('f-id').value.trim() || getNextPostId();
+      if (slug && !document.getElementById('f-img-file').files.length) {
+        document.getElementById('f-img-path').value = `${idVal}-${slug}.jpg`;
+      }
+      updateLiveQR();
+    }
+
+    function handleImageFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const idVal = document.getElementById('f-id').value.trim() || getNextPostId();
+      const slug = document.getElementById('f-slug').value.trim() || toSlug(file.name.replace(/\.[^.]+$/, ''));
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+      document.getElementById('f-img-path').value = `${idVal}-${slug}.${ext}`;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const result = e.target.result || '';
+        selectedImageBase64 = result.includes(',') ? result.split(',')[1] : '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateLiveQR() {
+      const base = document.getElementById('qr-base-url').value.trim().replace(/\/+$/, '');
+      localStorage.setItem('qr_base_url', base);
+      const slug = document.getElementById('f-slug').value.trim() || 'co-do-hoa-lu';
+      const targetUrl = `${base}/bai-viet/${slug}.html`;
+      document.getElementById('qr-target-url').value = targetUrl;
+      renderQrFromInput();
+    }
+
+    function renderQrFromInput() {
+      const targetUrl = document.getElementById('qr-target-url').value.trim() || 'https://ninhbinh.vn';
+      const ecc = document.getElementById('qr-ecc-level').value || 'L';
+      const eccTextMap = {
+        L: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level L (7%)',
+        M: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level M (15%)',
+        H: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level H (30%)'
+      };
+      document.getElementById('qr-spec-label').innerText = eccTextMap[ecc];
+
+      if (typeof qrcode === 'function') {
+        const qr = qrcode(0, ecc);
+        qr.addData(targetUrl);
+        qr.make();
+        const svgTag = qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
+        currentSvgString = svgTag;
+        document.getElementById('qr-preview-box').innerHTML = svgTag;
+      }
+    }
+
+    function downloadQrSvg() {
+      if (!currentSvgString) return;
+      const slug = document.getElementById('f-slug').value.trim() || 'ma-qr-di-san';
+      const blob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `QR-${slug}.svg`;
+      a.click();
+    }
+
+    function downloadQrPng() {
+      if (!currentSvgString) return;
+      const slug = document.getElementById('f-slug').value.trim() || 'ma-qr-di-san';
+      const svgBlob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1000;
+        canvas.height = 1000;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1000, 1000);
+        ctx.drawImage(img, 0, 0, 1000, 1000);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `QR-${slug}.png`;
+        a.click();
+      };
+      img.src = url;
+    }
+
+    function extractYoutubeId(url) {
+      if (!url) return '';
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : '';
+    }
+
+    function previewYoutube() {
+      const url = document.getElementById('f-video').value.trim();
+      const id = extractYoutubeId(url);
+      const placeholder = document.getElementById('yt-placeholder');
+      const frame = document.getElementById('yt-preview-frame');
+      if (id) {
+        frame.src = `https://www.youtube.com/embed/${id}`;
+        frame.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        frame.src = '';
+        frame.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function renderPostsTable() {
+      const tbody = document.getElementById('posts-table-body');
+      document.getElementById('post-count-badge').innerText = `${postsList.length} bài viết`;
+      tbody.innerHTML = postsList.map((p, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 font-mono font-bold text-emerald-900">${p.id || String(idx + 1).padStart(2, '0')}</td>
+          <td class="p-3">
+            <div class="font-semibold text-slate-900">${p.title}</div>
+            <div class="text-xs text-slate-500 line-clamp-1">${p.subtitle || ''}</div>
+          </td>
+          <td class="p-3 text-slate-600">${p.categoryLabel || CATEGORY_MAP[p.category] || p.category}</td>
+          <td class="p-3 font-mono text-xs text-emerald-800">bai-viet/${p.slug}.html</td>
+          <td class="p-3 font-mono text-xs text-slate-500">${p.image || ''}</td>
+          <td class="p-3 text-center space-x-2 whitespace-nowrap">
+            <button onclick="editPost(${idx})" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded text-xs font-semibold">Sửa &amp; Tạo QR</button>
+            <button onclick="deletePost(${idx})" class="px-2.5 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded text-xs font-semibold">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function editPost(idx) {
+      const p = postsList[idx];
+      switchTab(1);
+      selectedImageBase64 = "";
+      document.getElementById('f-img-file').value = "";
+      document.getElementById('form-heading').innerText = `Chỉnh Sửa Bài Viết (${p.id}): ${p.title}`;
+      document.getElementById('f-id').value = p.id || String(idx + 1).padStart(2, '0');
+      document.getElementById('f-title').value = p.title || '';
+      document.getElementById('f-slug').value = p.slug || toSlug(p.title);
+      document.getElementById('f-cat').value = p.category || CATEGORY_REVERSE_MAP[p.categoryLabel] || 'lich-su';
+      document.getElementById('f-subtitle').value = p.subtitle || '';
+      document.getElementById('f-loc').value = p.location || '';
+      document.getElementById('f-desc').value = p.summary || p.description || '';
+      document.getElementById('f-img-path').value = (p.image || '').replace(/^(\.\.\/)?images\//, '');
+      document.getElementById('f-map').value = p.mapQuery || '';
+      document.getElementById('f-rank').value = '';
+      document.getElementById('f-time').value = '';
+      document.getElementById('f-sec1').value = '';
+      document.getElementById('f-sec2').value = '';
+      document.getElementById('f-sec3').value = '';
+      document.getElementById('f-video').value = '';
+      previewYoutube();
+      updateLiveQR();
+
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`bai-viet/${p.slug}.html?t=${Date.now()}`);
+          if (res.ok) {
+            const htmlText = await res.text();
+            parseHtmlIntoForm(htmlText);
+          }
+        } catch (e) {}
+      }
+    }
+
+    // Phân tích đúng cấu trúc HTML của 11 bài viết chuẩn trong thư mục bai-viet/
+    function parseHtmlIntoForm(htmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, 'text/html');
+
+      const h1 = doc.querySelector('main header h1');
+      if (h1 && h1.textContent.trim()) {
+        document.getElementById('f-title').value = h1.textContent.trim();
+      }
+      const badge = doc.querySelector('main header span');
+      if (badge) {
+        const idMatch = badge.textContent.match(/Địa danh số\s*(\d+)/i);
+        if (idMatch) document.getElementById('f-id').value = idMatch[1];
+      }
+      const subP = doc.querySelector('main header p');
+      if (subP && subP.textContent.trim()) {
+        document.getElementById('f-subtitle').value = subP.textContent.trim();
+      }
+
+      // 3 ô thông tin nhanh: Vị trí địa lý, Xếp hạng Di sản, Thời điểm lý tưởng
+      const infoCards = doc.querySelectorAll('main > div.grid > div');
+      if (infoCards.length >= 3) {
+        const locP = infoCards[0].querySelector('p');
+        const rankP = infoCards[1].querySelector('p');
+        const timeP = infoCards[2].querySelector('p');
+        if (locP) document.getElementById('f-loc').value = locP.textContent.trim();
+        if (rankP) document.getElementById('f-rank').value = rankP.textContent.trim();
+        if (timeP) document.getElementById('f-time').value = timeP.textContent.trim();
+      }
+
+      // Các đoạn văn nằm dưới từng thẻ h2 trong <article class="article-body">
+      const article = doc.querySelector('article.article-body');
+      if (article) {
+        const sections = { 1: [], 2: [], 3: [] };
+        let currentSec = 0;
+        Array.from(article.children).forEach(el => {
+          if (el.tagName === 'H2') {
+            const txt = el.textContent.trim();
+            if (txt.startsWith('1.')) currentSec = 1;
+            else if (txt.startsWith('2.')) currentSec = 2;
+            else if (txt.startsWith('3.')) currentSec = 3;
+          } else if (el.tagName === 'P' && currentSec > 0) {
+            sections[currentSec].push(el.textContent.trim());
+          }
+        });
+        if (sections[1].length) document.getElementById('f-sec1').value = sections[1].join('\n\n');
+        if (sections[2].length) document.getElementById('f-sec2').value = sections[2].join('\n\n');
+        if (sections[3].length) document.getElementById('f-sec3').value = sections[3].join('\n\n');
+      }
+
+      // Video YouTube nếu có
+      const ytFrame = doc.querySelector('iframe[src*="youtube.com"]');
+      if (ytFrame && ytFrame.src) {
+        document.getElementById('f-video').value = ytFrame.src;
+        previewYoutube();
+      }
+
+      // Google Maps query
+      const mapSec = doc.querySelector('#google-map-section');
+      if (mapSec && mapSec.getAttribute('data-map-query')) {
+        document.getElementById('f-map').value = mapSec.getAttribute('data-map-query');
+      }
+    }
+
+    function loadOldHtmlFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        parseHtmlIntoForm(e.target.result);
+        const slug = file.name.replace('.html', '');
+        document.getElementById('f-slug').value = slug;
+        const matched = postsList.find(item => item.slug === slug);
+        if (matched) {
+          document.getElementById('f-id').value = matched.id;
+          document.getElementById('f-cat').value = matched.category;
+          document.getElementById('f-desc').value = matched.summary || '';
+          document.getElementById('f-img-path').value = matched.image || '';
+        }
+        updateLiveQR();
+        alert('Đã nạp thành công nội dung từ tệp ' + file.name);
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function deletePost(idx) {
+      if (!confirm('Bạn có chắc muốn xóa bài viết này khỏi danh sách?')) return;
+      postsList.splice(idx, 1);
+      renderPostsTable();
+    }
+
+    function resetForm() {
+      document.getElementById('form-heading').innerText = 'Thêm Địa Danh Di Sản Mới';
+      ['f-title', 'f-slug', 'f-subtitle', 'f-loc', 'f-rank', 'f-time', 'f-desc', 'f-img-path', 'f-video', 'f-map', 'f-sec1', 'f-sec2', 'f-sec3'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('f-img-file').value = '';
+      selectedImageBase64 = '';
+      document.getElementById('f-id').value = getNextPostId();
+      previewYoutube();
+      updateLiveQR();
+    }
+
+    function paragraphsToHtml(text) {
+      return text
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean)
+        .map(p => `      <p>${p.replace(/\n/g, '<br>')}</p>`)
+        .join('\n');
+    }
+
+    function buildArticleHtml() {
+      const id = document.getElementById('f-id').value.trim() || getNextPostId();
+      const title = document.getElementById('f-title').value.trim();
+      const slug = document.getElementById('f-slug').value.trim();
+      const subtitle = document.getElementById('f-subtitle').value.trim();
+      const catKey = document.getElementById('f-cat').value;
+      const catLabel = CATEGORY_MAP[catKey] || 'Di sản & Thi ca';
+      const loc = document.getElementById('f-loc').value.trim() || 'Tỉnh Ninh Bình';
+      const rank = document.getElementById('f-rank').value.trim() || 'Di tích Lịch sử – Văn hóa';
+      const bestTime = document.getElementById('f-time').value.trim() || 'Quanh năm';
+      const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '');
+      const img2File = imgFile.replace(/(\.[^.]+)$/, '-2$1');
+      const ytId = extractYoutubeId(document.getElementById('f-video').value.trim());
+      const mapQuery = document.getElementById('f-map').value.trim() || `${title}, Ninh Bình`;
+      const sec1Html = paragraphsToHtml(document.getElementById('f-sec1').value.trim());
+      const sec2Html = paragraphsToHtml(document.getElementById('f-sec2').value.trim());
+      const sec3Html = paragraphsToHtml(document.getElementById('f-sec3').value.trim());
+
+      // Tìm bài trước / bài tiếp theo trong danh sách
+      const currentIndex = postsList.findIndex(item => item.slug === slug);
+      const prevPost = currentIndex > 0 ? postsList[currentIndex - 1] : null;
+      const nextPost = (currentIndex >= 0 && currentIndex < postsList.length - 1) ? postsList[currentIndex + 1] : null;
+
+      const prevHtml = prevPost
+        ? `<a href="${prevPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">&larr; Bài trước</span><span class="font-serif-display font-bold text-emerald-950">${prevPost.id}. ${prevPost.title}</span></a>`
+        : `<div class="flex-1"></div>`;
+
+      const nextHtml = nextPost
+        ? `<a href="${nextPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right"><span class="text-xs text-stone-500 block">Bài tiếp theo &rarr;</span><span class="font-serif-display font-bold text-emerald-950">${nextPost.id}. ${nextPost.title}</span></a>`
+        : `<div class="flex-1"></div>`;
+
+      const videoBlock = ytId ? `
+      <div class="my-8">
+        <h3 class="font-serif-display text-xl font-bold text-emerald-950 mb-3">Video giới thiệu ${title}</h3>
+        <div class="aspect-video w-full rounded-xl overflow-hidden border border-stone-200 shadow-sm bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="Video ${title}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>` : '';
+
+      return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title} – Di Sản Văn Hóa Ninh Bình</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Thanh điều hướng cố định -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
+        <div>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa &amp; Du lịch</span>
+        </div>
+      </a>
+
+      <!-- Menu trên máy tính -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+        <div class="relative group">
+          <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
+            Địa danh Văn hóa
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
+            <ul id="nav-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-stone-100"></ul>
+          </div>
+        </div>
+        <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
+          Bản đồ &amp; Chỉ đường
+        </a>
+      </nav>
+
+      <!-- Nút mở menu trên điện thoại -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ngăn kéo Menu trên điện thoại -->
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
+      <div class="flex flex-col gap-1">
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ &amp; chỉ đường</a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+    <!-- Đường dẫn điều hướng (Breadcrumb) -->
+    <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <span>/</span>
+      <span class="text-amber-800 font-medium">${catLabel}</span>
+      <span>/</span>
+      <span class="text-stone-800 font-semibold">${title}</span>
+    </nav>
+
+    <!-- Tiêu đề bài viết -->
+    <header class="mb-6">
+      <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+        Địa danh số ${id} • ${catLabel}
+      </span>
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
+        ${title}
+      </h1>
+      <p class="text-lg text-stone-600 leading-relaxed">${subtitle}</p>
+    </header>
+
+    <!-- Khung ảnh minh họa chính -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+      <img src="../images/${imgFile}"
+           alt="${title}"
+           class="w-full max-h-[480px] object-cover"
+           onerror="handlePublicFallbackImage(this, '${title.replace(/'/g, "\\'")}')">
+    </figure>
+
+    <!-- Bảng thông tin nhanh di tích -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
+        <p class="text-sm text-stone-800 font-medium">${loc}</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
+        <p class="text-sm text-stone-800 font-medium">${rank}</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
+        <p class="text-sm text-stone-800 font-medium">${bestTime}</p>
+      </div>
+    </div>
+
+    <!-- Nội dung chi tiết bài viết -->
+    <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
+        1. Bối cảnh lịch sử và nguồn gốc hình thành
+      </h2>
+${sec1Html}
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+      </h2>
+${sec2Html}
+
+      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+        <img src="../images/${img2File}"
+             alt="Cảnh quan ${title}"
+             class="w-full max-h-[420px] object-cover"
+             onerror="this.closest('figure').style.display='none'">
+      </figure>
+${videoBlock}
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        3. Giá trị văn hóa – tâm linh tiêu biểu
+      </h2>
+${sec3Html}
+    </article>
+
+    <!-- Khối Bản đồ & Chỉ đường Google Maps -->
+    <section id="google-map-section"
+             data-map-query="${mapQuery.replace(/"/g, '&quot;')}"
+             data-place-title="${title.replace(/"/g, '&quot;')}">
+    </section>
+
+    <!-- Thanh chuyển bài Trước / Sau -->
+    <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
+      ${prevHtml}
+      ${nextHtml}
+    </div>
+  </main>
+
+  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
+        <p class="text-sm text-stone-400 leading-relaxed">
+          Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../index.html" class="hover:text-white transition">&larr; Quay về Trang chủ</a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
+      Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.
+    </div>
+  </footer>
+
+  <script src="../assets/data.js"><\/script>
+  <script src="../assets/script.js"><\/script>
+</body>
+</html>
+`;
+    }
+
+    function generateDataJsContent() {
+      return `// Cơ sở dữ liệu danh sách bài viết Di Sản Văn Hóa Ninh Bình\nconst ARTICLES_DATA = ${JSON.stringify(postsList, null, 2)};\n`;
+    }
+
+    function upsertCurrentPostToData() {
+      const id = document.getElementById('f-id').value.trim() || getNextPostId();
+      const title = document.getElementById('f-title').value.trim();
+      const slug = document.getElementById('f-slug').value.trim();
+      const catKey = document.getElementById('f-cat').value;
+      const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '');
+
+      const entry = {
+        id: id,
+        slug: slug,
+        title: title,
+        subtitle: document.getElementById('f-subtitle').value.trim(),
+        category: catKey,
+        categoryLabel: CATEGORY_MAP[catKey] || 'Di sản & Thi ca',
+        location: document.getElementById('f-loc').value.trim() || 'Tỉnh Ninh Bình',
+        mapQuery: document.getElementById('f-map').value.trim() || `${title}, Ninh Bình`,
+        image: imgFile,
+        summary: document.getElementById('f-desc').value.trim()
+      };
+
+      const existIdx = postsList.findIndex(item => item.slug === slug || item.id === id);
+      if (existIdx >= 0) postsList[existIdx] = entry;
+      else postsList.push(entry);
+
+      postsList.sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true }));
+      renderPostsTable();
+      return generateDataJsContent();
+    }
+
+    function exportCurrentDataJs() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([generateDataJsContent()], { type: 'application/javascript;charset=utf-8' }));
+      a.download = 'data.js';
+      a.click();
+    }
+
+    function downloadLocalFiles() {
+      const slug = document.getElementById('f-slug').value.trim();
+      if (!slug) return alert('Vui lòng nhập tên địa danh!');
+      const dataJsContent = upsertCurrentPostToData();
+      const htmlContent = buildArticleHtml();
+
+      const dl = (content, filename, type) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([content], { type }));
+        a.download = filename;
+        a.click();
+      };
+      dl(htmlContent, `${slug}.html`, 'text/html;charset=utf-8');
+      setTimeout(() => dl(dataJsContent, 'data.js', 'application/javascript;charset=utf-8'), 400);
+      document.getElementById('publish-status').innerText = `Đã tải xuống ${slug}.html (chép vào bai-viet/) và data.js (chép vào assets/)!`;
+    }
+
+    function saveGithubConfig() {
+      localStorage.setItem('gh_owner', document.getElementById('gh-owner').value.trim());
+      localStorage.setItem('gh_repo', document.getElementById('gh-repo').value.trim());
+      localStorage.setItem('gh_branch', document.getElementById('gh-branch').value.trim() || 'main');
+      localStorage.setItem('gh_token', document.getElementById('gh-token').value.trim());
+      document.getElementById('gh-status').innerText = 'Đã lưu cấu hình GitHub API thành công!';
+      initAdmin();
+    }
+
+    function toBase64Utf8(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function pushFileGithub(owner, repo, branch, token, path, base64Content, message) {
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      let sha = undefined;
+      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+      });
+      if (checkRes.ok) {
+        const info = await checkRes.json();
+        sha = info.sha;
+      }
+      const res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message, content: base64Content, branch, ...(sha ? { sha } : {}) })
+      });
+      if (!res.ok) throw new Error(`Lỗi cập nhật ${path}: ${res.status}`);
+    }
+
+    async function publishToGithub() {
+      const owner = localStorage.getItem('gh_owner');
+      const repo = localStorage.getItem('gh_repo');
+      const branch = localStorage.getItem('gh_branch') || 'main';
+      const token = localStorage.getItem('gh_token');
+      const slug = document.getElementById('f-slug').value.trim();
+      if (!owner || !repo || !token) return alert('Vui lòng nhập đầy đủ thông tin ở Tab 4: Cấu Hình GitHub API!');
+      if (!slug) return alert('Vui lòng nhập tên địa danh!');
+
+      const statusEl = document.getElementById('publish-status');
+      statusEl.innerText = 'Đang đồng bộ bài viết và dữ liệu lên GitHub...';
+
+      try {
+        const dataJsContent = upsertCurrentPostToData();
+        const htmlContent = buildArticleHtml();
+        const imgFile = document.getElementById('f-img-path').value.trim();
+
+        if (selectedImageBase64 && imgFile) {
+          await pushFileGithub(owner, repo, branch, token, `images/${imgFile}`, selectedImageBase64, `Tải ảnh ${imgFile}`);
+        }
+        await pushFileGithub(owner, repo, branch, token, `bai-viet/${slug}.html`, toBase64Utf8(htmlContent), `Cập nhật bài viết ${slug}`);
+        await pushFileGithub(owner, repo, branch, token, 'assets/data.js', toBase64Utf8(dataJsContent), `Cập nhật danh mục assets/data.js`);
+        statusEl.innerText = 'Đồng bộ thành công lên GitHub! Mã QR tĩnh đã sẵn sàng tải xuống ở cột bên phải.';
+      } catch (err) {
+        statusEl.innerText = 'Lỗi đồng bộ: ' + err.message;
+      }
+    }
+
+    function buildSiteConfigJs() {
+      const cfg = {
+        bannerImage: document.getElementById('cfg-banner').value.trim() || 'images/banner-ninh-binh.jpg',
+        bannerOpacity: Number(document.getElementById('cfg-banner-op').value) / 100,
+        pageBgImage: document.getElementById('cfg-bg').value.trim(),
+        pageBgOpacity: Number(document.getElementById('cfg-bg-op').value) / 100
+      };
+      return `// Cấu hình giao diện Trang chủ Di Sản Văn Hóa Ninh Bình\nconst SITE_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`;
+    }
+
+    function saveSiteConfig() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buildSiteConfigJs()], { type: 'application/javascript;charset=utf-8' }));
+      a.download = 'site-config.js';
+      a.click();
+      document.getElementById('cfg-status').innerText = 'Đã xuất tệp site-config.js (chép vào thư mục assets/)!';
+    }
+
+    async function saveSiteConfigGithub() {
+      const owner = localStorage.getItem('gh_owner');
+      const repo = localStorage.getItem('gh_repo');
+      const branch = localStorage.getItem('gh_branch') || 'main';
+      const token = localStorage.getItem('gh_token');
+      if (!owner || !repo || !token) return alert('Vui lòng nhập đầy đủ thông tin ở Tab 4: Cấu Hình GitHub API!');
+
+      const statusEl = document.getElementById('cfg-status');
+      statusEl.innerText = 'Đang lưu cấu hình giao diện lên GitHub...';
+      try {
+        await pushFileGithub(owner, repo, branch, token, 'assets/site-config.js', toBase64Utf8(buildSiteConfigJs()), 'Cập nhật giao diện site-config.js');
+        statusEl.innerText = 'Đã cập nhật assets/site-config.js trên GitHub thành công!';
+      } catch (err) {
+        statusEl.innerText = 'Lỗi đồng bộ: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
