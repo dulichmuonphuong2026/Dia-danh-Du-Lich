@@ -23,7 +23,7 @@
       <div class="text-center mb-6">
         <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-2">DỰ ÁN STEM NINH BÌNH</span>
         <h1 class="text-2xl font-bold text-emerald-950">Hệ Thống Quản Trị Nội Dung</h1>
-        <p class="text-sm text-slate-500 mt-1">Đăng nhập để biên tập bài viết, tạo mã QR vector và đồng bộ lên GitHub</p>
+        <p class="text-sm text-slate-500 mt-1">Đăng nhập để biên tập bài viết song ngữ, chú thích bản quyền &amp; đồng bộ GitHub</p>
       </div>
       <div class="space-y-4">
         <div>
@@ -42,7 +42,7 @@
       <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 class="text-lg font-bold">CẨM NANG SỐ DI SẢN NINH BÌNH – TRANG QUẢN TRỊ</h1>
-          <p class="text-xs text-emerald-200">Tích hợp xuất bản GitHub API & Tạo mã QR tĩnh chuẩn Vector (.SVG)</p>
+          <p class="text-xs text-emerald-200">Biên tập bài viết song ngữ VI/EN, chú thích bản quyền ảnh/video &amp; Tạo mã QR Vector (.SVG)</p>
         </div>
         <div class="flex items-center gap-2">
           <a href="index.html" target="_blank" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 rounded-lg text-sm font-medium">Xem Trang Chủ</a>
@@ -59,7 +59,7 @@
 
       <!-- Thanh chuyển Tab -->
       <div class="flex flex-wrap gap-2 mb-6">
-        <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">1. Soạn / Sửa Bài Viết & Mã QR</button>
+        <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">1. Soạn / Sửa Bài Viết Song Ngữ &amp; Mã QR</button>
         <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">2. Danh Sách Bài Viết</button>
         <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">3. Giao Diện Trang Chủ</button>
         <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm bg-white">4. Cấu Hình GitHub API</button>
@@ -67,9 +67,9 @@
 
       <!-- TAB 1: SOẠN / SỬA BÀI VIẾT & MÃ QR -->
       <div id="tab-1" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-            <h2 id="form-heading" class="text-lg font-bold text-emerald-950">Thêm Địa Danh Di Sản Mới</h2>
+            <h2 id="form-heading" class="text-lg font-bold text-emerald-950">Thêm Địa Danh Di Sản Mới (Song Ngữ)</h2>
             <div class="flex gap-2">
               <label class="cursor-pointer px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">
                 Nạp từ tệp .html cũ
@@ -79,94 +79,210 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Thông tin định danh -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">Số thứ tự (ID) *</label>
               <input id="f-id" type="text" placeholder="12" class="w-full px-3 py-2 border rounded-xl text-sm font-mono bg-slate-50" />
             </div>
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold mb-1">Tên địa danh / Di sản *</label>
-              <input id="f-title" type="text" oninput="autoSlugAndQR()" placeholder="Ví dụ: Cố đô Hoa Lư" class="w-full px-3 py-2 border rounded-xl text-sm" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
+            <div class="md:col-span-3">
               <label class="block text-sm font-semibold mb-1">Tên tệp HTML (slug) *</label>
               <input id="f-slug" type="text" oninput="updateLiveQR()" placeholder="co-do-hoa-lu" class="w-full px-3 py-2 border rounded-xl text-sm bg-slate-50 font-mono" />
             </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">Chủ đề phân loại *</label>
-              <select id="f-cat" class="w-full px-3 py-2 border rounded-xl text-sm">
-                <option value="lich-su">Lịch sử Vương triều</option>
-                <option value="di-san">Di sản &amp; Thi ca</option>
-                <option value="tam-linh">Kiến trúc Tâm linh</option>
-                <option value="tin-nguong">Tín ngưỡng Dân gian</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold mb-1">Tiêu đề phụ (Subtitle hiển thị dưới tên bài viết)</label>
-            <input id="f-subtitle" type="text" placeholder="Ví dụ: Kinh đô đầu tiên của nhà nước phong kiến tập quyền Việt Nam (968–1010)" class="w-full px-3 py-2 border rounded-xl text-sm" />
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-sm font-semibold mb-1">Vị trí địa lý</label>
-              <input id="f-loc" type="text" placeholder="Xã Trường Yên, Hoa Lư, Ninh Bình" class="w-full px-3 py-2 border rounded-xl text-sm" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">Xếp hạng / Danh hiệu</label>
-              <input id="f-rank" type="text" placeholder="Di tích Quốc gia đặc biệt" class="w-full px-3 py-2 border rounded-xl text-sm" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">Thời điểm lý tưởng</label>
-              <input id="f-time" type="text" placeholder="Tháng 1 – Tháng 3 Âm lịch" class="w-full px-3 py-2 border rounded-xl text-sm" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold mb-1">Tóm tắt ngắn ngoài thẻ Trang chủ (Summary) *</label>
-            <textarea id="f-desc" rows="2" placeholder="Tóm tắt 1-2 câu nổi bật về địa danh hiển thị trên thẻ Trang chủ..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold mb-1">Tên tệp ảnh trong thư mục <code>images/</code></label>
-              <input id="f-img-file" type="file" accept="image/*" onchange="handleImageFileSelect(event)" class="w-full text-xs mb-1.5" />
-              <input id="f-img-path" type="text" placeholder="12-ten-dia-danh.jpg" class="w-full px-3 py-1.5 border rounded-lg text-xs font-mono" />
-              <p class="text-[11px] text-slate-400 mt-1">Chỉ nhập tên tệp ảnh (VD: <code>01-co-do-hoa-lu.jpg</code>). Nếu chọn tệp từ máy và bấm Đẩy lên GitHub, ảnh sẽ tự tải vào <code>images/</code>.</p>
+              <label class="block text-sm font-semibold mb-1">Tên địa danh (Tiếng Việt) *</label>
+              <input id="f-title" type="text" oninput="autoSlugAndQR()" placeholder="Ví dụ: Cố đô Hoa Lư" class="w-full px-3 py-2 border rounded-xl text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">Liên kết Video YouTube giới thiệu (tùy chọn)</label>
-              <input id="f-video" type="text" oninput="previewYoutube()" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 border rounded-xl text-sm" />
-              <div id="yt-preview-wrap" class="mt-2">
-                <div id="yt-placeholder" class="w-full h-32 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-slate-400">
-                  Khung xem trước Video YouTube
-                </div>
-                <iframe id="yt-preview-frame" class="hidden w-full h-32 rounded-lg border" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <label class="block text-sm font-semibold mb-1">Heritage Name (English) *</label>
+              <input id="f-title-en" type="text" placeholder="e.g., Hoa Lu Ancient Capital" class="w-full px-3 py-2 border rounded-xl text-sm bg-sky-50/40" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Chủ đề phân loại *</label>
+              <select id="f-cat" class="w-full px-3 py-2 border rounded-xl text-sm">
+                <option value="lich-su">Lịch sử Vương triều (Dynastic History)</option>
+                <option value="di-san">Di sản &amp; Thi ca (Heritage &amp; Poetry)</option>
+                <option value="tam-linh">Kiến trúc Tâm linh (Spiritual Architecture)</option>
+                <option value="tin-nguong">Tín ngưỡng Dân gian (Folk Beliefs)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Từ khóa tìm kiếm Google Maps (mapQuery)</label>
+              <input id="f-map" type="text" placeholder="Ví dụ: Cố đô Hoa Lư, Trường Yên, Hoa Lư, Ninh Bình" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            </div>
+          </div>
+
+          <!-- Tiêu đề phụ song ngữ -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Tiêu đề phụ (Tiếng Việt)</label>
+              <input id="f-subtitle" type="text" placeholder="Kinh đô đầu tiên của nhà nước phong kiến tập quyền..." class="w-full px-3 py-2 border rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Subtitle (English)</label>
+              <input id="f-subtitle-en" type="text" placeholder="The first capital of Vietnam's centralized feudal state..." class="w-full px-3 py-2 border rounded-xl text-sm bg-sky-50/40" />
+            </div>
+          </div>
+
+          <!-- Thông tin nhanh 3 ô (VI & EN) -->
+          <div class="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-900">Bảng thông tin nhanh di tích (Song ngữ VI / EN)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Vị trí địa lý (VI)</label>
+                <input id="f-loc" type="text" placeholder="Xã Trường Yên, Hoa Lư, Ninh Bình" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Location (EN)</label>
+                <input id="f-loc-en" type="text" placeholder="Truong Yen Commune, Hoa Lu, Ninh Binh" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Xếp hạng / Danh hiệu (VI)</label>
+                <input id="f-rank" type="text" placeholder="Di tích Quốc gia đặc biệt" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Heritage Status (EN)</label>
+                <input id="f-rank-en" type="text" placeholder="Special National Monument" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Thời điểm lý tưởng (VI)</label>
+                <input id="f-time" type="text" placeholder="Tháng 1 – Tháng 3 Âm lịch" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Best Time to Visit (EN)</label>
+                <input id="f-time-en" type="text" placeholder="1st – 3rd Lunar Months" class="w-full px-3 py-1.5 border rounded-lg text-sm bg-white" />
               </div>
             </div>
           </div>
 
-          <div>
-            <label class="block text-sm font-semibold mb-1">Từ khóa tìm kiếm Google Maps (mapQuery)</label>
-            <input id="f-map" type="text" placeholder="Ví dụ: Cố đô Hoa Lư, Trường Yên, Hoa Lư, Ninh Bình" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <!-- Tóm tắt Trang chủ (VI & EN) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Tóm tắt thẻ Trang chủ (Tiếng Việt) *</label>
+              <textarea id="f-desc" rows="2" placeholder="Tóm tắt 1-2 câu nổi bật trên thẻ Trang chủ..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Home Card Summary (English)</label>
+              <textarea id="f-desc-en" rows="2" placeholder="1-2 sentence summary displayed on the Home card..." class="w-full px-3 py-2 border rounded-xl text-sm bg-sky-50/40"></textarea>
+            </div>
           </div>
 
-          <div class="space-y-3 pt-2 border-t">
-            <div>
-              <label class="block text-sm font-semibold mb-1">1. Bối cảnh lịch sử và nguồn gốc hình thành</label>
-              <textarea id="f-sec1" rows="3" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống (Enter)..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+          <!-- Hình ảnh & Chú thích bản quyền Ảnh 1, Ảnh 2 -->
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Hình ảnh minh họa &amp; Chú thích nguồn bản quyền</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Tên tệp ảnh chính trong <code>images/</code></label>
+                <input id="f-img-file" type="file" accept="image/*" onchange="handleImageFileSelect(event)" class="w-full text-xs mb-1.5" />
+                <input id="f-img-path" type="text" placeholder="01-co-do-hoa-lu.jpg" class="w-full px-3 py-1.5 border rounded-lg text-xs font-mono bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Tên tệp ảnh phụ (-2) trong <code>images/</code> (tùy chọn)</label>
+                <input id="f-img2-path" type="text" placeholder="01-co-do-hoa-lu-2.jpg" class="w-full px-3 py-1.5 border rounded-lg text-xs font-mono bg-white mt-5" />
+              </div>
             </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">2. Đặc điểm kiến trúc và cảnh quan văn hóa</label>
-              <textarea id="f-sec2" rows="4" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống (Enter)..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+
+            <!-- Chú thích & Nguồn Ảnh 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Chú thích ảnh chính (VI)</label>
+                <input id="f-img1-cap-vi" type="text" placeholder="Toàn cảnh không gian di tích..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Main Image Caption (EN)</label>
+                <input id="f-img1-cap-en" type="text" placeholder="Panoramic view of the heritage site..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Nguồn bản quyền ảnh chính (VI)</label>
+                <input id="f-img1-src-vi" type="text" value="Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Main Image Credit / Source (EN)</label>
+                <input id="f-img1-src-en" type="text" value="Photo / Source: Ninh Binh Heritage Project Archive" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
             </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">3. Giá trị văn hóa – tâm linh tiêu biểu</label>
-              <textarea id="f-sec3" rows="3" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống (Enter)..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+
+            <!-- Chú thích & Nguồn Ảnh 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Chú thích ảnh phụ (VI)</label>
+                <input id="f-img2-cap-vi" type="text" placeholder="Kiến trúc và cảnh quan..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Secondary Image Caption (EN)</label>
+                <input id="f-img2-cap-en" type="text" placeholder="Architecture and scenery..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Nguồn bản quyền ảnh phụ (VI)</label>
+                <input id="f-img2-src-vi" type="text" value="Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Secondary Image Credit / Source (EN)</label>
+                <input id="f-img2-src-en" type="text" value="Photo / Source: Ninh Binh Heritage Project Archive" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Video YouTube & Chú thích bản quyền -->
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Video YouTube giới thiệu &amp; Nguồn bản quyền (tùy chọn)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold">Liên kết Video YouTube</label>
+                <input id="f-video" type="text" oninput="previewYoutube()" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+                <input id="f-vid-cap-vi" type="text" placeholder="Chú thích nội dung video (VI)..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+                <input id="f-vid-cap-en" type="text" placeholder="Video description caption (EN)..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+                <input id="f-vid-src-vi" type="text" placeholder="Nguồn video (VI) - VD: Nguồn: Kênh YouTube..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+                <input id="f-vid-src-en" type="text" placeholder="Video source (EN) - e.g., Source: YouTube Channel..." class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white" />
+              </div>
+              <div id="yt-preview-wrap" class="flex items-center">
+                <div id="yt-placeholder" class="w-full h-44 rounded-lg border border-dashed border-slate-300 bg-white flex items-center justify-center text-xs text-slate-400">
+                  Khung xem trước Video YouTube
+                </div>
+                <iframe id="yt-preview-frame" class="hidden w-full h-44 rounded-lg border bg-black" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nội dung 3 phần song ngữ -->
+          <div class="space-y-4 pt-2 border-t">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold mb-1">1. Bối cảnh lịch sử (Tiếng Việt)</label>
+                <textarea id="f-sec1" rows="4" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1">1. Historical Context (English)</label>
+                <textarea id="f-sec1-en" rows="4" placeholder="Separate paragraphs with a blank line..." class="w-full px-3 py-2 border rounded-xl text-sm bg-sky-50/40"></textarea>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold mb-1">2. Đặc điểm kiến trúc &amp; cảnh quan (Tiếng Việt)</label>
+                <textarea id="f-sec2" rows="4" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1">2. Architectural Features (English)</label>
+                <textarea id="f-sec2-en" rows="4" placeholder="Separate paragraphs with a blank line..." class="w-full px-3 py-2 border rounded-xl text-sm bg-sky-50/40"></textarea>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold mb-1">3. Giá trị văn hóa – tâm linh (Tiếng Việt)</label>
+                <textarea id="f-sec3" rows="4" placeholder="Mỗi đoạn văn cách nhau bằng một dòng trống..." class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1">3. Cultural &amp; Spiritual Significance (English)</label>
+                <textarea id="f-sec3-en" rows="4" placeholder="Separate paragraphs with a blank line..." class="w-full px-3 py-2 border rounded-xl text-sm bg-sky-50/40"></textarea>
+              </div>
             </div>
           </div>
 
@@ -178,7 +294,7 @@
         </div>
 
         <!-- Cột phải: Trình tạo mã QR Tĩnh Vĩnh Viễn chuẩn Vector SVG -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-fit sticky top-6">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">TÍCH HỢP KHẮC LASER / IN 3D</span>
             <h3 class="text-base font-bold text-emerald-950">Mã QR Tĩnh Vĩnh Viễn (.SVG)</h3>
@@ -195,12 +311,15 @@
 
             <div class="mt-3">
               <label class="block text-xs font-semibold text-slate-700 mb-1">Tên miền GitHub Pages của dự án</label>
-              <input id="qr-base-url" type="text" oninput="updateLiveQR()" placeholder="https://username.github.io/ninh-binh-stem" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50" />
+              <input id="qr-base-url" type="text" oninput="updateLiveQR()" placeholder="https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich" class="w-full px-3 py-2 border rounded-xl text-xs bg-slate-50" />
             </div>
 
             <div class="mt-3">
               <label class="block text-xs font-semibold text-slate-700 mb-1">Đường dẫn đích được mã hóa (có thể sửa link ngắn)</label>
-              <input id="qr-target-url" type="text" oninput="renderQrFromInput()" class="w-full px-3 py-2 border rounded-xl text-xs bg-emerald-50 text-emerald-900 font-mono" />
+              <div class="flex gap-1.5">
+                <input id="qr-target-url" type="text" oninput="renderQrFromInput()" class="w-full px-3 py-2 border rounded-xl text-xs bg-emerald-50 text-emerald-900 font-mono" />
+                <button type="button" onclick="renderQrFromInput()" class="px-3 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-xs shrink-0">Tạo mã</button>
+              </div>
             </div>
 
             <div class="mt-5 p-4 bg-white border-2 border-dashed border-slate-300 rounded-2xl text-center">
@@ -211,6 +330,7 @@
           </div>
 
           <div class="mt-5 space-y-2">
+            <button type="button" onclick="renderQrFromInput()" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl text-sm shadow-sm">Tạo Lại Ảnh Mã QR Từ Liên Kết</button>
             <button type="button" onclick="downloadQrSvg()" class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl text-sm">Tải Mã QR Vector (.SVG)</button>
             <button type="button" onclick="downloadQrPng()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-xs">Tải Ảnh Mã QR (.PNG độ nét cao)</button>
           </div>
@@ -234,7 +354,7 @@
             <thead>
               <tr class="bg-emerald-950 text-white">
                 <th class="p-3 w-14">STT</th>
-                <th class="p-3">Tên địa danh</th>
+                <th class="p-3">Tên địa danh (VI / EN)</th>
                 <th class="p-3">Chủ đề</th>
                 <th class="p-3">Tệp HTML</th>
                 <th class="p-3">Tệp ảnh</th>
@@ -275,11 +395,11 @@
         <h2 class="text-lg font-bold text-emerald-950 border-b pb-3">Cấu Hình Đồng Bộ GitHub API</h2>
         <div>
           <label class="block text-sm font-semibold mb-1">Tên tài khoản GitHub (Owner) *</label>
-          <input id="gh-owner" type="text" placeholder="vidu-hocsinh" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <input id="gh-owner" type="text" placeholder="dulichmuonphuong2026" class="w-full px-3 py-2 border rounded-xl text-sm" />
         </div>
         <div>
           <label class="block text-sm font-semibold mb-1">Tên kho chứa (Repository) *</label>
-          <input id="gh-repo" type="text" placeholder="cam-nang-di-san-ninh-binh" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <input id="gh-repo" type="text" placeholder="Dia-danh-Du-Lich" class="w-full px-3 py-2 border rounded-xl text-sm" />
         </div>
         <div>
           <label class="block text-sm font-semibold mb-1">Nhánh lưu trữ (Branch)</label>
@@ -303,6 +423,13 @@
       'tin-nguong': 'Tín ngưỡng Dân gian'
     };
 
+    const CATEGORY_EN_MAP = {
+      'lich-su': 'Dynastic History',
+      'di-san': 'Heritage & Poetry',
+      'tam-linh': 'Spiritual Architecture',
+      'tin-nguong': 'Folk Beliefs'
+    };
+
     const CATEGORY_REVERSE_MAP = {
       'Lịch sử Vương triều': 'lich-su',
       'Di sản & Thi ca': 'di-san',
@@ -311,7 +438,6 @@
       'Tín ngưỡng Dân gian': 'tin-nguong'
     };
 
-    // Đọc đúng biến const ARTICLES_DATA từ assets/data.js
     let postsList = (typeof ARTICLES_DATA !== 'undefined' && Array.isArray(ARTICLES_DATA))
       ? [...ARTICLES_DATA]
       : (Array.isArray(window.DI_SAN_DATA) ? [...window.DI_SAN_DATA] : []);
@@ -357,18 +483,31 @@
       document.getElementById('gh-branch').value = branch;
       document.getElementById('gh-token').value = token;
 
+      const detectedProjectBase = (() => {
+        if (!window.location.origin.startsWith('http')) {
+          return 'https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich';
+        }
+        const pathDir = window.location.pathname.replace(/\/[^/]*$/, '');
+        return `${window.location.origin}${pathDir}`.replace(/\/+$/, '');
+      })();
+
       const defaultBase = (owner && repo)
         ? `https://${owner}.github.io/${repo}`
-        : (window.location.origin.startsWith('http') ? window.location.origin : 'https://username.github.io/di-san-ninh-binh');
-      document.getElementById('qr-base-url').value = localStorage.getItem('qr_base_url') || defaultBase;
+        : detectedProjectBase;
 
-      // Đọc đúng biến const SITE_CONFIG từ assets/site-config.js
+      let savedBase = localStorage.getItem('qr_base_url') || '';
+      if (!savedBase || savedBase === window.location.origin || savedBase.includes('username.github.io')) {
+        savedBase = defaultBase;
+        localStorage.setItem('qr_base_url', savedBase);
+      }
+      document.getElementById('qr-base-url').value = savedBase;
+
       if (typeof SITE_CONFIG !== 'undefined') {
         document.getElementById('cfg-banner').value = SITE_CONFIG.bannerImage || 'images/banner-ninh-binh.jpg';
         document.getElementById('cfg-banner-op').value = Math.round((SITE_CONFIG.bannerOpacity ?? 0.45) * 100);
         document.getElementById('val-banner-op').innerText = document.getElementById('cfg-banner-op').value;
-        document.getElementById('cfg-bg').value = SITE_CONFIG.pageBgImage || '';
-        document.getElementById('cfg-bg-op').value = Math.round((SITE_CONFIG.pageBgOpacity ?? 0.08) * 100);
+        document.getElementById('cfg-bg').value = SITE_CONFIG.bgImage ?? SITE_CONFIG.pageBgImage ?? '';
+        document.getElementById('cfg-bg-op').value = Math.round((SITE_CONFIG.bgOpacity ?? SITE_CONFIG.pageBgOpacity ?? 0.08) * 100);
         document.getElementById('val-bg-op').innerText = document.getElementById('cfg-bg-op').value;
       }
 
@@ -399,6 +538,7 @@
       const idVal = document.getElementById('f-id').value.trim() || getNextPostId();
       if (slug && !document.getElementById('f-img-file').files.length) {
         document.getElementById('f-img-path').value = `${idVal}-${slug}.jpg`;
+        document.getElementById('f-img2-path').value = `${idVal}-${slug}-2.jpg`;
       }
       updateLiveQR();
     }
@@ -429,7 +569,7 @@
     }
 
     function renderQrFromInput() {
-      const targetUrl = document.getElementById('qr-target-url').value.trim() || 'https://ninhbinh.vn';
+      const targetUrl = document.getElementById('qr-target-url').value.trim() || 'https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich';
       const ecc = document.getElementById('qr-ecc-level').value || 'L';
       const eccTextMap = {
         L: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level L (7%)',
@@ -438,47 +578,63 @@
       };
       document.getElementById('qr-spec-label').innerText = eccTextMap[ecc];
 
+      const previewBox = document.getElementById('qr-preview-box');
       if (typeof qrcode === 'function') {
         const qr = qrcode(0, ecc);
         qr.addData(targetUrl);
         qr.make();
         const svgTag = qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
         currentSvgString = svgTag;
-        document.getElementById('qr-preview-box').innerHTML = svgTag;
+        previewBox.innerHTML = svgTag;
+      } else {
+        // Phương án dự phòng nếu thư viện CDN chưa tải được
+        const fallbackUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=${ecc}&data=${encodeURIComponent(targetUrl)}`;
+        currentSvgString = "";
+        previewBox.innerHTML = `<img id="qr-fallback-img" src="${fallbackUrl}" alt="Mã QR" class="w-[200px] h-[200px] mx-auto block" crossorigin="anonymous" />`;
       }
     }
 
     function downloadQrSvg() {
-      if (!currentSvgString) return;
       const slug = document.getElementById('f-slug').value.trim() || 'ma-qr-di-san';
-      const blob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `QR-${slug}.svg`;
-      a.click();
+      if (currentSvgString) {
+        const blob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `QR-${slug}.svg`;
+        a.click();
+      } else {
+        const targetUrl = document.getElementById('qr-target-url').value.trim();
+        const ecc = document.getElementById('qr-ecc-level').value || 'L';
+        window.open(`https://api.qrserver.com/v1/create-qr-code/?size=500x500&format=svg&ecc=${ecc}&data=${encodeURIComponent(targetUrl)}`, '_blank');
+      }
     }
 
     function downloadQrPng() {
-      if (!currentSvgString) return;
       const slug = document.getElementById('f-slug').value.trim() || 'ma-qr-di-san';
-      const svgBlob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(svgBlob);
-      const img = new Image();
-      img.onload = function () {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1000;
-        canvas.height = 1000;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, 1000, 1000);
-        ctx.drawImage(img, 0, 0, 1000, 1000);
-        URL.revokeObjectURL(url);
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = `QR-${slug}.png`;
-        a.click();
-      };
-      img.src = url;
+      if (currentSvgString) {
+        const svgBlob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1000;
+          canvas.height = 1000;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, 1000, 1000);
+          ctx.drawImage(img, 0, 0, 1000, 1000);
+          URL.revokeObjectURL(url);
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `QR-${slug}.png`;
+          a.click();
+        };
+        img.src = url;
+      } else {
+        const targetUrl = document.getElementById('qr-target-url').value.trim();
+        const ecc = document.getElementById('qr-ecc-level').value || 'L';
+        window.open(`https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&format=png&ecc=${ecc}&data=${encodeURIComponent(targetUrl)}`, '_blank');
+      }
     }
 
     function extractYoutubeId(url) {
@@ -507,11 +663,13 @@
     function renderPostsTable() {
       const tbody = document.getElementById('posts-table-body');
       document.getElementById('post-count-badge').innerText = `${postsList.length} bài viết`;
-      tbody.innerHTML = postsList.map((p, idx) => `
+      tbody.innerHTML = postsList.map((p, idx) => {
+        const enTitle = p.title_en || p.titleEn || '';
+        return `
         <tr class="hover:bg-slate-50">
           <td class="p-3 font-mono font-bold text-emerald-900">${p.id || String(idx + 1).padStart(2, '0')}</td>
           <td class="p-3">
-            <div class="font-semibold text-slate-900">${p.title}</div>
+            <div class="font-semibold text-slate-900">${p.title} ${enTitle ? `<span class="text-xs font-normal text-sky-700">/ ${enTitle}</span>` : ''}</div>
             <div class="text-xs text-slate-500 line-clamp-1">${p.subtitle || ''}</div>
           </td>
           <td class="p-3 text-slate-600">${p.categoryLabel || CATEGORY_MAP[p.category] || p.category}</td>
@@ -522,30 +680,50 @@
             <button onclick="deletePost(${idx})" class="px-2.5 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded text-xs font-semibold">Xóa</button>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function clearEditorFields() {
+      [
+        'f-title', 'f-title-en', 'f-slug', 'f-subtitle', 'f-subtitle-en',
+        'f-loc', 'f-loc-en', 'f-rank', 'f-rank-en', 'f-time', 'f-time-en',
+        'f-desc', 'f-desc-en', 'f-img-path', 'f-img2-path',
+        'f-img1-cap-vi', 'f-img1-cap-en', 'f-img2-cap-vi', 'f-img2-cap-en',
+        'f-video', 'f-vid-cap-vi', 'f-vid-cap-en', 'f-vid-src-vi', 'f-vid-src-en',
+        'f-map', 'f-sec1', 'f-sec1-en', 'f-sec2', 'f-sec2-en', 'f-sec3', 'f-sec3-en'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('f-img1-src-vi').value = 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình';
+      document.getElementById('f-img1-src-en').value = 'Photo / Source: Ninh Binh Heritage Project Archive';
+      document.getElementById('f-img2-src-vi').value = 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình';
+      document.getElementById('f-img2-src-en').value = 'Photo / Source: Ninh Binh Heritage Project Archive';
     }
 
     async function editPost(idx) {
       const p = postsList[idx];
       switchTab(1);
+      clearEditorFields();
       selectedImageBase64 = "";
       document.getElementById('f-img-file').value = "";
       document.getElementById('form-heading').innerText = `Chỉnh Sửa Bài Viết (${p.id}): ${p.title}`;
       document.getElementById('f-id').value = p.id || String(idx + 1).padStart(2, '0');
       document.getElementById('f-title').value = p.title || '';
+      document.getElementById('f-title-en').value = p.title_en || p.titleEn || '';
       document.getElementById('f-slug').value = p.slug || toSlug(p.title);
       document.getElementById('f-cat').value = p.category || CATEGORY_REVERSE_MAP[p.categoryLabel] || 'lich-su';
       document.getElementById('f-subtitle').value = p.subtitle || '';
+      document.getElementById('f-subtitle-en').value = p.subtitle_en || p.subtitleEn || '';
       document.getElementById('f-loc').value = p.location || '';
+      document.getElementById('f-loc-en').value = p.location_en || p.locationEn || '';
       document.getElementById('f-desc').value = p.summary || p.description || '';
-      document.getElementById('f-img-path').value = (p.image || '').replace(/^(\.\.\/)?images\//, '');
+      document.getElementById('f-desc-en').value = p.summary_en || p.summaryEn || '';
+      const imgClean = (p.image || '').replace(/^(\.\.\/)?images\//, '');
+      document.getElementById('f-img-path').value = imgClean;
+      document.getElementById('f-img2-path').value = imgClean ? imgClean.replace(/(\.[^.]+)$/, '-2$1') : '';
       document.getElementById('f-map').value = p.mapQuery || '';
-      document.getElementById('f-rank').value = '';
-      document.getElementById('f-time').value = '';
-      document.getElementById('f-sec1').value = '';
-      document.getElementById('f-sec2').value = '';
-      document.getElementById('f-sec3').value = '';
-      document.getElementById('f-video').value = '';
       previewYoutube();
       updateLiveQR();
 
@@ -560,64 +738,125 @@
       }
     }
 
-    // Phân tích đúng cấu trúc HTML của 11 bài viết chuẩn trong thư mục bai-viet/
+    function getTextByLang(rootEl, lang) {
+      if (!rootEl) return '';
+      const langNode = rootEl.querySelector(`[data-lang-block="${lang}"]`);
+      if (langNode) return langNode.textContent.trim();
+      return lang === 'vi' ? rootEl.textContent.trim() : '';
+    }
+
     function parseHtmlIntoForm(htmlText) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
 
       const h1 = doc.querySelector('main header h1');
-      if (h1 && h1.textContent.trim()) {
-        document.getElementById('f-title').value = h1.textContent.trim();
+      if (h1) {
+        const viTitle = getTextByLang(h1, 'vi');
+        const enTitle = getTextByLang(h1, 'en');
+        if (viTitle) document.getElementById('f-title').value = viTitle;
+        if (enTitle) document.getElementById('f-title-en').value = enTitle;
       }
+
       const badge = doc.querySelector('main header span');
       if (badge) {
-        const idMatch = badge.textContent.match(/Địa danh số\s*(\d+)/i);
+        const idMatch = badge.textContent.match(/(?:Địa danh số|Heritage Site #)\s*(\d+)/i);
         if (idMatch) document.getElementById('f-id').value = idMatch[1];
       }
-      const subP = doc.querySelector('main header p');
-      if (subP && subP.textContent.trim()) {
-        document.getElementById('f-subtitle').value = subP.textContent.trim();
+
+      const headerPs = doc.querySelectorAll('main header > p');
+      if (headerPs.length >= 2) {
+        document.getElementById('f-subtitle').value = headerPs[0].textContent.trim();
+        document.getElementById('f-subtitle-en').value = headerPs[1].textContent.trim();
+      } else if (headerPs.length === 1) {
+        document.getElementById('f-subtitle').value = headerPs[0].textContent.trim();
       }
 
-      // 3 ô thông tin nhanh: Vị trí địa lý, Xếp hạng Di sản, Thời điểm lý tưởng
+      const mainFig = doc.querySelector('main > figure');
+      if (mainFig) {
+        const mainImg = mainFig.querySelector('img');
+        if (mainImg && mainImg.getAttribute('src')) {
+          document.getElementById('f-img-path').value = mainImg.getAttribute('src').replace(/^(\.\.\/)?images\//, '');
+        }
+        const capSpans = mainFig.querySelectorAll('figcaption > span');
+        if (capSpans.length >= 2) {
+          document.getElementById('f-img1-cap-vi').value = getTextByLang(capSpans[0], 'vi');
+          document.getElementById('f-img1-cap-en').value = getTextByLang(capSpans[0], 'en');
+          document.getElementById('f-img1-src-vi').value = getTextByLang(capSpans[1], 'vi');
+          document.getElementById('f-img1-src-en').value = getTextByLang(capSpans[1], 'en');
+        }
+      }
+
       const infoCards = doc.querySelectorAll('main > div.grid > div');
       if (infoCards.length >= 3) {
-        const locP = infoCards[0].querySelector('p');
-        const rankP = infoCards[1].querySelector('p');
-        const timeP = infoCards[2].querySelector('p');
-        if (locP) document.getElementById('f-loc').value = locP.textContent.trim();
-        if (rankP) document.getElementById('f-rank').value = rankP.textContent.trim();
-        if (timeP) document.getElementById('f-time').value = timeP.textContent.trim();
+        const parseCard = (card, viId, enId) => {
+          const ps = card.querySelectorAll('p');
+          if (ps.length >= 2) {
+            document.getElementById(viId).value = ps[0].textContent.trim();
+            document.getElementById(enId).value = ps[1].textContent.trim();
+          } else if (ps.length === 1) {
+            document.getElementById(viId).value = ps[0].textContent.trim();
+          }
+        };
+        parseCard(infoCards[0], 'f-loc', 'f-loc-en');
+        parseCard(infoCards[1], 'f-rank', 'f-rank-en');
+        parseCard(infoCards[2], 'f-time', 'f-time-en');
       }
 
-      // Các đoạn văn nằm dưới từng thẻ h2 trong <article class="article-body">
       const article = doc.querySelector('article.article-body');
       if (article) {
-        const sections = { 1: [], 2: [], 3: [] };
+        const secVi = { 1: [], 2: [], 3: [] };
+        const secEn = { 1: [], 2: [], 3: [] };
         let currentSec = 0;
+
         Array.from(article.children).forEach(el => {
           if (el.tagName === 'H2') {
             const txt = el.textContent.trim();
             if (txt.startsWith('1.')) currentSec = 1;
             else if (txt.startsWith('2.')) currentSec = 2;
             else if (txt.startsWith('3.')) currentSec = 3;
-          } else if (el.tagName === 'P' && currentSec > 0) {
-            sections[currentSec].push(el.textContent.trim());
+          } else if (currentSec > 0) {
+            if (el.tagName === 'P') {
+              secVi[currentSec].push(el.textContent.trim());
+            } else if (el.tagName === 'DIV' && el.getAttribute('data-lang-block') === 'vi') {
+              el.querySelectorAll('p').forEach(p => secVi[currentSec].push(p.textContent.trim()));
+            } else if (el.tagName === 'DIV' && el.getAttribute('data-lang-block') === 'en') {
+              el.querySelectorAll('p').forEach(p => secEn[currentSec].push(p.textContent.trim()));
+            }
           }
         });
-        if (sections[1].length) document.getElementById('f-sec1').value = sections[1].join('\n\n');
-        if (sections[2].length) document.getElementById('f-sec2').value = sections[2].join('\n\n');
-        if (sections[3].length) document.getElementById('f-sec3').value = sections[3].join('\n\n');
+
+        if (secVi[1].length) document.getElementById('f-sec1').value = secVi[1].join('\n\n');
+        if (secEn[1].length) document.getElementById('f-sec1-en').value = secEn[1].join('\n\n');
+        if (secVi[2].length) document.getElementById('f-sec2').value = secVi[2].join('\n\n');
+        if (secEn[2].length) document.getElementById('f-sec2-en').value = secEn[2].join('\n\n');
+        if (secVi[3].length) document.getElementById('f-sec3').value = secVi[3].join('\n\n');
+        if (secEn[3].length) document.getElementById('f-sec3-en').value = secEn[3].join('\n\n');
+
+        article.querySelectorAll('figure').forEach(fig => {
+          const ytFrame = fig.querySelector('iframe[src*="youtube.com"]');
+          const figImg = fig.querySelector('img');
+          const capSpans = fig.querySelectorAll('figcaption > span');
+          if (ytFrame) {
+            document.getElementById('f-video').value = ytFrame.src;
+            previewYoutube();
+            if (capSpans.length >= 2) {
+              document.getElementById('f-vid-cap-vi').value = getTextByLang(capSpans[0], 'vi');
+              document.getElementById('f-vid-cap-en').value = getTextByLang(capSpans[0], 'en');
+              document.getElementById('f-vid-src-vi').value = getTextByLang(capSpans[1], 'vi');
+              document.getElementById('f-vid-src-en').value = getTextByLang(capSpans[1], 'en');
+            }
+          } else if (figImg) {
+            document.getElementById('f-img2-path').value = (figImg.getAttribute('src') || '').replace(/^(\.\.\/)?images\//, '');
+            if (capSpans.length >= 2) {
+              document.getElementById('f-img2-cap-vi').value = getTextByLang(capSpans[0], 'vi');
+              document.getElementById('f-img2-cap-en').value = getTextByLang(capSpans[0], 'en');
+              document.getElementById('f-img2-src-vi').value = getTextByLang(capSpans[1], 'vi');
+              document.getElementById('f-img2-src-en').value = getTextByLang(capSpans[1], 'en');
+            }
+          }
+        });
       }
 
-      // Video YouTube nếu có
-      const ytFrame = doc.querySelector('iframe[src*="youtube.com"]');
-      if (ytFrame && ytFrame.src) {
-        document.getElementById('f-video').value = ytFrame.src;
-        previewYoutube();
-      }
-
-      // Google Maps query
       const mapSec = doc.querySelector('#google-map-section');
       if (mapSec && mapSec.getAttribute('data-map-query')) {
         document.getElementById('f-map').value = mapSec.getAttribute('data-map-query');
@@ -629,6 +868,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
+        clearEditorFields();
         parseHtmlIntoForm(e.target.result);
         const slug = file.name.replace('.html', '');
         document.getElementById('f-slug').value = slug;
@@ -637,10 +877,13 @@
           document.getElementById('f-id').value = matched.id;
           document.getElementById('f-cat').value = matched.category;
           document.getElementById('f-desc').value = matched.summary || '';
-          document.getElementById('f-img-path').value = matched.image || '';
+          document.getElementById('f-desc-en').value = matched.summary_en || matched.summaryEn || '';
+          if (!document.getElementById('f-img-path').value) {
+            document.getElementById('f-img-path').value = matched.image || '';
+          }
         }
         updateLiveQR();
-        alert('Đã nạp thành công nội dung từ tệp ' + file.name);
+        alert('Đã nạp thành công nội dung song ngữ từ tệp ' + file.name);
       };
       reader.readAsText(file, 'UTF-8');
     }
@@ -652,10 +895,8 @@
     }
 
     function resetForm() {
-      document.getElementById('form-heading').innerText = 'Thêm Địa Danh Di Sản Mới';
-      ['f-title', 'f-slug', 'f-subtitle', 'f-loc', 'f-rank', 'f-time', 'f-desc', 'f-img-path', 'f-video', 'f-map', 'f-sec1', 'f-sec2', 'f-sec3'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
+      document.getElementById('form-heading').innerText = 'Thêm Địa Danh Di Sản Mới (Song Ngữ)';
+      clearEditorFields();
       document.getElementById('f-img-file').value = '';
       selectedImageBase64 = '';
       document.getElementById('f-id').value = getNextPostId();
@@ -668,55 +909,108 @@
         .split(/\n\s*\n/)
         .map(p => p.trim())
         .filter(Boolean)
-        .map(p => `      <p>${p.replace(/\n/g, '<br>')}</p>`)
+        .map(p => `        <p>${p.replace(/\n/g, '<br>')}</p>`)
         .join('\n');
     }
 
     function buildArticleHtml() {
       const id = document.getElementById('f-id').value.trim() || getNextPostId();
-      const title = document.getElementById('f-title').value.trim();
+      const titleVi = document.getElementById('f-title').value.trim();
+      const titleEn = document.getElementById('f-title-en').value.trim() || titleVi;
       const slug = document.getElementById('f-slug').value.trim();
-      const subtitle = document.getElementById('f-subtitle').value.trim();
-      const catKey = document.getElementById('f-cat').value;
-      const catLabel = CATEGORY_MAP[catKey] || 'Di sản & Thi ca';
-      const loc = document.getElementById('f-loc').value.trim() || 'Tỉnh Ninh Bình';
-      const rank = document.getElementById('f-rank').value.trim() || 'Di tích Lịch sử – Văn hóa';
-      const bestTime = document.getElementById('f-time').value.trim() || 'Quanh năm';
-      const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '');
-      const img2File = imgFile.replace(/(\.[^.]+)$/, '-2$1');
-      const ytId = extractYoutubeId(document.getElementById('f-video').value.trim());
-      const mapQuery = document.getElementById('f-map').value.trim() || `${title}, Ninh Bình`;
-      const sec1Html = paragraphsToHtml(document.getElementById('f-sec1').value.trim());
-      const sec2Html = paragraphsToHtml(document.getElementById('f-sec2').value.trim());
-      const sec3Html = paragraphsToHtml(document.getElementById('f-sec3').value.trim());
+      const subVi = document.getElementById('f-subtitle').value.trim();
+      const subEn = document.getElementById('f-subtitle-en').value.trim() || subVi;
 
-      // Tìm bài trước / bài tiếp theo trong danh sách
+      const catKey = document.getElementById('f-cat').value;
+      const catVi = CATEGORY_MAP[catKey] || 'Di sản & Thi ca';
+      const catEn = CATEGORY_EN_MAP[catKey] || 'Heritage & Poetry';
+
+      const locVi = document.getElementById('f-loc').value.trim() || 'Tỉnh Ninh Bình';
+      const locEn = document.getElementById('f-loc-en').value.trim() || 'Ninh Binh Province';
+      const rankVi = document.getElementById('f-rank').value.trim() || 'Di tích Lịch sử – Văn hóa';
+      const rankEn = document.getElementById('f-rank-en').value.trim() || 'Historical and Cultural Monument';
+      const timeVi = document.getElementById('f-time').value.trim() || 'Quanh năm';
+      const timeEn = document.getElementById('f-time-en').value.trim() || 'Year-round';
+
+      const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '');
+      const img2File = (document.getElementById('f-img2-path').value.trim() || imgFile.replace(/(\.[^.]+)$/, '-2$1')).replace(/^(\.\.\/)?images\//, '');
+
+      const img1CapVi = document.getElementById('f-img1-cap-vi').value.trim() || `Toàn cảnh di tích ${titleVi}, Ninh Bình.`;
+      const img1CapEn = document.getElementById('f-img1-cap-en').value.trim() || `Panoramic view of ${titleEn}, Ninh Binh.`;
+      const img1SrcVi = document.getElementById('f-img1-src-vi').value.trim() || 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình';
+      const img1SrcEn = document.getElementById('f-img1-src-en').value.trim() || 'Photo / Source: Ninh Binh Heritage Project Archive';
+
+      const img2CapVi = document.getElementById('f-img2-cap-vi').value.trim() || `Kiến trúc và cảnh quan văn hóa tại ${titleVi}.`;
+      const img2CapEn = document.getElementById('f-img2-cap-en').value.trim() || `Architecture and cultural scenery at ${titleEn}.`;
+      const img2SrcVi = document.getElementById('f-img2-src-vi').value.trim() || 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình';
+      const img2SrcEn = document.getElementById('f-img2-src-en').value.trim() || 'Photo / Source: Ninh Binh Heritage Project Archive';
+
+      const ytId = extractYoutubeId(document.getElementById('f-video').value.trim());
+      const vidCapVi = document.getElementById('f-vid-cap-vi').value.trim() || `Video giới thiệu không gian văn hóa – cảnh quan ${titleVi}.`;
+      const vidCapEn = document.getElementById('f-vid-cap-en').value.trim() || `Introduction video showcasing the culture and landscape of ${titleEn}.`;
+      const vidSrcVi = document.getElementById('f-vid-src-vi').value.trim() || (ytId ? `Nguồn: Kênh YouTube (ID: ${ytId})` : 'Nguồn: Tư liệu Dự án Di Sản Ninh Bình');
+      const vidSrcEn = document.getElementById('f-vid-src-en').value.trim() || (ytId ? `Source: YouTube Channel (ID: ${ytId})` : 'Source: Ninh Binh Heritage Project Archive');
+
+      const mapQuery = document.getElementById('f-map').value.trim() || `${titleVi}, Ninh Bình`;
+
+      const sec1ViHtml = paragraphsToHtml(document.getElementById('f-sec1').value.trim());
+      const sec1EnHtml = paragraphsToHtml(document.getElementById('f-sec1-en').value.trim() || document.getElementById('f-sec1').value.trim());
+      const sec2ViHtml = paragraphsToHtml(document.getElementById('f-sec2').value.trim());
+      const sec2EnHtml = paragraphsToHtml(document.getElementById('f-sec2-en').value.trim() || document.getElementById('f-sec2').value.trim());
+      const sec3ViHtml = paragraphsToHtml(document.getElementById('f-sec3').value.trim());
+      const sec3EnHtml = paragraphsToHtml(document.getElementById('f-sec3-en').value.trim() || document.getElementById('f-sec3').value.trim());
+
       const currentIndex = postsList.findIndex(item => item.slug === slug);
       const prevPost = currentIndex > 0 ? postsList[currentIndex - 1] : null;
       const nextPost = (currentIndex >= 0 && currentIndex < postsList.length - 1) ? postsList[currentIndex + 1] : null;
 
       const prevHtml = prevPost
-        ? `<a href="${prevPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">&larr; Bài trước</span><span class="font-serif-display font-bold text-emerald-950">${prevPost.id}. ${prevPost.title}</span></a>`
+        ? `<a href="${prevPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">${prevPost.id}. ${prevPost.title}</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">${prevPost.id}. ${prevPost.title_en || prevPost.titleEn || prevPost.title}</span>
+        </a>`
         : `<div class="flex-1"></div>`;
 
       const nextHtml = nextPost
-        ? `<a href="${nextPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right"><span class="text-xs text-stone-500 block">Bài tiếp theo &rarr;</span><span class="font-serif-display font-bold text-emerald-950">${nextPost.id}. ${nextPost.title}</span></a>`
+        ? `<a href="${nextPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">${nextPost.id}. ${nextPost.title}</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">${nextPost.id}. ${nextPost.title_en || nextPost.titleEn || nextPost.title}</span>
+        </a>`
         : `<div class="flex-1"></div>`;
 
       const videoBlock = ytId ? `
-      <div class="my-8">
-        <h3 class="font-serif-display text-xl font-bold text-emerald-950 mb-3">Video giới thiệu ${title}</h3>
-        <div class="aspect-video w-full rounded-xl overflow-hidden border border-stone-200 shadow-sm bg-black">
-          <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="Video ${title}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <!-- Khối Video giới thiệu có chú thích nguồn bản quyền -->
+      <figure class="my-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
+        <div class="px-4 py-2.5 bg-emerald-50/80 border-b border-stone-200">
+          <h3 class="font-serif-display text-lg font-bold text-emerald-950">
+            <span data-lang-block="vi">Video giới thiệu ${titleVi}</span>
+            <span data-lang-block="en" class="hidden">Introduction Video: ${titleEn}</span>
+          </h3>
         </div>
-      </div>` : '';
+        <div class="aspect-video w-full bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="Video ${titleVi}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">${vidCapVi}</span>
+            <span data-lang-block="en" class="hidden">${vidCapEn}</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">${vidSrcVi}</span>
+            <span data-lang-block="en" class="hidden">${vidSrcEn}</span>
+          </span>
+        </figcaption>
+      </figure>` : '';
 
       return `<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} – Di Sản Văn Hóa Ninh Bình</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>${titleVi} – Di Sản Văn Hóa Ninh Bình</title>
   <script src="https://cdn.tailwindcss.com"><\/script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -724,21 +1018,27 @@
 
   <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
         <div>
-          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
-          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
         </div>
       </a>
 
       <!-- Menu trên máy tính -->
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
         <div class="relative group">
           <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
-            Địa danh Văn hóa
+            <span data-lang-block="vi">Địa danh Văn hóa</span>
+            <span data-lang-block="en" class="hidden">Cultural Sites</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
@@ -746,24 +1046,45 @@
           </div>
         </div>
         <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
-          Bản đồ &amp; Chỉ đường
+          <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
+          <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
+        <!-- Nút chuyển ngôn ngữ VI | EN -->
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2.5 py-1 rounded-full text-stone-600 hover:text-emerald-900 transition">EN</button>
+        </div>
       </nav>
 
-      <!-- Nút mở menu trên điện thoại -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <!-- Cụm nút trên điện thoại -->
+      <div class="flex items-center gap-2 md:hidden">
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2 py-0.5 rounded-full text-stone-600">EN</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
-        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
-        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ &amp; chỉ đường</a>
-        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">
+          <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
+          <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
+        </a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">
+          <span data-lang-block="vi">Danh sách địa danh</span>
+          <span data-lang-block="en" class="hidden">Heritage Sites</span>
+        </p>
         <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
       </div>
     </div>
@@ -772,79 +1093,142 @@
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
     <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
-      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">
+        <span data-lang-block="vi">Trang chủ</span>
+        <span data-lang-block="en" class="hidden">Home</span>
+      </a>
       <span>/</span>
-      <span class="text-amber-800 font-medium">${catLabel}</span>
+      <span class="text-amber-800 font-medium">
+        <span data-lang-block="vi">${catVi}</span>
+        <span data-lang-block="en" class="hidden">${catEn}</span>
+      </span>
       <span>/</span>
-      <span class="text-stone-800 font-semibold">${title}</span>
+      <span class="text-stone-800 font-semibold">
+        <span data-lang-block="vi">${titleVi}</span>
+        <span data-lang-block="en" class="hidden">${titleEn}</span>
+      </span>
     </nav>
 
     <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        Địa danh số ${id} • ${catLabel}
+        <span data-lang-block="vi">Địa danh số ${id} • ${catVi}</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #${id} • ${catEn}</span>
       </span>
       <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
-        ${title}
+        <span data-lang-block="vi">${titleVi}</span>
+        <span data-lang-block="en" class="hidden">${titleEn}</span>
       </h1>
-      <p class="text-lg text-stone-600 leading-relaxed">${subtitle}</p>
+      <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">${subVi}</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">${subEn}</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính -->
-    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
       <img src="../images/${imgFile}"
-           alt="${title}"
-           class="w-full max-h-[480px] object-cover"
-           onerror="handlePublicFallbackImage(this, '${title.replace(/'/g, "\\'")}')">
+           alt="${titleVi.replace(/"/g, '&quot;')}"
+           class="w-full max-h-[480px] object-cover bg-emerald-950"
+           onerror="handlePublicFallbackImage(this, '${titleVi.replace(/'/g, "\\'")}')">
+      <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="italic">
+          <span data-lang-block="vi">${img1CapVi}</span>
+          <span data-lang-block="en" class="hidden">${img1CapEn}</span>
+        </span>
+        <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+          <span data-lang-block="vi">${img1SrcVi}</span>
+          <span data-lang-block="en" class="hidden">${img1SrcEn}</span>
+        </span>
+      </figcaption>
     </figure>
 
     <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
-        <p class="text-sm text-stone-800 font-medium">${loc}</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Vị trí địa lý</span>
+          <span data-lang-block="en" class="hidden">Location</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">${locVi}</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">${locEn}</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
-        <p class="text-sm text-stone-800 font-medium">${rank}</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Xếp hạng Di sản</span>
+          <span data-lang-block="en" class="hidden">Heritage Status</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">${rankVi}</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">${rankEn}</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
-        <p class="text-sm text-stone-800 font-medium">${bestTime}</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Thời điểm lý tưởng</span>
+          <span data-lang-block="en" class="hidden">Best Time to Visit</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">${timeVi}</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">${timeEn}</p>
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết -->
+    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
-        1. Bối cảnh lịch sử và nguồn gốc hình thành
+        <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
+        <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
       </h2>
-${sec1Html}
+      <div data-lang-block="vi" class="space-y-4">
+${sec1ViHtml}
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+${sec1EnHtml}
+      </div>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+        <span data-lang-block="vi">2. Đặc điểm kiến trúc và cảnh quan văn hóa</span>
+        <span data-lang-block="en" class="hidden">2. Architectural Features and Cultural Landscape</span>
       </h2>
-${sec2Html}
+      <div data-lang-block="vi" class="space-y-4">
+${sec2ViHtml}
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+${sec2EnHtml}
+      </div>
 
-      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
-      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
         <img src="../images/${img2File}"
-             alt="Cảnh quan ${title}"
+             alt="Cảnh quan ${titleVi.replace(/"/g, '&quot;')}"
              class="w-full max-h-[420px] object-cover"
              onerror="this.closest('figure').style.display='none'">
+        <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">${img2CapVi}</span>
+            <span data-lang-block="en" class="hidden">${img2CapEn}</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">${img2SrcVi}</span>
+            <span data-lang-block="en" class="hidden">${img2SrcEn}</span>
+          </span>
+        </figcaption>
       </figure>
 ${videoBlock}
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        3. Giá trị văn hóa – tâm linh tiêu biểu
+        <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
+        <span data-lang-block="en" class="hidden">3. Cultural and Spiritual Significance</span>
       </h2>
-${sec3Html}
+      <div data-lang-block="vi" class="space-y-4">
+${sec3ViHtml}
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+${sec3EnHtml}
+      </div>
     </article>
 
     <!-- Khối Bản đồ & Chỉ đường Google Maps -->
     <section id="google-map-section"
              data-map-query="${mapQuery.replace(/"/g, '&quot;')}"
-             data-place-title="${title.replace(/"/g, '&quot;')}">
+             data-place-title="${titleVi.replace(/"/g, '&quot;')}"
+             data-place-title-en="${titleEn.replace(/"/g, '&quot;')}">
     </section>
 
     <!-- Thanh chuyển bài Trước / Sau -->
@@ -857,30 +1241,43 @@ ${sec3Html}
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
-        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
-        <p class="text-sm text-stone-400 leading-relaxed">
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">
+          <span data-lang-block="vi">Di Sản Văn Hóa Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Ninh Binh Cultural Heritage</span>
+        </h3>
+        <p class="text-sm text-stone-400 leading-relaxed" data-lang-block="vi">
           Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+        <p class="text-sm text-stone-400 leading-relaxed hidden" data-lang-block="en">
+          Digital handbook introducing the most iconic historical sites, spiritual architecture, and scenic landscapes of Hoa Lu Ancient Capital.
         </p>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Khám phá nhanh</span>
+          <span data-lang-block="en" class="hidden">Quick Explore</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
-          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
-          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition"><span data-lang-block="vi">Cố đô Hoa Lư</span><span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span></a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể danh thắng Tràng An</span><span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span></a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể Chùa Bái Đính</span><span data-lang-block="en" class="hidden">Bai Dinh Pagoda Complex</span></a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Điều hướng</span>
+          <span data-lang-block="en" class="hidden">Navigation</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="../index.html" class="hover:text-white transition">&larr; Quay về Trang chủ</a></li>
-          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
-          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+          <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
-      Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.
+      <span data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">Ninh Binh Culture &amp; Tourism Digital Handbook.</span>
     </div>
   </footer>
 
@@ -892,12 +1289,15 @@ ${sec3Html}
     }
 
     function generateDataJsContent() {
-      return `// Cơ sở dữ liệu danh sách bài viết Di Sản Văn Hóa Ninh Bình\nconst ARTICLES_DATA = ${JSON.stringify(postsList, null, 2)};\n`;
+      return `// Cơ sở dữ liệu song ngữ Việt - Anh danh sách bài viết Di Sản Văn Hóa Ninh Bình
+const ARTICLES_DATA = ${JSON.stringify(postsList, null, 2)};
+`;
     }
 
     function upsertCurrentPostToData() {
       const id = document.getElementById('f-id').value.trim() || getNextPostId();
       const title = document.getElementById('f-title').value.trim();
+      const titleEn = document.getElementById('f-title-en').value.trim() || title;
       const slug = document.getElementById('f-slug').value.trim();
       const catKey = document.getElementById('f-cat').value;
       const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '');
@@ -906,13 +1306,18 @@ ${sec3Html}
         id: id,
         slug: slug,
         title: title,
+        title_en: titleEn,
         subtitle: document.getElementById('f-subtitle').value.trim(),
+        subtitle_en: document.getElementById('f-subtitle-en').value.trim() || document.getElementById('f-subtitle').value.trim(),
         category: catKey,
         categoryLabel: CATEGORY_MAP[catKey] || 'Di sản & Thi ca',
+        categoryLabel_en: CATEGORY_EN_MAP[catKey] || 'Heritage & Poetry',
         location: document.getElementById('f-loc').value.trim() || 'Tỉnh Ninh Bình',
+        location_en: document.getElementById('f-loc-en').value.trim() || 'Ninh Binh Province',
         mapQuery: document.getElementById('f-map').value.trim() || `${title}, Ninh Bình`,
         image: imgFile,
-        summary: document.getElementById('f-desc').value.trim()
+        summary: document.getElementById('f-desc').value.trim(),
+        summary_en: document.getElementById('f-desc-en').value.trim() || document.getElementById('f-desc').value.trim()
       };
 
       const existIdx = postsList.findIndex(item => item.slug === slug || item.id === id);
@@ -949,10 +1354,15 @@ ${sec3Html}
     }
 
     function saveGithubConfig() {
-      localStorage.setItem('gh_owner', document.getElementById('gh-owner').value.trim());
-      localStorage.setItem('gh_repo', document.getElementById('gh-repo').value.trim());
+      const owner = document.getElementById('gh-owner').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      localStorage.setItem('gh_owner', owner);
+      localStorage.setItem('gh_repo', repo);
       localStorage.setItem('gh_branch', document.getElementById('gh-branch').value.trim() || 'main');
       localStorage.setItem('gh_token', document.getElementById('gh-token').value.trim());
+      if (owner && repo) {
+        localStorage.setItem('qr_base_url', `https://${owner}.github.io/${repo}`);
+      }
       document.getElementById('gh-status').innerText = 'Đã lưu cấu hình GitHub API thành công!';
       initAdmin();
     }
@@ -993,7 +1403,7 @@ ${sec3Html}
       if (!slug) return alert('Vui lòng nhập tên địa danh!');
 
       const statusEl = document.getElementById('publish-status');
-      statusEl.innerText = 'Đang đồng bộ bài viết và dữ liệu lên GitHub...';
+      statusEl.innerText = 'Đang đồng bộ bài viết song ngữ và dữ liệu lên GitHub...';
 
       try {
         const dataJsContent = upsertCurrentPostToData();
@@ -1003,7 +1413,7 @@ ${sec3Html}
         if (selectedImageBase64 && imgFile) {
           await pushFileGithub(owner, repo, branch, token, `images/${imgFile}`, selectedImageBase64, `Tải ảnh ${imgFile}`);
         }
-        await pushFileGithub(owner, repo, branch, token, `bai-viet/${slug}.html`, toBase64Utf8(htmlContent), `Cập nhật bài viết ${slug}`);
+        await pushFileGithub(owner, repo, branch, token, `bai-viet/${slug}.html`, toBase64Utf8(htmlContent), `Cập nhật bài viết song ngữ ${slug}`);
         await pushFileGithub(owner, repo, branch, token, 'assets/data.js', toBase64Utf8(dataJsContent), `Cập nhật danh mục assets/data.js`);
         statusEl.innerText = 'Đồng bộ thành công lên GitHub! Mã QR tĩnh đã sẵn sàng tải xuống ở cột bên phải.';
       } catch (err) {
@@ -1015,10 +1425,14 @@ ${sec3Html}
       const cfg = {
         bannerImage: document.getElementById('cfg-banner').value.trim() || 'images/banner-ninh-binh.jpg',
         bannerOpacity: Number(document.getElementById('cfg-banner-op').value) / 100,
+        bgImage: document.getElementById('cfg-bg').value.trim(),
+        bgOpacity: Number(document.getElementById('cfg-bg-op').value) / 100,
         pageBgImage: document.getElementById('cfg-bg').value.trim(),
         pageBgOpacity: Number(document.getElementById('cfg-bg-op').value) / 100
       };
-      return `// Cấu hình giao diện Trang chủ Di Sản Văn Hóa Ninh Bình\nconst SITE_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`;
+      return `// Cấu hình giao diện Trang chủ Di Sản Văn Hóa Ninh Bình
+window.SITE_CONFIG = ${JSON.stringify(cfg, null, 2)};
+`;
     }
 
     function saveSiteConfig() {
