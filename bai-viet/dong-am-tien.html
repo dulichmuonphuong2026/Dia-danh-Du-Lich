@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Chùa và Động Am Tiên – Di Sản Văn Hóa Ninh Bình</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/style.css">
@@ -11,21 +12,27 @@
 
   <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
         <div>
-          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
-          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
         </div>
       </a>
 
       <!-- Menu trên máy tính -->
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
         <div class="relative group">
           <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
-            Địa danh Văn hóa
+            <span data-lang-block="vi">Địa danh Văn hóa</span>
+            <span data-lang-block="en" class="hidden">Cultural Sites</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
@@ -33,24 +40,45 @@
           </div>
         </div>
         <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
-          Bản đồ & Chỉ đường
+          <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
+          <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
+        <!-- Nút chuyển ngôn ngữ VI | EN -->
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2.5 py-1 rounded-full text-stone-700 hover:text-emerald-900 transition">EN</button>
+        </div>
       </nav>
 
-      <!-- Nút mở menu trên điện thoại -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <!-- Cụm nút trên điện thoại -->
+      <div class="flex items-center gap-2 md:hidden">
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2 py-0.5 rounded-full text-stone-700">EN</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
-        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
-        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ & chỉ đường</a>
-        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">
+          <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
+          <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
+        </a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">
+          <span data-lang-block="vi">Danh sách địa danh</span>
+          <span data-lang-block="en" class="hidden">Heritage Sites</span>
+        </p>
         <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
       </div>
     </div>
@@ -59,73 +87,137 @@
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
     <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
-      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">
+        <span data-lang-block="vi">Trang chủ</span>
+        <span data-lang-block="en" class="hidden">Home</span>
+      </a>
       <span>/</span>
-      <span class="text-amber-800 font-medium">Lịch sử Vương triều</span>
+      <span class="text-amber-800 font-medium">
+        <span data-lang-block="vi">Lịch sử Vương triều</span>
+        <span data-lang-block="en" class="hidden">Dynastic History</span>
+      </span>
       <span>/</span>
-      <span class="text-stone-800 font-semibold">Chùa và Động Am Tiên</span>
+      <span class="text-stone-800 font-semibold">
+        <span data-lang-block="vi">Chùa và Động Am Tiên</span>
+        <span data-lang-block="en" class="hidden">Am Tien Pagoda and Grotto</span>
+      </span>
     </nav>
 
     <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        Địa danh số 06 • Lịch sử Vương triều
+        <span data-lang-block="vi">Địa danh số 06 • Lịch sử Vương triều</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #06 • Dynastic History</span>
       </span>
       <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
-        Chùa và Động Am Tiên
+        <span data-lang-block="vi">Chùa và Động Am Tiên</span>
+        <span data-lang-block="en" class="hidden">Am Tien Pagoda and Grotto</span>
       </h1>
-      <p class="text-lg text-stone-600 leading-relaxed">'Tuyệt Tình Cốc' trầm mặc gắn với Thái hậu Dương Vân Nga</p>
+      <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">'Tuyệt Tình Cốc' trầm mặc gắn với Thái hậu Dương Vân Nga</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">The tranquil 'Tuyet Tinh Coc' valley associated with Empress Dowager Duong Van Nga</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính -->
-    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
       <img src="../images/06-dong-am-tien.jpg"
            alt="Chùa và Động Am Tiên"
-           class="w-full max-h-[480px] object-cover"
+           class="w-full max-h-[480px] object-cover bg-emerald-950"
            onerror="handlePublicFallbackImage(this, 'Chùa và Động Am Tiên')">
+      <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="italic">
+          <span data-lang-block="vi">Hồ nước xanh ngọc bích bao bọc bởi vách núi đá vôi dựng đứng tại Động Am Tiên, Hoa Lư.</span>
+          <span data-lang-block="en" class="hidden">Emerald lake encircled by sheer limestone cliffs at Am Tien Grotto, Hoa Lu.</span>
+        </span>
+        <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+          <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+        </span>
+      </figcaption>
     </figure>
 
     <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
-        <p class="text-sm text-stone-800 font-medium">Cách cửa Đông đền vua Đinh khoảng 400 m, Hoa Lư, Ninh Bình</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Vị trí địa lý</span>
+          <span data-lang-block="en" class="hidden">Location</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Cách cửa Đông đền vua Đinh khoảng 400 m, Hoa Lư, Ninh Bình</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">About 400 m from the East Gate of King Dinh's Temple, Hoa Lu, Ninh Binh</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
-        <p class="text-sm text-stone-800 font-medium">Di tích Quốc gia đặc biệt thuộc Quần thể Cố đô Hoa Lư</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Xếp hạng Di sản</span>
+          <span data-lang-block="en" class="hidden">Heritage Status</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Di tích Quốc gia đặc biệt thuộc Quần thể Cố đô Hoa Lư</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Special National Monument within the Hoa Lu Ancient Capital Complex</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
-        <p class="text-sm text-stone-800 font-medium">Tháng 1 – Tháng 3 Âm lịch hoặc mùa thu trời trong xanh</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Thời điểm lý tưởng</span>
+          <span data-lang-block="en" class="hidden">Best Time to Visit</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Tháng 1 – Tháng 3 Âm lịch hoặc mùa thu trời trong xanh</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">1st – 3rd Lunar Months or clear autumn days</p>
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết -->
+    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
-        1. Bối cảnh lịch sử và nguồn gốc hình thành
+        <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
+        <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
       </h2>
-      <p>Vào thế kỷ X, động Am Tiên nằm tiếp giáp với thành Đông của kinh đô Hoa Lư. Tương truyền, vua Đinh Tiên Hoàng từng dùng thung lũng hiểm trở này làm nơi nuôi hổ báo và giao cho cha con quan tăng lục Trương Ma Ni cải tạo thành pháp trường xử án để răn đe kẻ có tội. Sau khi vua Lê Đại Hành băng hà (năm 1005), Thái hậu Dương Vân Nga – người phụ nữ đặc biệt của lịch sử Việt Nam từng làm hoàng hậu của hai triều vua – đã chọn Am Tiên làm nơi xuất gia tu hành những năm cuối đời với pháp danh Bảo Quang Hoàng Thái hậu.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Vào thế kỷ X, động Am Tiên nằm tiếp giáp với thành Đông của kinh đô Hoa Lư. Tương truyền, vua Đinh Tiên Hoàng từng dùng thung lũng hiểm trở này làm nơi nuôi hổ báo và giao cho cha con quan tăng lục Trương Ma Ni cải tạo thành pháp trường xử án để răn đe kẻ có tội. Sau khi vua Lê Đại Hành băng hà (năm 1005), Thái hậu Dương Vân Nga – người phụ nữ đặc biệt của lịch sử Việt Nam từng làm hoàng hậu của hai triều vua – đã chọn Am Tiên làm nơi xuất gia tu hành những năm cuối đời với pháp danh Bảo Quang Hoàng Thái hậu.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>In the 10th century, Am Tien Grotto bordered the eastern wall of Hoa Lu Capital. Legend recounts that King Dinh Tien Hoang kept tigers and leopards in this secluded valley and tasked Buddhist official Truong Ma Ni with establishing an execution ground to deter wrongdoers. Following the passing of King Le Dai Hanh in 1005, Empress Dowager Duong Van Nga—a remarkable figure in Vietnamese history who served as empress to two dynasties—chose Am Tien to take monastic vows under the Dharma name Bao Quang Hoang Thai Hau.</p>
+      </div>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+        <span data-lang-block="vi">2. Đặc điểm kiến trúc và cảnh quan văn hóa</span>
+        <span data-lang-block="en" class="hidden">2. Architectural Features and Cultural Landscape</span>
       </h2>
-      <p>Phần lớn khu vực Am Tiên là một thung lũng ngập nước (xưa gọi là Ao Giải) xanh biếc như ngọc, xung quanh bốn bề là vách núi đá vôi dựng đứng tạo thành một thế giới biệt lập như 'Tuyệt Tình Cốc'.</p>
-      <p>Du khách đi qua đường hầm xuyên núi, men theo bờ hồ rồi leo 205 bậc đá men vách núi để tới cửa động Am Tiên (còn gọi là Hang Rồng vì cửa hang giống miệng rồng). Bên trong hang là ngôi chùa cổ thờ Phật, Thiền sư Nguyễn Minh Không, cùng đền thờ Thái hậu Dương Vân Nga và cha con đại thần Trương Ma Ni.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Phần lớn khu vực Am Tiên là một thung lũng ngập nước (xưa gọi là Ao Giải) xanh biếc như ngọc, xung quanh bốn bề là vách núi đá vôi dựng đứng tạo thành một thế giới biệt lập như 'Tuyệt Tình Cốc'.</p>
+        <p>Du khách đi qua đường hầm xuyên núi, men theo bờ hồ rồi leo 205 bậc đá men vách núi để tới cửa động Am Tiên (còn gọi là Hang Rồng vì cửa hang giống miệng rồng). Bên trong hang là ngôi chùa cổ thờ Phật, Thiền sư Nguyễn Minh Không, cùng đền thờ Thái hậu Dương Vân Nga và cha con đại thần Trương Ma Ni.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Most of Am Tien consists of a jade-green flooded valley (historically known as Ao Giai), completely enclosed by sheer limestone cliffs that create a secluded realm often likened to a 'hidden paradise valley.'</p>
+        <p>Visitors pass through a mountain tunnel, follow the lakeshore, and ascend 205 cliffside stone steps to reach Am Tien Grotto (also called Dragon Cave for its dragon-mouth entrance). Inside lies an ancient pagoda worshipping Buddha, Zen Master Nguyen Minh Khong, Empress Dowager Duong Van Nga, and the Truong Ma Ni officials.</p>
+      </div>
 
-      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2.jpg trong thư mục images/) -->
-      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
         <img src="../images/06-dong-am-tien-2.jpg"
              alt="Cảnh quan Chùa và Động Am Tiên"
              class="w-full max-h-[420px] object-cover"
              onerror="this.closest('figure').style.display='none'">
+        <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">Lối lên chùa cổ và cửa động Am Tiên gắn liền với huyền sử Thái hậu Dương Vân Nga.</span>
+            <span data-lang-block="en" class="hidden">Stone stairway leading to the ancient pagoda and Am Tien Grotto tied to Empress Dowager Duong Van Nga.</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+            <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+          </span>
+        </figcaption>
       </figure>
 
+
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        3. Giá trị văn hóa – tâm linh tiêu biểu
+        <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
+        <span data-lang-block="en" class="hidden">3. Cultural and Spiritual Significance</span>
       </h2>
-      <p>Am Tiên mang vẻ đẹp trầm mặc, u tịch và nhuốm màu huyền sử. Nơi đây lưu giữ bài thơ truyền khẩu khắc trên vách chùa ca ngợi công đức và nỗi niềm nhân thế của Thái hậu Dương Vân Nga: 'Hai vai gồng gánh hai vua / Hai triều hoàng hậu, tu chùa Am Tiên / Theo chồng đánh Tống bình Chiêm / Có công với nước, vô duyên với đời'.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Am Tiên mang vẻ đẹp trầm mặc, u tịch và nhuốm màu huyền sử. Nơi đây lưu giữ bài thơ truyền khẩu khắc trên vách chùa ca ngợi công đức và nỗi niềm nhân thế của Thái hậu Dương Vân Nga: 'Hai vai gồng gánh hai vua / Hai triều hoàng hậu, tu chùa Am Tiên / Theo chồng đánh Tống bình Chiêm / Có công với nước, vô duyên với đời'.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Am Tien exudes a solemn, contemplative beauty steeped in historical legend. A traditional poem inscribed on the pagoda wall commemorates Empress Dowager Duong Van Nga's devotion and sacrifice across two dynasties in defending the nation against Song and Champa invasions.</p>
+      </div>
     </article>
 
     <!-- Khối Bản đồ & Chỉ đường Google Maps -->
@@ -136,38 +228,59 @@
 
     <!-- Thanh chuyển bài Trước / Sau -->
     <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
-      <a href="chua-bich-dong.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">← Bài trước</span><span class="font-serif-display font-bold text-emerald-950">05. Chùa Bích Động</span></a>
-      <a href="den-thai-vi.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right"><span class="text-xs text-stone-500 block">Bài tiếp theo →</span><span class="font-serif-display font-bold text-emerald-950">07. Đền Thái Vi</span></a>
+      <a href="chua-bich-dong.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">05. Chùa Bích Động</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">05. Bich Dong Pagoda</span>
+        </a>
+      <a href="den-thai-vi.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">07. Đền Thái Vi</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">07. Thai Vi Temple</span>
+        </a>
     </div>
   </main>
 
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
-        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
-        <p class="text-sm text-stone-400 leading-relaxed">
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">
+          <span data-lang-block="vi">Di Sản Văn Hóa Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Ninh Binh Cultural Heritage</span>
+        </h3>
+        <p class="text-sm text-stone-400 leading-relaxed" data-lang-block="vi">
           Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+        <p class="text-sm text-stone-400 leading-relaxed hidden" data-lang-block="en">
+          Digital handbook introducing the most iconic historical sites, spiritual architecture, and scenic landscapes of Hoa Lu Ancient Capital.
         </p>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Khám phá nhanh</span>
+          <span data-lang-block="en" class="hidden">Quick Explore</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
-          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
-          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition"><span data-lang-block="vi">Cố đô Hoa Lư</span><span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span></a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể danh thắng Tràng An</span><span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span></a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể Chùa Bái Đính</span><span data-lang-block="en" class="hidden">Bai Dinh Pagoda Complex</span></a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Điều hướng</span>
+          <span data-lang-block="en" class="hidden">Navigation</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="../index.html" class="hover:text-white transition">← Quay về Trang chủ</a></li>
-          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
-          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+          <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
-      Cẩm nang Văn hóa & Du lịch Ninh Bình.
+      <span data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">Ninh Binh Culture &amp; Tourism Digital Handbook.</span>
     </div>
   </footer>
 

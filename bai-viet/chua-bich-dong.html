@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Chùa Bích Động – Di Sản Văn Hóa Ninh Bình</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/style.css">
@@ -11,21 +12,27 @@
 
   <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
         <div>
-          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
-          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
         </div>
       </a>
 
       <!-- Menu trên máy tính -->
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
         <div class="relative group">
           <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
-            Địa danh Văn hóa
+            <span data-lang-block="vi">Địa danh Văn hóa</span>
+            <span data-lang-block="en" class="hidden">Cultural Sites</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
@@ -33,24 +40,45 @@
           </div>
         </div>
         <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
-          Bản đồ & Chỉ đường
+          <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
+          <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
+        <!-- Nút chuyển ngôn ngữ VI | EN -->
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2.5 py-1 rounded-full text-stone-700 hover:text-emerald-900 transition">EN</button>
+        </div>
       </nav>
 
-      <!-- Nút mở menu trên điện thoại -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <!-- Cụm nút trên điện thoại -->
+      <div class="flex items-center gap-2 md:hidden">
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2 py-0.5 rounded-full text-stone-700">EN</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
-        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
-        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ & chỉ đường</a>
-        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">
+          <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
+          <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
+        </a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">
+          <span data-lang-block="vi">Danh sách địa danh</span>
+          <span data-lang-block="en" class="hidden">Heritage Sites</span>
+        </p>
         <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
       </div>
     </div>
@@ -59,75 +87,141 @@
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
     <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
-      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">
+        <span data-lang-block="vi">Trang chủ</span>
+        <span data-lang-block="en" class="hidden">Home</span>
+      </a>
       <span>/</span>
-      <span class="text-amber-800 font-medium">Kiến trúc Tâm linh</span>
+      <span class="text-amber-800 font-medium">
+        <span data-lang-block="vi">Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Spiritual Architecture</span>
+      </span>
       <span>/</span>
-      <span class="text-stone-800 font-semibold">Chùa Bích Động</span>
+      <span class="text-stone-800 font-semibold">
+        <span data-lang-block="vi">Chùa Bích Động</span>
+        <span data-lang-block="en" class="hidden">Bich Dong Pagoda</span>
+      </span>
     </nav>
 
     <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        Địa danh số 05 • Kiến trúc Tâm linh
+        <span data-lang-block="vi">Địa danh số 05 • Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #05 • Spiritual Architecture</span>
       </span>
       <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
-        Chùa Bích Động
+        <span data-lang-block="vi">Chùa Bích Động</span>
+        <span data-lang-block="en" class="hidden">Bich Dong Pagoda</span>
       </h1>
-      <p class="text-lg text-stone-600 leading-relaxed">'Nam thiên đệ nhị động' với kiến trúc ba cấp 'Chùa trong động' độc đáo</p>
+      <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">'Nam thiên đệ nhị động' với kiến trúc ba cấp 'Chùa trong động' độc đáo</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">'The Second Most Beautiful Grotto Under Southern Skies' with unique three-tiered cave pagoda architecture</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính -->
-    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
       <img src="../images/05-chua-bich-dong.jpg"
            alt="Chùa Bích Động"
-           class="w-full max-h-[480px] object-cover"
+           class="w-full max-h-[480px] object-cover bg-emerald-950"
            onerror="handlePublicFallbackImage(this, 'Chùa Bích Động')">
+      <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="italic">
+          <span data-lang-block="vi">Cổng Tam quan cổ kính rêu phong bên đầm sen dưới chân núi Ngũ Nhạc Sơn, Chùa Bích Động.</span>
+          <span data-lang-block="en" class="hidden">Moss-covered ancient Three-Arched Gate beside the lotus pond at the foot of Bich Dong Pagoda.</span>
+        </span>
+        <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+          <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+        </span>
+      </figcaption>
     </figure>
 
     <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
-        <p class="text-sm text-stone-800 font-medium">Khu vực Tam Cốc – Bích Động, Hoa Lư, Ninh Bình</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Vị trí địa lý</span>
+          <span data-lang-block="en" class="hidden">Location</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Khu vực Tam Cốc – Bích Động, Hoa Lư, Ninh Bình</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Tam Coc – Bich Dong Area, Hoa Lu, Ninh Binh</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
-        <p class="text-sm text-stone-800 font-medium">Di tích Quốc gia đặc biệt / Thuộc Di sản Thế giới Tràng An</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Xếp hạng Di sản</span>
+          <span data-lang-block="en" class="hidden">Heritage Status</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Di tích Quốc gia đặc biệt / Thuộc Di sản Thế giới Tràng An</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Special National Monument / Part of Trang An World Heritage Site</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
-        <p class="text-sm text-stone-800 font-medium">Tháng 5 – Tháng 6 Dương lịch (mùa sen nở rộ dưới chân cổng Tam quan)</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Thời điểm lý tưởng</span>
+          <span data-lang-block="en" class="hidden">Best Time to Visit</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Tháng 5 – Tháng 6 Dương lịch (mùa sen nở rộ dưới chân cổng Tam quan)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">May – June (lotus blooming season in front of the Three-Arched Gate)</p>
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết -->
+    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
-        1. Bối cảnh lịch sử và nguồn gốc hình thành
+        <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
+        <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
       </h2>
-      <p>Chùa được khởi dựng từ năm 1428 (đầu thời Hậu Lê) trên sườn núi Ngũ Nhạc Sơn. Ban đầu chùa có tên chữ là 'Bạch Ngọc Thạch Sơn Đồng' (ngôi chùa bằng đá đẹp và trong trắng như ngọc ở chốn thâm sơn). Năm Giáp Ngọ 1774, khi Chúa Trịnh Sâm tới vãn cảnh, thấy toàn bộ núi, động, sông nước, đồng ruộng bao quanh đều phủ một sắc xanh ngọc bích hài hòa nên đã đổi tên thành 'Bích Động'. Người xưa tôn vinh nơi đây là 'Nam thiên đệ nhị động' (động đẹp thứ hai trời Nam, chỉ đứng sau động Hương Tích).</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Chùa được khởi dựng từ năm 1428 (đầu thời Hậu Lê) trên sườn núi Ngũ Nhạc Sơn. Ban đầu chùa có tên chữ là 'Bạch Ngọc Thạch Sơn Đồng' (ngôi chùa bằng đá đẹp và trong trắng như ngọc ở chốn thâm sơn). Năm Giáp Ngọ 1774, khi Chúa Trịnh Sâm tới vãn cảnh, thấy toàn bộ núi, động, sông nước, đồng ruộng bao quanh đều phủ một sắc xanh ngọc bích hài hòa nên đã đổi tên thành 'Bích Động'. Người xưa tôn vinh nơi đây là 'Nam thiên đệ nhị động' (động đẹp thứ hai trời Nam, chỉ đứng sau động Hương Tích).</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Founded in 1428 (early Later Le Dynasty) on the slopes of Mount Ngu Nhac Son, the pagoda was originally named 'Bach Ngoc Thach Son Dong' (White Jade Stone Mountain Grotto). In 1774, Lord Trinh Sam visited and, captivated by the emerald-green harmony of mountains, caves, rivers, and rice fields, renamed it 'Bich Dong' (Jade Grotto). Ancients acclaimed it as 'Nam Thien De Nhi Dong'—the second finest grotto under southern skies, second only to Huong Tich Grotto.</p>
+      </div>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+        <span data-lang-block="vi">2. Đặc điểm kiến trúc và cảnh quan văn hóa</span>
+        <span data-lang-block="en" class="hidden">2. Architectural Features and Cultural Landscape</span>
       </h2>
-      <p>Chùa Bích Động được xây dựng theo kiểu chữ 'Tam' Hán tự, tận dụng địa hình tự nhiên chia làm ba ngôi chùa riêng biệt từ thấp lên cao:</p>
-      <p>Chùa Hạ: Nằm ngay dưới chân núi sau cây cầu đá bắc qua đầm sen và cổng Tam quan cổ kính. Chùa gồm 5 gian, mái chồng diêm 8 mái uốn cong, chống đỡ bởi hệ thống cột đá xanh nguyên khối cao hơn 4 m không chắp nối.</p>
-      <p>Chùa Trung: Leo qua 120 bậc đá theo hình chữ S lên lưng chừng núi sẽ tới Chùa Trung – công trình 'nửa hang nửa nhà' vô cùng độc đáo, một nửa gắn sâu vào vách núi, một nửa lộ thiên với hai chữ 'Bích Động' khắc trên vách đá.</p>
-      <p>Chùa Thượng: Nằm trên vị trí cao nhất gần đỉnh núi (cao khoảng 60 m so với nền đất), thờ Phật Bà Quan Âm, bên cạnh có bể nước Cam Lộ.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Chùa Bích Động được xây dựng theo kiểu chữ 'Tam' Hán tự, tận dụng địa hình tự nhiên chia làm ba ngôi chùa riêng biệt từ thấp lên cao:</p>
+        <p>Chùa Hạ: Nằm ngay dưới chân núi sau cây cầu đá bắc qua đầm sen và cổng Tam quan cổ kính. Chùa gồm 5 gian, mái chồng diêm 8 mái uốn cong, chống đỡ bởi hệ thống cột đá xanh nguyên khối cao hơn 4 m không chắp nối.</p>
+        <p>Chùa Trung: Leo qua 120 bậc đá theo hình chữ S lên lưng chừng núi sẽ tới Chùa Trung – công trình 'nửa hang nửa nhà' vô cùng độc đáo, một nửa gắn sâu vào vách núi, một nửa lộ thiên với hai chữ 'Bích Động' khắc trên vách đá.</p>
+        <p>Chùa Thượng: Nằm trên vị trí cao nhất gần đỉnh núi (cao khoảng 60 m so với nền đất), thờ Phật Bà Quan Âm, bên cạnh có bể nước Cam Lộ.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Arranged in the shape of the Chinese character 'San' (Three), Bich Dong Pagoda follows the natural mountain slope across three distinct levels:</p>
+        <p>Lower Pagoda (Chua Ha): Situated at the mountain's base beyond a stone bridge over a lotus pond and an ancient gate. Its five-bay hall features a double-tiered, eight-eaved curved roof supported by monolithic bluestone columns over 4 meters tall.</p>
+        <p>Middle Pagoda (Chua Trung): Reached via 120 S-shaped stone steps halfway up the mountain, this unique 'half-cave, half-hall' sanctuary is recessed into the cliffside with the characters 'Bich Dong' carved directly into the rock face.</p>
+        <p>Upper Pagoda (Chua Thuong): Perched near the summit (about 60 meters above ground), dedicated to Bodhisattva Avalokiteshvara (Quan Am) beside the sacred Cam Lo water basin.</p>
+      </div>
 
-      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2.jpg trong thư mục images/) -->
-      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
         <img src="../images/05-chua-bich-dong-2.jpg"
              alt="Cảnh quan Chùa Bích Động"
              class="w-full max-h-[420px] object-cover"
              onerror="this.closest('figure').style.display='none'">
+        <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">Không gian kiến trúc Chùa Hạ, Chùa Trung và Chùa Thượng tựa vào vách núi đá vôi Bích Động.</span>
+            <span data-lang-block="en" class="hidden">Lower, Middle, and Upper Pagodas built harmoniously into the limestone cliffs of Bich Dong.</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+            <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+          </span>
+        </figcaption>
       </figure>
 
+
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        3. Giá trị văn hóa – tâm linh tiêu biểu
+        <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
+        <span data-lang-block="en" class="hidden">3. Cultural and Spiritual Significance</span>
       </h2>
-      <p>Chùa Bích Động là kiệt tác về quy hoạch kiến trúc thuận theo tự nhiên của người Việt xưa, kết hợp hoàn hảo giữa phong thủy 'tựa sơn hướng thủy', nghệ thuật điêu khắc đá và không gian thiền định thanh tịnh.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Chùa Bích Động là kiệt tác về quy hoạch kiến trúc thuận theo tự nhiên của người Việt xưa, kết hợp hoàn hảo giữa phong thủy 'tựa sơn hướng thủy', nghệ thuật điêu khắc đá và không gian thiền định thanh tịnh.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Bich Dong Pagoda is a masterpiece of nature-integrated Vietnamese architecture, seamlessly uniting 'mountain-backed, water-facing' feng shui, stone masonry, and a serene meditative atmosphere.</p>
+      </div>
     </article>
 
     <!-- Khối Bản đồ & Chỉ đường Google Maps -->
@@ -138,38 +232,59 @@
 
     <!-- Thanh chuyển bài Trước / Sau -->
     <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
-      <a href="nha-tho-da-phat-diem.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">← Bài trước</span><span class="font-serif-display font-bold text-emerald-950">04. Nhà thờ đá Phát Diệm</span></a>
-      <a href="dong-am-tien.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right"><span class="text-xs text-stone-500 block">Bài tiếp theo →</span><span class="font-serif-display font-bold text-emerald-950">06. Chùa và Động Am Tiên</span></a>
+      <a href="nha-tho-da-phat-diem.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">04. Nhà thờ đá Phát Diệm</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">04. Phat Diem Stone Cathedral</span>
+        </a>
+      <a href="dong-am-tien.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">06. Chùa và Động Am Tiên</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">06. Am Tien Pagoda and Grotto</span>
+        </a>
     </div>
   </main>
 
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
-        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
-        <p class="text-sm text-stone-400 leading-relaxed">
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">
+          <span data-lang-block="vi">Di Sản Văn Hóa Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Ninh Binh Cultural Heritage</span>
+        </h3>
+        <p class="text-sm text-stone-400 leading-relaxed" data-lang-block="vi">
           Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+        <p class="text-sm text-stone-400 leading-relaxed hidden" data-lang-block="en">
+          Digital handbook introducing the most iconic historical sites, spiritual architecture, and scenic landscapes of Hoa Lu Ancient Capital.
         </p>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Khám phá nhanh</span>
+          <span data-lang-block="en" class="hidden">Quick Explore</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
-          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
-          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition"><span data-lang-block="vi">Cố đô Hoa Lư</span><span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span></a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể danh thắng Tràng An</span><span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span></a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể Chùa Bái Đính</span><span data-lang-block="en" class="hidden">Bai Dinh Pagoda Complex</span></a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Điều hướng</span>
+          <span data-lang-block="en" class="hidden">Navigation</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="../index.html" class="hover:text-white transition">← Quay về Trang chủ</a></li>
-          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
-          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+          <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
-      Cẩm nang Văn hóa & Du lịch Ninh Bình.
+      <span data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">Ninh Binh Culture &amp; Tourism Digital Handbook.</span>
     </div>
   </footer>
 

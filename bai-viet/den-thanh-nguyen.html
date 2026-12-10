@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Đền Thánh Nguyễn – Di Sản Văn Hóa Ninh Bình</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/style.css">
@@ -11,21 +12,27 @@
 
   <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
         <div>
-          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
-          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
         </div>
       </a>
 
       <!-- Menu trên máy tính -->
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
         <div class="relative group">
           <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
-            Địa danh Văn hóa
+            <span data-lang-block="vi">Địa danh Văn hóa</span>
+            <span data-lang-block="en" class="hidden">Cultural Sites</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
@@ -33,24 +40,45 @@
           </div>
         </div>
         <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
-          Bản đồ & Chỉ đường
+          <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
+          <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
+        <!-- Nút chuyển ngôn ngữ VI | EN -->
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2.5 py-1 rounded-full text-stone-700 hover:text-emerald-900 transition">EN</button>
+        </div>
       </nav>
 
-      <!-- Nút mở menu trên điện thoại -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <!-- Cụm nút trên điện thoại -->
+      <div class="flex items-center gap-2 md:hidden">
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2 py-0.5 rounded-full text-stone-700">EN</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
-        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
-        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ & chỉ đường</a>
-        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">
+          <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
+          <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
+        </a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">
+          <span data-lang-block="vi">Danh sách địa danh</span>
+          <span data-lang-block="en" class="hidden">Heritage Sites</span>
+        </p>
         <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
       </div>
     </div>
@@ -59,74 +87,139 @@
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
     <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
-      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">
+        <span data-lang-block="vi">Trang chủ</span>
+        <span data-lang-block="en" class="hidden">Home</span>
+      </a>
       <span>/</span>
-      <span class="text-amber-800 font-medium">Tín ngưỡng Dân gian</span>
+      <span class="text-amber-800 font-medium">
+        <span data-lang-block="vi">Tín ngưỡng Dân gian</span>
+        <span data-lang-block="en" class="hidden">Folk Beliefs</span>
+      </span>
       <span>/</span>
-      <span class="text-stone-800 font-semibold">Đền Thánh Nguyễn</span>
+      <span class="text-stone-800 font-semibold">
+        <span data-lang-block="vi">Đền Thánh Nguyễn</span>
+        <span data-lang-block="en" class="hidden">Saint Nguyen Temple</span>
+      </span>
     </nav>
 
     <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        Địa danh số 08 • Tín ngưỡng Dân gian
+        <span data-lang-block="vi">Địa danh số 08 • Tín ngưỡng Dân gian</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #08 • Folk Beliefs</span>
       </span>
       <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
-        Đền Thánh Nguyễn
+        <span data-lang-block="vi">Đền Thánh Nguyễn</span>
+        <span data-lang-block="en" class="hidden">Saint Nguyen Temple</span>
       </h1>
-      <p class="text-lg text-stone-600 leading-relaxed">Tôn vinh Lý Quốc Sư – ông tổ nghề đúc đồng Việt Nam</p>
+      <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">Tôn vinh Lý Quốc Sư – ông tổ nghề đúc đồng Việt Nam</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">Honoring National Master Ly Quoc Su – patron saint of Vietnam's bronze-casting craft</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính -->
-    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
       <img src="../images/08-den-thanh-nguyen.jpg"
            alt="Đền Thánh Nguyễn"
-           class="w-full max-h-[480px] object-cover"
+           class="w-full max-h-[480px] object-cover bg-emerald-950"
            onerror="handlePublicFallbackImage(this, 'Đền Thánh Nguyễn')">
+      <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="italic">
+          <span data-lang-block="vi">Kiến trúc cổ kính rợp bóng cây xanh của Đền Thánh Nguyễn tại làng Điềm Xá, Gia Viễn, Ninh Bình.</span>
+          <span data-lang-block="en" class="hidden">Ancient shaded architecture of Saint Nguyen Temple in Diem Xa Village, Gia Vien, Ninh Binh.</span>
+        </span>
+        <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+          <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+        </span>
+      </figcaption>
     </figure>
 
     <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
-        <p class="text-sm text-stone-800 font-medium">Làng Điềm Xá, xã Gia Thắng và Gia Tiến, huyện Gia Viễn, Ninh Bình</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Vị trí địa lý</span>
+          <span data-lang-block="en" class="hidden">Location</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Làng Điềm Xá, xã Gia Thắng và Gia Tiến, huyện Gia Viễn, Ninh Bình</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Diem Xa Village, Gia Thang and Gia Tien Communes, Gia Vien, Ninh Binh</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
-        <p class="text-sm text-stone-800 font-medium">Di tích Kiến trúc Nghệ thuật cấp Quốc gia (1989)</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Xếp hạng Di sản</span>
+          <span data-lang-block="en" class="hidden">Heritage Status</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Di tích Kiến trúc Nghệ thuật cấp Quốc gia (1989)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">National Architectural and Artistic Monument (1989)</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
-        <p class="text-sm text-stone-800 font-medium">Ngày 8 – 10 tháng 3 Âm lịch (Lễ hội Đền Thánh Nguyễn)</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Thời điểm lý tưởng</span>
+          <span data-lang-block="en" class="hidden">Best Time to Visit</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Ngày 8 – 10 tháng 3 Âm lịch (Lễ hội Đền Thánh Nguyễn)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">8th – 10th days of the 3rd Lunar Month (Saint Nguyen Temple Festival)</p>
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết -->
+    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
-        1. Bối cảnh lịch sử và nguồn gốc hình thành
+        <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
+        <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
       </h2>
-      <p>Thiền sư Nguyễn Minh Không (tên thật là Nguyễn Chí Thành, 1065–1141) sinh ra tại làng Đàm Xá, Gia Viễn. Ông là vị cao tăng kiệt xuất thời Lý, có công lớn chữa khỏi bệnh hiểm nghèo cho vua Lý Thần Tông nên được phong làm Quốc sư. Dân gian còn tôn vinh ông là 'Đức Thánh Nguyễn' – một trong 'Tứ bất tử' của tín ngưỡng dân gian phương Bắc và là ông tổ của nghề đúc đồng Việt Nam. Đền được dựng ngay trên nền ngôi chùa Viên Quang cổ do chính Thiền sư sáng lập năm 1121.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Thiền sư Nguyễn Minh Không (tên thật là Nguyễn Chí Thành, 1065–1141) sinh ra tại làng Đàm Xá, Gia Viễn. Ông là vị cao tăng kiệt xuất thời Lý, có công lớn chữa khỏi bệnh hiểm nghèo cho vua Lý Thần Tông nên được phong làm Quốc sư. Dân gian còn tôn vinh ông là 'Đức Thánh Nguyễn' – một trong 'Tứ bất tử' của tín ngưỡng dân gian phương Bắc và là ông tổ của nghề đúc đồng Việt Nam. Đền được dựng ngay trên nền ngôi chùa Viên Quang cổ do chính Thiền sư sáng lập năm 1121.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Zen Master Nguyen Minh Khong (born Nguyen Chi Thanh, 1065–1141) hailed from Dam Xa Village in Gia Vien. An eminent monk of the Ly Dynasty, he cured King Ly Than Tong of a grave illness and was honored with the title National Master. Revered in folklore as 'Saint Nguyen' and celebrated as the patron founder of Vietnamese bronze casting, his temple was erected on the very grounds of ancient Vien Quang Pagoda, which he established in 1121.</p>
+      </div>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+        <span data-lang-block="vi">2. Đặc điểm kiến trúc và cảnh quan văn hóa</span>
+        <span data-lang-block="en" class="hidden">2. Architectural Features and Cultural Landscape</span>
       </h2>
-      <p>Đền quay hướng Nam nhìn về Cố đô Hoa Lư, bố cục theo kiểu 'nội công ngoại quốc' trên khuôn viên dài 100 m, rộng hơn 40 m rợp bóng cây cổ thụ:</p>
-      <p>Kiến trúc 'Tiền nhất hậu công': Gồm Vọng Lâu, bốn tòa điện chính nối tiếp nhau với kết cấu gỗ lim chồng rường chắc khỏe, mộng kín khít và hệ thống chạm khắc rồng, mây, hoa lá tinh tế.</p>
-      <p>Cổ vật quý giá: Bên hồi Vọng Lâu có cây đèn đá cao hơn 1 m gắn với truyền thuyết Thiền sư ngồi thiền tỏa hào quang thấu trời. Trong đền còn lưu giữ hai chiếc trống đồng cổ lớn, gác chuông hai tầng tám mái treo quả chuông đồng nặng hơn 1 tấn và bức cuốn thư 'Thiên khái Thánh sinh'.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Đền quay hướng Nam nhìn về Cố đô Hoa Lư, bố cục theo kiểu 'nội công ngoại quốc' trên khuôn viên dài 100 m, rộng hơn 40 m rợp bóng cây cổ thụ:</p>
+        <p>Kiến trúc 'Tiền nhất hậu công': Gồm Vọng Lâu, bốn tòa điện chính nối tiếp nhau với kết cấu gỗ lim chồng rường chắc khỏe, mộng kín khít và hệ thống chạm khắc rồng, mây, hoa lá tinh tế.</p>
+        <p>Cổ vật quý giá: Bên hồi Vọng Lâu có cây đèn đá cao hơn 1 m gắn với truyền thuyết Thiền sư ngồi thiền tỏa hào quang thấu trời. Trong đền còn lưu giữ hai chiếc trống đồng cổ lớn, gác chuông hai tầng tám mái treo quả chuông đồng nặng hơn 1 tấn và bức cuốn thư 'Thiên khái Thánh sinh'.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Facing south toward Hoa Lu Ancient Capital, the temple spans a 100 m by 40 m compound shaded by centuries-old trees:</p>
+        <p>'Tien Nhat Hau Cong' Architecture: Comprises Vong Lau Pavilion and four sequential main halls built with sturdy ironwood stacked-beam trusses, precision joinery, and delicate dragon, cloud, and floral carvings.</p>
+        <p>Precious Relics: Beside Vong Lau stands a stone lantern over 1 meter tall tied to legends of the Zen Master's radiant meditation. The temple also preserves two large ancient bronze drums, a two-tier bell tower housing a one-ton bronze bell, and an ornate horizontal plaque.</p>
+      </div>
 
-      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2.jpg trong thư mục images/) -->
-      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
         <img src="../images/08-den-thanh-nguyen-2.jpg"
              alt="Cảnh quan Đền Thánh Nguyễn"
              class="w-full max-h-[420px] object-cover"
              onerror="this.closest('figure').style.display='none'">
+        <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">Không gian điện thờ và các cổ vật quý giá lưu giữ tại Đền Thánh Nguyễn.</span>
+            <span data-lang-block="en" class="hidden">Sanctuary halls and precious antiques preserved inside Saint Nguyen Temple.</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+            <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+          </span>
+        </figcaption>
       </figure>
 
+
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        3. Giá trị văn hóa – tâm linh tiêu biểu
+        <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
+        <span data-lang-block="en" class="hidden">3. Cultural and Spiritual Significance</span>
       </h2>
-      <p>Đền Thánh Nguyễn là di tích tiêu biểu cho tín ngưỡng 'tiền Phật hậu Thánh' của đồng bằng Bắc Bộ, thể hiện đạo lý 'uống nước nhớ nguồn' của người Việt đối với vị danh y, thiền sư và nhà kỹ nghệ kiệt xuất của dân tộc.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Đền Thánh Nguyễn là di tích tiêu biểu cho tín ngưỡng 'tiền Phật hậu Thánh' của đồng bằng Bắc Bộ, thể hiện đạo lý 'uống nước nhớ nguồn' của người Việt đối với vị danh y, thiền sư và nhà kỹ nghệ kiệt xuất của dân tộc.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Saint Nguyen Temple exemplifies the Red River Delta's 'Buddha in front, Saint behind' tradition, expressing Vietnamese gratitude toward an extraordinary physician, Zen master, and pioneer artisan.</p>
+      </div>
     </article>
 
     <!-- Khối Bản đồ & Chỉ đường Google Maps -->
@@ -137,38 +230,59 @@
 
     <!-- Thanh chuyển bài Trước / Sau -->
     <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
-      <a href="den-thai-vi.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">← Bài trước</span><span class="font-serif-display font-bold text-emerald-950">07. Đền Thái Vi</span></a>
-      <a href="chua-non-nuoc-nui-duc-thuy.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right"><span class="text-xs text-stone-500 block">Bài tiếp theo →</span><span class="font-serif-display font-bold text-emerald-950">09. Chùa Non Nước & Núi Dục Thúy</span></a>
+      <a href="den-thai-vi.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">07. Đền Thái Vi</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">07. Thai Vi Temple</span>
+        </a>
+      <a href="chua-non-nuoc-nui-duc-thuy.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">09. Chùa Non Nước & Núi Dục Thúy</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">09. Non Nuoc Pagoda & Duc Thuy Mountain</span>
+        </a>
     </div>
   </main>
 
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
-        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
-        <p class="text-sm text-stone-400 leading-relaxed">
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">
+          <span data-lang-block="vi">Di Sản Văn Hóa Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Ninh Binh Cultural Heritage</span>
+        </h3>
+        <p class="text-sm text-stone-400 leading-relaxed" data-lang-block="vi">
           Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+        <p class="text-sm text-stone-400 leading-relaxed hidden" data-lang-block="en">
+          Digital handbook introducing the most iconic historical sites, spiritual architecture, and scenic landscapes of Hoa Lu Ancient Capital.
         </p>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Khám phá nhanh</span>
+          <span data-lang-block="en" class="hidden">Quick Explore</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
-          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
-          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition"><span data-lang-block="vi">Cố đô Hoa Lư</span><span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span></a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể danh thắng Tràng An</span><span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span></a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể Chùa Bái Đính</span><span data-lang-block="en" class="hidden">Bai Dinh Pagoda Complex</span></a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Điều hướng</span>
+          <span data-lang-block="en" class="hidden">Navigation</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="../index.html" class="hover:text-white transition">← Quay về Trang chủ</a></li>
-          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
-          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+          <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
-      Cẩm nang Văn hóa & Du lịch Ninh Bình.
+      <span data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">Ninh Binh Culture &amp; Tourism Digital Handbook.</span>
     </div>
   </footer>
 

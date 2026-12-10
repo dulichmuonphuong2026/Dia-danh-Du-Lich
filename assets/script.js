@@ -1,24 +1,274 @@
+const UI_I18N = {
+  vi: {
+    pageTitle: "Cẩm Nang Số Di Sản Văn Hóa Ninh Bình",
+    brandTitle: "Di Sản Ninh Bình",
+    brandSubtitle: "Cẩm nang văn hóa & du lịch",
+    navHome: "Trang chủ",
+    navDestinations: "Địa danh Văn hóa",
+    navAdmin: "Quản trị",
+    navAdminMobile: "Trang Quản trị (Admin)",
+    navExplore: "Khám phá ngay",
+    mobileListLabel: "Danh sách địa danh",
+    heroBadge: "Cẩm Nang Số Di Sản & Du Lịch",
+    heroTitle: "Khám Phá Vùng Đất Cố Đô Hoa Lư – Di Sản Ninh Bình",
+    heroDesc: "Tra cứu nhanh lịch sử, kiến trúc, video giới thiệu và bản đồ chỉ đường tới các danh thắng tiêu biểu tại Ninh Bình.",
+    heroBtnExplore: "Khám phá các địa danh",
+    heroBtnStart: "Bắt đầu từ Cố đô Hoa Lư →",
+    sectionKicker: "Hành trình khám phá",
+    sectionTitle: "Danh Mục Địa Danh Tiêu Biểu",
+    sectionDesc: "Chọn từng địa danh để xem chi tiết lịch sử, kiến trúc, video và chỉ đường Google Maps.",
+    searchPlaceholder: "Tìm tên địa danh (VD: Hoa Lư, Tràng An...)",
+    filterAll: "Tất cả",
+    filterHistory: "Lịch sử Vương triều",
+    filterHeritage: "Di sản & Thi ca",
+    filterSpiritual: "Kiến trúc Tâm linh",
+    filterFolk: "Tín ngưỡng Dân gian",
+    emptyResult: "Không tìm thấy địa danh phù hợp với từ khóa của bạn.",
+    btnDirections: "Chỉ đường",
+    btnReadMore: "Đọc bài viết",
+    footerTitle: "Cẩm Nang Số Di Sản Văn Hóa Ninh Bình",
+    footerSub: "Dự án STEM & Quảng bá Du lịch Địa phương",
+    mapKicker: "Bản đồ & Lộ trình di chuyển",
+    mapTitlePrefix: "Vị trí ",
+    mapBtn: "Chỉ đường trên Google Maps"
+  },
+  en: {
+    pageTitle: "Ninh Binh Cultural Heritage Digital Guide",
+    brandTitle: "Ninh Binh Heritage",
+    brandSubtitle: "Cultural & Travel Digital Guide",
+    navHome: "Home",
+    navDestinations: "Cultural Sites",
+    navAdmin: "Admin",
+    navAdminMobile: "Admin Dashboard",
+    navExplore: "Explore Now",
+    mobileListLabel: "Heritage Destinations",
+    heroBadge: "Digital Heritage & Travel Guide",
+    heroTitle: "Discover Hoa Lu Ancient Capital – Heritage of Ninh Binh",
+    heroDesc: "Quickly explore history, architecture, introduction videos, and Google Maps directions to iconic landmarks in Ninh Binh.",
+    heroBtnExplore: "Explore Destinations",
+    heroBtnStart: "Start with Hoa Lu Ancient Capital →",
+    sectionKicker: "Discovery Journey",
+    sectionTitle: "Featured Heritage Destinations",
+    sectionDesc: "Select any landmark to explore its history, architecture, video, and Google Maps directions.",
+    searchPlaceholder: "Search destinations (e.g., Hoa Lu, Trang An...)",
+    filterAll: "All",
+    filterHistory: "Dynastic History",
+    filterHeritage: "Heritage & Poetry",
+    filterSpiritual: "Spiritual Architecture",
+    filterFolk: "Folk Beliefs",
+    emptyResult: "No destinations matched your search keywords.",
+    btnDirections: "Directions",
+    btnReadMore: "Read more",
+    footerTitle: "Ninh Binh Cultural Heritage Digital Guide",
+    footerSub: "STEM Project & Local Tourism Promotion",
+    mapKicker: "Map & Navigation",
+    mapTitlePrefix: "Location of ",
+    mapBtn: "Get Directions on Google Maps"
+  }
+};
+
+function getCurrentLang() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlLang = urlParams.get('lang');
+  if (urlLang === 'en' || urlLang === 'vi') {
+    localStorage.setItem('nb_heritage_lang', urlLang);
+    return urlLang;
+  }
+  const saved = localStorage.getItem('nb_heritage_lang');
+  return (saved === 'en' || saved === 'vi') ? saved : 'vi';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const isSubPage = window.location.pathname.includes('/bai-viet/');
   const basePath = isSubPage ? '../' : '';
+  let currentLang = getCurrentLang();
 
-  // 1. Tự động đổ danh sách bài viết vào Menu Dropdown (Desktop & Mobile)
-  if (typeof ARTICLES_DATA !== 'undefined') {
+  const gridContainer = document.getElementById('articles-grid');
+  const searchInput = document.getElementById('search-input');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const emptyMsg = document.getElementById('empty-result');
+  let activeCategory = 'all';
+
+  function renderNavMenus() {
+    if (typeof ARTICLES_DATA === 'undefined') return;
     const desktopMenu = document.getElementById('nav-dropdown-list');
     const mobileMenu = document.getElementById('mobile-nav-list');
-    const menuHtml = ARTICLES_DATA.map(item => `
-      <li>
-        <a href="${basePath}bai-viet/${item.slug}.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">
-          ${item.id}. ${item.title}
-        </a>
-      </li>
-    `).join('');
+    const menuHtml = ARTICLES_DATA.map(item => {
+      const displayTitle = (currentLang === 'en' && item.title_en) ? item.title_en : item.title;
+      return `
+        <li>
+          <a href="${basePath}bai-viet/${item.slug}.html" class="block px-3 py-2 text-sm text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 rounded-md transition">
+            ${item.id}. ${displayTitle}
+          </a>
+        </li>
+      `;
+    }).join('');
 
     if (desktopMenu) desktopMenu.innerHTML = menuHtml;
     if (mobileMenu) mobileMenu.innerHTML = menuHtml;
   }
 
-  // 2. Điều khiển Menu Mobile
+  function renderHomeCards() {
+    if (!gridContainer || typeof ARTICLES_DATA === 'undefined') return;
+    const dict = UI_I18N[currentLang] || UI_I18N.vi;
+    const keyword = (searchInput ? searchInput.value : '').toLowerCase().trim();
+
+    const filtered = ARTICLES_DATA.filter(item => {
+      const matchCat = activeCategory === 'all' || item.category === activeCategory;
+      const matchText = !keyword ||
+        item.title.toLowerCase().includes(keyword) ||
+        (item.title_en && item.title_en.toLowerCase().includes(keyword)) ||
+        item.subtitle.toLowerCase().includes(keyword) ||
+        (item.subtitle_en && item.subtitle_en.toLowerCase().includes(keyword)) ||
+        item.summary.toLowerCase().includes(keyword) ||
+        (item.summary_en && item.summary_en.toLowerCase().includes(keyword)) ||
+        item.location.toLowerCase().includes(keyword) ||
+        (item.location_en && item.location_en.toLowerCase().includes(keyword));
+      return matchCat && matchText;
+    });
+
+    if (emptyMsg) {
+      emptyMsg.classList.toggle('hidden', filtered.length > 0);
+    }
+
+    gridContainer.innerHTML = filtered.map(item => {
+      const title = (currentLang === 'en' && item.title_en) ? item.title_en : item.title;
+      const catLabel = (currentLang === 'en' && item.categoryLabel_en) ? item.categoryLabel_en : item.categoryLabel;
+      const location = (currentLang === 'en' && item.location_en) ? item.location_en : item.location;
+      const summary = (currentLang === 'en' && item.summary_en) ? item.summary_en : item.summary;
+
+      return `
+        <article class="bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+          <a href="bai-viet/${item.slug}.html" class="block relative aspect-[16/10] bg-emerald-950 overflow-hidden group">
+            <img src="images/${item.image}"
+                 alt="${title}"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                 onerror="handlePublicFallbackImage(this, '${title.replace(/'/g, "\\'")}')">
+            <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+              ${item.id} • ${catLabel}
+            </span>
+          </a>
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-xs text-amber-800 font-medium mb-1">${location}</p>
+            <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
+              <a href="bai-viet/${item.slug}.html" class="hover:text-emerald-800 transition">${title}</a>
+            </h3>
+            <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">${summary}</p>
+            <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.mapQuery)}"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-emerald-800 transition">
+                <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                ${dict.btnDirections}
+              </a>
+              <a href="bai-viet/${item.slug}.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+                ${dict.btnReadMore}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderMapSection() {
+    const mapSection = document.getElementById('google-map-section');
+    if (!mapSection) return;
+    const dict = UI_I18N[currentLang] || UI_I18N.vi;
+    const query = mapSection.getAttribute('data-map-query') || 'Ninh Bình';
+    const placeTitle = (currentLang === 'en' && mapSection.getAttribute('data-place-title-en'))
+      ? mapSection.getAttribute('data-place-title-en')
+      : (mapSection.getAttribute('data-place-title') || query);
+    const encodedQuery = encodeURIComponent(query);
+
+    mapSection.innerHTML = `
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm mt-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">${dict.mapKicker}</span>
+            <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-0.5">${dict.mapTitlePrefix}${placeTitle}</h2>
+            <p class="text-sm text-stone-600 mt-1">${query}</p>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=${encodedQuery}"
+             target="_blank" rel="noopener noreferrer"
+             class="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-900 hover:bg-emerald-800 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow transition">
+            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+            <span>${dict.mapBtn}</span>
+          </a>
+        </div>
+        <div class="w-full h-72 sm:h-80 rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
+          <iframe
+            title="Google Maps - ${placeTitle}"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=${encodedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+      </div>
+    `;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = (lang === 'en') ? 'en' : 'vi';
+    localStorage.setItem('nb_heritage_lang', currentLang);
+    document.documentElement.lang = currentLang;
+
+    const dict = UI_I18N[currentLang];
+    if (!isSubPage) {
+      document.title = dict.pageTitle;
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+
+    if (searchInput) {
+      searchInput.placeholder = dict.searchPlaceholder;
+    }
+
+    // Ẩn/hiện khối nội dung song ngữ trên các trang bài viết chi tiết (Giai đoạn 2)
+    document.querySelectorAll('[data-lang-block]').forEach(block => {
+      const blockLang = block.getAttribute('data-lang-block');
+      block.classList.toggle('hidden', blockLang !== currentLang);
+    });
+
+    // Cập nhật trạng thái nổi bật cho nút VI | EN
+    document.querySelectorAll('.lang-switch-btn').forEach(btn => {
+      const btnLang = btn.getAttribute('data-set-lang');
+      if (btnLang === currentLang) {
+        btn.classList.add('bg-emerald-900', 'text-white');
+        btn.classList.remove('text-stone-600');
+      } else {
+        btn.classList.remove('bg-emerald-900', 'text-white');
+        btn.classList.add('text-stone-600');
+      }
+    });
+
+    renderNavMenus();
+    renderHomeCards();
+    renderMapSection();
+  }
+
+  // Gắn sự kiện bấm nút chuyển ngôn ngữ VI / EN
+  document.querySelectorAll('.lang-switch-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.getAttribute('data-set-lang'));
+    });
+  });
+
+  // Điều khiển Menu Mobile
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-menu-drawer');
   if (mobileBtn && mobileDrawer) {
@@ -27,70 +277,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Dựng lưới bài viết & Bộ lọc trên Trang chủ
-  const gridContainer = document.getElementById('articles-grid');
-  const searchInput = document.getElementById('search-input');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const emptyMsg = document.getElementById('empty-result');
-  let activeCategory = 'all';
-
-  function renderHomeCards() {
-    if (!gridContainer || typeof ARTICLES_DATA === 'undefined') return;
-    const keyword = (searchInput ? searchInput.value : '').toLowerCase().trim();
-
-    const filtered = ARTICLES_DATA.filter(item => {
-      const matchCat = activeCategory === 'all' || item.category === activeCategory;
-      const matchText = !keyword ||
-        item.title.toLowerCase().includes(keyword) ||
-        item.subtitle.toLowerCase().includes(keyword) ||
-        item.summary.toLowerCase().includes(keyword) ||
-        item.location.toLowerCase().includes(keyword);
-      return matchCat && matchText;
-    });
-
-    if (emptyMsg) {
-      emptyMsg.classList.toggle('hidden', filtered.length > 0);
-    }
-
-    gridContainer.innerHTML = filtered.map(item => `
-      <article class="bg-white rounded-2xl border border-stone-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
-        <a href="bai-viet/${item.slug}.html" class="block relative aspect-[16/10] bg-emerald-950 overflow-hidden group">
-          <img src="images/${item.image}"
-               alt="${item.title}"
-               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-               onerror="handlePublicFallbackImage(this, '${item.title}')">
-          <span class="absolute top-3 left-3 bg-emerald-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
-            ${item.id} • ${item.categoryLabel}
-          </span>
-        </a>
-        <div class="p-5 flex-1 flex flex-col">
-          <p class="text-xs text-amber-800 font-medium mb-1">${item.location}</p>
-          <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
-            <a href="bai-viet/${item.slug}.html" class="hover:text-emerald-800 transition">${item.title}</a>
-          </h3>
-          <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">${item.summary}</p>
-          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.mapQuery)}"
-               target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-emerald-800 transition">
-              <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-              </svg>
-              Chỉ đường
-            </a>
-            <a href="bai-viet/${item.slug}.html" class="inline-flex items-center gap-1 text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
-              Đọc bài viết
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-    `).join('');
-  }
-
+  // Sự kiện tìm kiếm & lọc danh mục
   if (gridContainer) {
-    renderHomeCards();
     if (searchInput) searchInput.addEventListener('input', renderHomeCards);
 
     filterBtns.forEach(btn => {
@@ -107,53 +295,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Tự động nhúng khối Bản đồ & Nút chỉ đường Google Maps vào trang bài viết chi tiết
-  const mapSection = document.getElementById('google-map-section');
-  if (mapSection) {
-    const query = mapSection.getAttribute('data-map-query') || 'Ninh Bình';
-    const placeTitle = mapSection.getAttribute('data-place-title') || query;
-    const encodedQuery = encodeURIComponent(query);
-
-    mapSection.innerHTML = `
-      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm mt-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Bản đồ & Lộ trình di chuyển</span>
-            <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-0.5">Vị trí ${placeTitle}</h2>
-            <p class="text-sm text-stone-600 mt-1">${query}</p>
-          </div>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=${encodedQuery}"
-             target="_blank" rel="noopener noreferrer"
-             class="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-900 hover:bg-emerald-800 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow transition">
-            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
-            </svg>
-            <span>Chỉ đường trên Google Maps</span>
-          </a>
-        </div>
-        <div class="w-full h-72 sm:h-80 rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
-          <iframe
-            title="Bản đồ chỉ đường tới ${placeTitle}"
-            width="100%"
-            height="100%"
-            style="border:0;"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=${encodedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed">
-          </iframe>
-        </div>
-      </div>
-    `;
-  }
+  // Khởi tạo ngôn ngữ khi tải trang
+  applyLanguage(currentLang);
 });
 
-// Ảnh nền trang nhã dành cho khách xem nếu thư mục images/ chưa có tệp ảnh tương ứng
 function handlePublicFallbackImage(imgEl, titleText) {
   const wrapper = imgEl.parentElement;
   if (!wrapper) return;
+  const lang = localStorage.getItem('nb_heritage_lang') || 'vi';
+  const badgeText = lang === 'en' ? 'Ninh Binh Cultural Heritage' : 'Di Sản Văn Hóa Ninh Bình';
   wrapper.innerHTML = `
     <div class="w-full h-full min-h-[210px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-stone-900 flex flex-col items-center justify-center text-center p-6 text-white">
-      <span class="text-amber-300/90 text-xs uppercase tracking-widest font-semibold mb-1">Di Sản Văn Hóa Ninh Bình</span>
+      <span class="text-amber-300/90 text-xs uppercase tracking-widest font-semibold mb-1">${badgeText}</span>
       <span class="font-serif-display text-lg sm:text-xl font-bold text-white/95">${titleText}</span>
     </div>
   `;

@@ -3,117 +3,313 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Thung Ui Ninh Bình – Di Sản Văn Hóa Ninh Bình</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="../index.html" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
         <div>
-          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
-          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+
+      <!-- Menu trên máy tính -->
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
         <div class="relative group">
           <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
-            Địa danh Văn hóa
+            <span data-lang-block="vi">Địa danh Văn hóa</span>
+            <span data-lang-block="en" class="hidden">Cultural Sites</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
             <ul id="nav-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-stone-100"></ul>
           </div>
         </div>
+        <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
+          <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
+          <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
+        </a>
+        <!-- Nút chuyển ngôn ngữ VI | EN -->
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2.5 py-1 rounded-full text-stone-700 hover:text-emerald-900 transition">EN</button>
+        </div>
       </nav>
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+
+      <!-- Cụm nút trên điện thoại -->
+      <div class="flex items-center gap-2 md:hidden">
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2 py-0.5 rounded-full text-stone-700">EN</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
-      <a href="../index.html" class="block px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg mb-2">Trang chủ</a>
-      <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
+      <div class="flex flex-col gap-1">
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">
+          <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
+          <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
+        </a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">
+          <span data-lang-block="vi">Danh sách địa danh</span>
+          <span data-lang-block="en" class="hidden">Heritage Sites</span>
+        </p>
+        <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
+      </div>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+    <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
-      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">
+        <span data-lang-block="vi">Trang chủ</span>
+        <span data-lang-block="en" class="hidden">Home</span>
+      </a>
       <span>/</span>
-      <span class="text-amber-800 font-medium">Kiến trúc Tâm linh</span>
+      <span class="text-amber-800 font-medium">
+        <span data-lang-block="vi">Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Spiritual Architecture</span>
+      </span>
       <span>/</span>
-      <span class="text-stone-800 font-semibold">Thung Ui Ninh Bình</span>
+      <span class="text-stone-800 font-semibold">
+        <span data-lang-block="vi">Thung Ui Ninh Bình</span>
+        <span data-lang-block="en" class="hidden">Thung Ui Valley Ninh Binh</span>
+      </span>
     </nav>
 
+    <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        Địa danh số 11 • Kiến trúc Tâm linh
+        <span data-lang-block="vi">Địa danh số 11 • Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #11 • Spiritual Architecture</span>
       </span>
-      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">Thung Ui Ninh Bình</h1>
-      <p class="text-lg text-stone-600 leading-relaxed">Thung Ui Ninh Bình – điểm đến mới giữa quần thể di sản Tràng An</p>
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
+        <span data-lang-block="vi">Thung Ui Ninh Bình</span>
+        <span data-lang-block="en" class="hidden">Thung Ui Valley Ninh Binh</span>
+      </h1>
+      <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">Thung Ui Ninh Bình – điểm đến mới giữa quần thể di sản Tràng An</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">Thung Ui Ninh Binh – a serene new cultural destination within the Trang An Heritage Complex</p>
     </header>
 
-    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
-      <img src="../images/11-thung-ui-ninh-binh.jpg" alt="Thung Ui Ninh Bình" class="w-full max-h-[480px] object-cover" onerror="handlePublicFallbackImage(this, 'Thung Ui Ninh Bình')">
+    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
+      <img src="../images/11-thung-ui-ninh-binh.jpg"
+           alt="Thung Ui Ninh Bình"
+           class="w-full max-h-[480px] object-cover bg-emerald-950"
+           onerror="handlePublicFallbackImage(this, 'Thung Ui Ninh Bình')">
+      <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="italic">
+          <span data-lang-block="vi">Khung cảnh thung lũng núi đá vôi và mặt hồ xanh ngọc bích tại Thung Ui, phường Tây Hoa Lư, Ninh Bình.</span>
+          <span data-lang-block="en" class="hidden">Limestone valley and emerald lake scenery at Thung Ui, Tay Hoa Lu Ward, Ninh Binh.</span>
+        </span>
+        <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+          <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+        </span>
+      </figcaption>
     </figure>
 
+    <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
-        <p class="text-sm text-stone-800 font-medium">Trước đây, địa danh này thuộc địa phận xã Gia Sinh, huyện Gia Viễn. Tuy nhiên, theo cập nhật hành chính mới nhất, hiện nay Thung Ui Ninh Bình đã chính thức tọa lạc tại phường Tây Hoa Lư, tỉnh Ninh Bình</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Vị trí địa lý</span>
+          <span data-lang-block="en" class="hidden">Location</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Phường Tây Hoa Lư, tỉnh Ninh Bình (cách cổng Tam Quan chùa Bái Đính khoảng 3 km)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Tay Hoa Lu Ward, Ninh Binh Province (approx. 3 km from Bai Dinh Pagoda's Three-Arched Gate)</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
-        <p class="text-sm text-stone-800 font-medium"></p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Xếp hạng Di sản</span>
+          <span data-lang-block="en" class="hidden">Heritage Status</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Vùng lõi Quần thể Danh thắng Tràng An – Di sản Thế giới UNESCO</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Core Zone of Trang An Scenic Landscape Complex – UNESCO World Heritage Site</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
-        <p class="text-sm text-stone-800 font-medium">Mùa thu</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Thời điểm lý tưởng</span>
+          <span data-lang-block="en" class="hidden">Best Time to Visit</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Mùa thu và mùa xuân (tiết trời mát mẻ, mặt hồ trong xanh)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Autumn and Spring (cool weather and crystal-clear emerald waters)</p>
       </div>
     </div>
 
+    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
-      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">1. Bối cảnh lịch sử và nguồn gốc hình thành</h2>
-      <p>Thung Ui Ninh Bình là một khu du lịch tuyệt đẹp, nằm ẩn mình giữa vùng lõi của Quần thể Danh thắng Tràng An – Di sản Thế giới được UNESCO công nhận tại Ninh Bình. Trước đây, địa danh này thuộc địa phận xã Gia Sinh, huyện Gia Viễn. Tuy nhiên, theo cập nhật hành chính mới nhất, hiện nay Thung Ui Ninh Bình đã chính thức tọa lạc tại phường Tây Hoa Lư, tỉnh Ninh Bình.
-
-Sở hữu vị trí thuận lợi cho hành trình khám phá cố đô, Thung Ui Ninh Bình chỉ cách cổng Tam Quan chùa Bái Đính khoảng 3km. Khu du lịch được bao bọc bởi những dãy núi đá vôi hùng vĩ hàng triệu năm tuổi, tạo nên một thung lũng dạng “lòng chảo” gần như tách biệt hoàn toàn với thế giới bên ngoài. Chính điều này đã mang lại cho nơi đây vẻ đẹp hoang sơ, tĩnh lặng và đậm chất nguyên bản của hệ sinh thái núi rừng đặc dụng Hoa Lư.</p>
-
-      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">2. Đặc điểm kiến trúc và cảnh quan văn hóa</h2>
-      <p>Thung Ui Ninh Bình mang đến một vẻ đẹp rất riêng, nơi con người và tạo hóa gặp gỡ trong một sự giao thoa hài hòa và đầy tinh tế.</p>
-      <p>Sự giao thoa văn hóa – thiên nhiên: Không gian được kiến tạo từ hệ thống kiến trúc phục dựng công phu, sử dụng đá xanh và gỗ tứ thiết, hòa quyện trọn vẹn với cảnh sắc núi non nguyên sơ.</p>
-      <p>Cầu đá uốn cong: Những nhịp cầu đá được đẽo gọt hoàn toàn thủ công, nhẹ nhàng bắc qua dòng nước, tạo nên hình dáng mềm mại như dấu vết lắng đọng của thời gian.</p>
-      <p>Nhà cổ rêu phong: Các nếp nhà gỗ mái ngói mũi hài soi bóng xuống mặt hồ phẳng lặng, gợi lại hình ảnh Hành cung Hoa Lư xưa – uy nghiêm mà trầm mặc.</p>
-      <p>Dòng nước lục bảo: Làn nước xanh trong đến mức có thể nhìn rõ những thảm rêu uốn lượn dưới đáy sâu, mỗi lần mái chèo khua xuống lại làm mặt nước khẽ lay động như một bức tranh sống.</p>
-      
-      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
-        <img src="../images/11-thung-ui-ninh-binh-2.jpg" alt="Thung Ui Ninh Bình" class="w-full max-h-[420px] object-cover" onerror="this.closest('figure').style.display='none'">
-      </figure>
-      
-      <div class="my-8">
-        <h3 class="font-serif-display text-xl font-bold text-emerald-950 mb-3">Video giới thiệu Thung Ui Ninh Bình</h3>
-        <div class="aspect-video w-full rounded-xl overflow-hidden border border-stone-200 shadow-sm bg-black">
-          <iframe class="w-full h-full" src="https://www.youtube.com/embed/F_6twUldGN0" title="Video Thung Ui Ninh Bình" frameborder="0" allowfullscreen></iframe>
-        </div>
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
+        <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
+        <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
+      </h2>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Thung Ui Ninh Bình là một khu du lịch văn hóa – sinh thái tuyệt đẹp, nằm ẩn mình giữa vùng lõi của Quần thể Danh thắng Tràng An – Di sản Thế giới được UNESCO công nhận tại Ninh Bình. Trước đây, địa danh này thuộc địa phận xã Gia Sinh, huyện Gia Viễn; theo cập nhật hành chính hiện nay, Thung Ui tọa lạc tại phường Tây Hoa Lư, tỉnh Ninh Bình.</p>
+        <p>Sở hữu vị trí thuận lợi cho hành trình khám phá cố đô, Thung Ui chỉ cách cổng Tam Quan chùa Bái Đính khoảng 3 km. Khu du lịch được bao bọc bởi những dãy núi đá vôi hùng vĩ hàng triệu năm tuổi, tạo nên một thung lũng dạng 'lòng chảo' gần như tách biệt hoàn toàn với thế giới bên ngoài, mang lại vẻ đẹp hoang sơ, tĩnh lặng và đậm chất nguyên bản của hệ sinh thái núi rừng đặc dụng Hoa Lư.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Thung Ui Ninh Binh is a scenic cultural and ecological destination tucked within the core zone of the UNESCO-listed Trang An Scenic Landscape Complex. Formerly part of Gia Sinh Commune in Gia Vien District, following updated administrative boundaries it is now located in Tay Hoa Lu Ward, Ninh Binh Province.</p>
+        <p>Conveniently situated just 3 km from the Three-Arched Gate of Bai Dinh Pagoda, Thung Ui is encircled by towering, millions-of-years-old limestone peaks forming a secluded basin valley. This natural amphitheater preserves the pristine, tranquil beauty of Hoa Lu's special-use forest ecosystem.</p>
       </div>
 
-      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">3. Giá trị văn hóa – tâm linh tiêu biểu</h2>
-      <p>Khám Phá Đàn Kính Thiên Linh Thiêng
-Tọa lạc tại vị trí cao nhất của thung lũng Mộc Hoàn, Đàn Kính Thiên (Đàn Tế Thiên) được xem là linh hồn tâm linh của Thung Ui Ninh Bình. Không gian nơi đây nổi bật với quảng trường đá rộng lớn cùng những pho tượng Hộ Pháp bằng đồng nguyên khối uy nghiêm, tạo nên cảm giác trang trọng và thiêng liêng. Du khách đến Đàn Kính Thiên thường thành kính dâng hương, cầu nguyện quốc thái dân an và mong bình an cho gia đình giữa vùng đất hội tụ linh khí này.
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        <span data-lang-block="vi">2. Đặc điểm kiến trúc và cảnh quan văn hóa</span>
+        <span data-lang-block="en" class="hidden">2. Architectural Features and Cultural Landscape</span>
+      </h2>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Thung Ui Ninh Bình mang đến một vẻ đẹp rất riêng, nơi con người và tạo hóa gặp gỡ trong sự giao thoa hài hòa và đầy tinh tế:</p>
+        <p>Sự giao thoa văn hóa – thiên nhiên: Không gian được kiến tạo từ hệ thống kiến trúc phục dựng công phu, sử dụng đá xanh và gỗ tứ thiết, hòa quyện trọn vẹn với cảnh sắc núi non nguyên sơ.</p>
+        <p>Cầu đá uốn cong: Những nhịp cầu đá được đẽo gọt hoàn toàn thủ công, nhẹ nhàng bắc qua dòng nước, tạo nên hình dáng mềm mại như dấu vết lắng đọng của thời gian.</p>
+        <p>Nhà cổ rêu phong: Các nếp nhà gỗ mái ngói mũi hài soi bóng xuống mặt hồ phẳng lặng, gợi lại hình ảnh Hành cung Hoa Lư xưa – uy nghiêm mà trầm mặc.</p>
+        <p>Dòng nước lục bảo: Làn nước xanh trong đến mức có thể nhìn rõ những thảm rêu uốn lượn dưới đáy sâu, mỗi lần mái chèo khua xuống lại làm mặt nước khẽ lay động như một bức tranh sống.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Thung Ui Ninh Binh offers a distinctive charm where human craftsmanship meets nature in subtle harmony:</p>
+        <p>Cultural and Natural Harmony: Thoughtfully reconstructed traditional structures crafted from bluestone and precious hardwoods blend seamlessly into untouched karst mountains.</p>
+        <p>Curved Stone Bridges: Hand-hewn stone bridges arch gracefully across clear waterways, evoking timeless elegance.</p>
+        <p>Moss-Draped Timber Houses: Wooden pavilions with traditional shoe-nose tiled roofs reflect upon still waters, recalling the solemn majesty of ancient Hoa Lu palaces.</p>
+        <p>Emerald Waters: Crystal-clear green water reveals swaying underwater moss beds, rippling like a living painting with every stroke of an oar.</p>
+      </div>
 
-Du Ngoạn Trên Thuyền Nan Và Bè Tre
-Một trong những trải nghiệm được yêu thích tại Thung Ui Ninh Bình chính là ngồi trên thuyền nan hoặc bè tre, nhẹ nhàng lướt giữa không gian khoáng đạt của núi rừng và mặt hồ xanh lục bảo. Hơi nước mát lành, hương cỏ cây dịu nhẹ hòa cùng nhịp chèo chậm rãi mang đến cảm giác thư thái hiếm có. Đây được xem như một “liệu pháp chữa lành” tự nhiên, giúp du khách tái tạo năng lượng và cân bằng cảm xúc sau những ngày bộn bề.</p>
+      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
+        <img src="../images/11-thung-ui-ninh-binh-2.jpg"
+             alt="Cảnh quan Thung Ui Ninh Bình"
+             class="w-full max-h-[420px] object-cover"
+             onerror="this.closest('figure').style.display='none'">
+        <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">Kiến trúc phục dựng bằng đá xanh, gỗ tứ thiết và cầu đá uốn cong tại Thung Ui Ninh Bình.</span>
+            <span data-lang-block="en" class="hidden">Restored bluestone and ironwood architecture with curved stone bridges at Thung Ui Ninh Binh.</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+            <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Khối Video giới thiệu có chú thích nguồn bản quyền -->
+      <figure class="my-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
+        <div class="px-4 py-2.5 bg-emerald-50/80 border-b border-stone-200">
+          <h3 class="font-serif-display text-lg font-bold text-emerald-950">
+            <span data-lang-block="vi">Video giới thiệu Thung Ui Ninh Bình</span>
+            <span data-lang-block="en" class="hidden">Introduction Video: Thung Ui Valley Ninh Binh</span>
+          </h3>
+        </div>
+        <div class="aspect-video w-full bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/F_6twUldGN0" title="Video Thung Ui Ninh Bình" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">Video giới thiệu cảnh quan thiên nhiên và kiến trúc tâm linh tại Thung Ui, phường Tây Hoa Lư, Ninh Bình.</span>
+            <span data-lang-block="en" class="hidden">Video showcasing the natural scenery and spiritual architecture of Thung Ui, Tay Hoa Lu Ward, Ninh Binh.</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">Nguồn: Kênh YouTube (ID: F_6twUldGN0)</span>
+            <span data-lang-block="en" class="hidden">Source: YouTube Channel (ID: F_6twUldGN0)</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
+        <span data-lang-block="en" class="hidden">3. Cultural and Spiritual Significance</span>
+      </h2>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Khám phá Đàn Kính Thiên linh thiêng: Tọa lạc tại vị trí cao nhất của thung lũng Mộc Hoàn, Đàn Kính Thiên (Đàn Tế Thiên) được xem là linh hồn tâm linh của Thung Ui Ninh Bình. Không gian nổi bật với quảng trường đá rộng lớn cùng những pho tượng Hộ Pháp bằng đồng nguyên khối uy nghiêm, là nơi du khách thành kính dâng hương cầu nguyện quốc thái dân an.</p>
+        <p>Du ngoạn trên thuyền nan và bè tre: Ngồi trên thuyền nan hoặc bè tre lướt nhẹ giữa không gian khoáng đạt của núi rừng và mặt hồ xanh lục bảo, lắng nghe nhịp chèo chậm rãi giữa hương cỏ cây dịu nhẹ mang lại trải nghiệm thư thái, giúp du khách tái tạo năng lượng và cân bằng cảm xúc.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Sacred Heaven Worship Altar (Dan Kinh Thien): Perched at the highest point of Moc Hoan Valley, Dan Kinh Thien serves as the spiritual soul of Thung Ui, featuring a vast stone plaza and imposing solid-bronze Dharma Protector statues where visitors offer incense for national peace and family well-being.</p>
+        <p>Rowboat and Bamboo Raft Excursions: Gliding quietly across emerald waters surrounded by forested cliffs offers a restorative, meditative escape that reconnects travelers with nature.</p>
+      </div>
     </article>
 
-    <!-- Khối Bản đồ & Chỉ đường Google Maps tự động -->
-    <section id="google-map-section" data-map-query="Thung Ui" data-place-title="Thung Ui Ninh Bình"></section>
+    <!-- Khối Bản đồ & Chỉ đường Google Maps -->
+    <section id="google-map-section"
+             data-map-query="Thung Ui, Tây Hoa Lư, Ninh Bình"
+             data-place-title="Thung Ui Ninh Bình">
+    </section>
+
+    <!-- Thanh chuyển bài Trước / Sau -->
+    <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
+      <a href="den-dau-den-quan-chao.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">10. Đền Dâu & Đền Quán Cháo</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">10. Dau Temple & Quan Chao Temple</span>
+        </a>
+      <div class="flex-1"></div>
+    </div>
   </main>
 
-  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900 py-8 text-center text-xs text-stone-400">
-    <p class="font-serif-display text-base text-white mb-2">Di Sản Văn Hóa Ninh Bình</p>
-    <a href="../index.html" class="text-amber-300 hover:underline">← Quay về Trang chủ</a>
+  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">
+          <span data-lang-block="vi">Di Sản Văn Hóa Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Ninh Binh Cultural Heritage</span>
+        </h3>
+        <p class="text-sm text-stone-400 leading-relaxed" data-lang-block="vi">
+          Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+        <p class="text-sm text-stone-400 leading-relaxed hidden" data-lang-block="en">
+          Digital handbook introducing the most iconic historical sites, spiritual architecture, and scenic landscapes of Hoa Lu Ancient Capital.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Khám phá nhanh</span>
+          <span data-lang-block="en" class="hidden">Quick Explore</span>
+        </h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition"><span data-lang-block="vi">Cố đô Hoa Lư</span><span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span></a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể danh thắng Tràng An</span><span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span></a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể Chùa Bái Đính</span><span data-lang-block="en" class="hidden">Bai Dinh Pagoda Complex</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Điều hướng</span>
+          <span data-lang-block="en" class="hidden">Navigation</span>
+        </h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
+      <span data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">Ninh Binh Culture &amp; Tourism Digital Handbook.</span>
+    </div>
   </footer>
 
   <script src="../assets/data.js"></script>

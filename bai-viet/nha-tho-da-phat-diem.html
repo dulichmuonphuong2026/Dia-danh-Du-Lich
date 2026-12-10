@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Nhà thờ đá Phát Diệm – Di Sản Văn Hóa Ninh Bình</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/style.css">
@@ -11,21 +12,27 @@
 
   <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
         <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
         <div>
-          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none">Di Sản Ninh Bình</span>
-          <span class="text-[11px] text-stone-500 tracking-wider uppercase">Cẩm nang Văn hóa & Du lịch</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
         </div>
       </a>
 
       <!-- Menu trên máy tính -->
-      <nav class="hidden md:flex items-center gap-6">
-        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">Trang chủ</a>
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
         <div class="relative group">
           <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
-            Địa danh Văn hóa
+            <span data-lang-block="vi">Địa danh Văn hóa</span>
+            <span data-lang-block="en" class="hidden">Cultural Sites</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
@@ -33,24 +40,45 @@
           </div>
         </div>
         <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
-          Bản đồ & Chỉ đường
+          <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
+          <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
+        <!-- Nút chuyển ngôn ngữ VI | EN -->
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2.5 py-1 rounded-full text-stone-700 hover:text-emerald-900 transition">EN</button>
+        </div>
       </nav>
 
-      <!-- Nút mở menu trên điện thoại -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <!-- Cụm nút trên điện thoại -->
+      <div class="flex items-center gap-2 md:hidden">
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
+          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2 py-0.5 rounded-full text-stone-700">EN</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
-        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">Trang chủ</a>
-        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">Xem bản đồ & chỉ đường</a>
-        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">Danh sách địa danh</p>
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">
+          <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
+          <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
+        </a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">
+          <span data-lang-block="vi">Danh sách địa danh</span>
+          <span data-lang-block="en" class="hidden">Heritage Sites</span>
+        </p>
         <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
       </div>
     </div>
@@ -59,75 +87,141 @@
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
     <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
-      <a href="../index.html" class="hover:text-emerald-900 font-medium">Trang chủ</a>
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">
+        <span data-lang-block="vi">Trang chủ</span>
+        <span data-lang-block="en" class="hidden">Home</span>
+      </a>
       <span>/</span>
-      <span class="text-amber-800 font-medium">Kiến trúc Tâm linh</span>
+      <span class="text-amber-800 font-medium">
+        <span data-lang-block="vi">Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Spiritual Architecture</span>
+      </span>
       <span>/</span>
-      <span class="text-stone-800 font-semibold">Nhà thờ đá Phát Diệm</span>
+      <span class="text-stone-800 font-semibold">
+        <span data-lang-block="vi">Nhà thờ đá Phát Diệm</span>
+        <span data-lang-block="en" class="hidden">Phat Diem Stone Cathedral</span>
+      </span>
     </nav>
 
     <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        Địa danh số 04 • Kiến trúc Tâm linh
+        <span data-lang-block="vi">Địa danh số 04 • Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #04 • Spiritual Architecture</span>
       </span>
       <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
-        Nhà thờ đá Phát Diệm
+        <span data-lang-block="vi">Nhà thờ đá Phát Diệm</span>
+        <span data-lang-block="en" class="hidden">Phat Diem Stone Cathedral</span>
       </h1>
-      <p class="text-lg text-stone-600 leading-relaxed">Kiệt tác giao thoa kiến trúc Công giáo và đình chùa truyền thống Việt Nam</p>
+      <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">Kiệt tác giao thoa kiến trúc Công giáo và đình chùa truyền thống Việt Nam</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">A masterpiece blending Catholic architecture with traditional Vietnamese communal halls and pagodas</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính -->
-    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-emerald-950">
+    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
       <img src="../images/04-nha-tho-phat-diem.jpg"
            alt="Nhà thờ đá Phát Diệm"
-           class="w-full max-h-[480px] object-cover"
+           class="w-full max-h-[480px] object-cover bg-emerald-950"
            onerror="handlePublicFallbackImage(this, 'Nhà thờ đá Phát Diệm')">
+      <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="italic">
+          <span data-lang-block="vi">Quần thể Nhà thờ đá Phát Diệm với lối kiến trúc mái cong đình làng độc đáo tại Kim Sơn, Ninh Bình.</span>
+          <span data-lang-block="en" class="hidden">Phat Diem Stone Cathedral complex featuring traditional curved Vietnamese roofs in Kim Son, Ninh Binh.</span>
+        </span>
+        <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+          <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+        </span>
+      </figcaption>
     </figure>
 
     <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Vị trí địa lý</span>
-        <p class="text-sm text-stone-800 font-medium">Thị trấn Phát Diệm, huyện Kim Sơn, Ninh Bình</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Vị trí địa lý</span>
+          <span data-lang-block="en" class="hidden">Location</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Thị trấn Phát Diệm, huyện Kim Sơn, Ninh Bình</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Phat Diem Town, Kim Son District, Ninh Binh</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Xếp hạng Di sản</span>
-        <p class="text-sm text-stone-800 font-medium">Di tích Lịch sử – Văn hóa cấp Quốc gia (1988)</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Xếp hạng Di sản</span>
+          <span data-lang-block="en" class="hidden">Heritage Status</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Di tích Lịch sử – Văn hóa cấp Quốc gia (1988)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">National Historical and Cultural Monument (1988)</p>
       </div>
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">Thời điểm lý tưởng</span>
-        <p class="text-sm text-stone-800 font-medium">Tháng 12 Dương lịch (mùa lễ Giáng sinh) hoặc tháng 5 – 6, tháng 9 – 10</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Thời điểm lý tưởng</span>
+          <span data-lang-block="en" class="hidden">Best Time to Visit</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Tháng 12 Dương lịch (mùa lễ Giáng sinh) hoặc tháng 5 – 6, tháng 9 – 10</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">December (Christmas season) or May – June, September – October</p>
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết -->
+    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
-        1. Bối cảnh lịch sử và nguồn gốc hình thành
+        <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
+        <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
       </h2>
-      <p>Quần thể Nhà thờ chính tòa Phát Diệm được khởi công xây dựng từ năm 1875 và hoàn thành cơ bản vào năm 1899 dưới sự chủ trì thiết kế và tổ chức thi công của Linh mục Phêrô Trần Lục (thường gọi là Cụ Sáu). Trong điều kiện kỹ thuật thế kỷ XIX, việc vận chuyển hàng vạn tấn đá xanh từ vùng núi Nhồi (Thanh Hóa) và gỗ lim từ Nghệ An, Thanh Hóa về vùng đất sình lầy ven biển Kim Sơn để dựng nên công trình vĩ đại này là một kỳ tích về sức lao động và trí tuệ.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Quần thể Nhà thờ chính tòa Phát Diệm được khởi công xây dựng từ năm 1875 và hoàn thành cơ bản vào năm 1899 dưới sự chủ trì thiết kế và tổ chức thi công của Linh mục Phêrô Trần Lục (thường gọi là Cụ Sáu). Trong điều kiện kỹ thuật thế kỷ XIX, việc vận chuyển hàng vạn tấn đá xanh từ vùng núi Nhồi (Thanh Hóa) và gỗ lim từ Nghệ An, Thanh Hóa về vùng đất sình lầy ven biển Kim Sơn để dựng nên công trình vĩ đại này là một kỳ tích về sức lao động và trí tuệ.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Construction of the Phat Diem Cathedral complex began in 1875 and was largely completed in 1899 under the design and supervision of Father Peter Tran Luc (affectionately known as Cu Sau). With 19th-century engineering, transporting tens of thousands of tons of bluestone from Mount Nhoi (Thanh Hoa) and ironwood from Nghe An and Thanh Hoa across Kim Son's coastal marshlands was an extraordinary feat of human labor and ingenuity.</p>
+      </div>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        2. Đặc điểm kiến trúc và cảnh quan văn hóa
+        <span data-lang-block="vi">2. Đặc điểm kiến trúc và cảnh quan văn hóa</span>
+        <span data-lang-block="en" class="hidden">2. Architectural Features and Cultural Landscape</span>
       </h2>
-      <p>Trên diện tích khoảng 22 ha, quần thể được bố trí theo trục Bắc – Nam chuẩn mực phong thủy phương Đông với Ao hồ, Phương Đình, Nhà thờ Lớn, bốn nhà thờ cạnh và ba hang đá nhân tạo:</p>
-      <p>Phương Đình: Công trình kiến trúc độc đáo cao 25 m, gồm 3 tầng xây bằng đá phiến ghép mộng khít khao, tầng trên cùng treo quả trống lớn và đại hồng chung nặng gần 2 tấn.</p>
-      <p>Nhà thờ Lớn (Nhà thờ Đức Mẹ Mân Côi): Dài 74 m, rộng 21 m, cao 15 m, có 4 mái cong vút tựa mái đình làng Việt. Bên trong là 6 hàng cột gỗ lim nguyên khối (48 cột), hai hàng cột giữa cao tới 11 m.</p>
-      <p>Nghệ thuật điêu khắc: Sự hòa nhập văn hóa thể hiện qua các bức phù điêu chạm khắc bộ tứ quý (tùng, cúc, trúc, mai), hoa sen, rồng, phượng, sư tử trên đá và gỗ sơn son thếp vàng.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Trên diện tích khoảng 22 ha, quần thể được bố trí theo trục Bắc – Nam chuẩn mực phong thủy phương Đông với Ao hồ, Phương Đình, Nhà thờ Lớn, bốn nhà thờ cạnh và ba hang đá nhân tạo:</p>
+        <p>Phương Đình: Công trình kiến trúc độc đáo cao 25 m, gồm 3 tầng xây bằng đá phiến ghép mộng khít khao, tầng trên cùng treo quả trống lớn và đại hồng chung nặng gần 2 tấn.</p>
+        <p>Nhà thờ Lớn (Nhà thờ Đức Mẹ Mân Côi): Dài 74 m, rộng 21 m, cao 15 m, có 4 mái cong vút tựa mái đình làng Việt. Bên trong là 6 hàng cột gỗ lim nguyên khối (48 cột), hai hàng cột giữa cao tới 11 m.</p>
+        <p>Nghệ thuật điêu khắc: Sự hòa nhập văn hóa thể hiện qua các bức phù điêu chạm khắc bộ tứ quý (tùng, cúc, trúc, mai), hoa sen, rồng, phượng, sư tử trên đá và gỗ sơn son thếp vàng.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Spanning about 22 hectares, the complex is laid out along a North–South axis following Eastern feng shui principles, featuring a lake, Phuong Dinh Pavilion, the Main Cathedral, four side chapels, and three artificial stone grottoes:</p>
+        <p>Phuong Dinh (Square Pavilion): A remarkable 25-meter-tall, three-tiered stone structure assembled with precision mortise-and-tenon joints, housing a giant ceremonial drum and a bronze bell weighing nearly two tons.</p>
+        <p>The Main Cathedral (Cathedral of Our Lady of the Rosary): Measuring 74 m long, 21 m wide, and 15 m high, crowned with four curved roofs reminiscent of Vietnamese village communal houses. Inside stand 48 monolithic ironwood pillars in six rows, with the central pillars reaching 11 meters.</p>
+        <p>Sculptural Art: Cultural synthesis shines through bas-reliefs of the Four Noble Plants (pine, chrysanthemum, bamboo, apricot blossom), lotus flowers, dragons, phoenixes, and lions carved in stone and gilded lacquered wood.</p>
+      </div>
 
-      <!-- Ảnh phụ tùy chọn (tự động ẩn nếu chưa có tệp ảnh -2.jpg trong thư mục images/) -->
-      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200">
+      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
+      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
         <img src="../images/04-nha-tho-phat-diem-2.jpg"
              alt="Cảnh quan Nhà thờ đá Phát Diệm"
              class="w-full max-h-[420px] object-cover"
              onerror="this.closest('figure').style.display='none'">
+        <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">Nghệ thuật chạm khắc đá tinh xảo và không gian Phương Đình tại Nhà thờ đá Phát Diệm.</span>
+            <span data-lang-block="en" class="hidden">Intricate stone carvings and Phuong Dinh Pavilion at Phat Diem Stone Cathedral.</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
+            <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
+          </span>
+        </figcaption>
       </figure>
 
+
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
-        3. Giá trị văn hóa – tâm linh tiêu biểu
+        <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
+        <span data-lang-block="en" class="hidden">3. Cultural and Spiritual Significance</span>
       </h2>
-      <p>Nhà thờ đá Phát Diệm được ví như 'Kinh đô Công giáo của Việt Nam', là biểu tượng kiệt xuất của tinh thần hội nhập văn hóa (inculturation) – nơi đạo Công giáo hòa quyện sâu sắc vào tâm thức, thẩm mỹ và truyền thống kiến trúc của dân tộc Việt.</p>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Nhà thờ đá Phát Diệm được ví như 'Kinh đô Công giáo của Việt Nam', là biểu tượng kiệt xuất của tinh thần hội nhập văn hóa (inculturation) – nơi đạo Công giáo hòa quyện sâu sắc vào tâm thức, thẩm mỹ và truyền thống kiến trúc của dân tộc Việt.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Often hailed as the 'Catholic Capital of Vietnam,' Phat Diem Stone Cathedral is an extraordinary monument to cultural inculturation—where Catholicism harmonizes seamlessly with Vietnamese aesthetics, spirituality, and architectural heritage.</p>
+      </div>
     </article>
 
     <!-- Khối Bản đồ & Chỉ đường Google Maps -->
@@ -138,38 +232,59 @@
 
     <!-- Thanh chuyển bài Trước / Sau -->
     <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
-      <a href="chua-bai-dinh.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left"><span class="text-xs text-stone-500 block">← Bài trước</span><span class="font-serif-display font-bold text-emerald-950">03. Quần thể Chùa Bái Đính</span></a>
-      <a href="chua-bich-dong.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right"><span class="text-xs text-stone-500 block">Bài tiếp theo →</span><span class="font-serif-display font-bold text-emerald-950">05. Chùa Bích Động</span></a>
+      <a href="chua-bai-dinh.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">03. Quần thể Chùa Bái Đính</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">03. Bai Dinh Pagoda Complex</span>
+        </a>
+      <a href="chua-bich-dong.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
+          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
+          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">05. Chùa Bích Động</span>
+          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">05. Bich Dong Pagoda</span>
+        </a>
     </div>
   </main>
 
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
-        <h3 class="font-serif-display text-xl font-bold text-white mb-2">Di Sản Văn Hóa Ninh Bình</h3>
-        <p class="text-sm text-stone-400 leading-relaxed">
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">
+          <span data-lang-block="vi">Di Sản Văn Hóa Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Ninh Binh Cultural Heritage</span>
+        </h3>
+        <p class="text-sm text-stone-400 leading-relaxed" data-lang-block="vi">
           Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+        <p class="text-sm text-stone-400 leading-relaxed hidden" data-lang-block="en">
+          Digital handbook introducing the most iconic historical sites, spiritual architecture, and scenic landscapes of Hoa Lu Ancient Capital.
         </p>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Khám phá nhanh</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Khám phá nhanh</span>
+          <span data-lang-block="en" class="hidden">Quick Explore</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition">Cố đô Hoa Lư</a></li>
-          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition">Quần thể danh thắng Tràng An</a></li>
-          <li><a href="chua-bai-dinh.html" class="hover:text-white transition">Quần thể Chùa Bái Đính</a></li>
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition"><span data-lang-block="vi">Cố đô Hoa Lư</span><span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span></a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể danh thắng Tràng An</span><span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span></a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể Chùa Bái Đính</span><span data-lang-block="en" class="hidden">Bai Dinh Pagoda Complex</span></a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Điều hướng</h4>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Điều hướng</span>
+          <span data-lang-block="en" class="hidden">Navigation</span>
+        </h4>
         <ul class="space-y-2 text-sm">
-          <li><a href="../index.html" class="hover:text-white transition">← Quay về Trang chủ</a></li>
-          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition">Danh mục địa danh</a></li>
-          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs">Quản trị nội dung</a></li>
+          <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
+          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
-      Cẩm nang Văn hóa & Du lịch Ninh Bình.
+      <span data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">Ninh Binh Culture &amp; Tourism Digital Handbook.</span>
     </div>
   </footer>
 
