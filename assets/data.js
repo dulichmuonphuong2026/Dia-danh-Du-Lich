@@ -13,7 +13,7 @@ const ARTICLES_DATA = [
     "location": "Xã Trường Yên, Hoa Lư, Ninh Bình",
     "location_en": "Truong Yen Commune, Hoa Lu, Ninh Binh",
     "mapQuery": "Cố đô Hoa Lư, Trường Yên, Hoa Lư, Ninh Bình",
-    "image": "01-co-do-hoa-lu.JPG",
+    "image": "01-co-do-hoa-lu.jpg",
     "summary": "Gắn liền với ba triều đại Đinh, Tiền Lê và khởi đầu nhà Lý; nổi bật với Đền vua Đinh, Đền vua Lê và Long sàng đá nguyên khối thế kỷ XVII.",
     "summary_en": "Associated with the Dinh, Early Le, and early Ly dynasties; renowned for the temples of King Dinh and King Le and 17th-century monolithic stone dragon thrones."
   },
@@ -186,5 +186,39 @@ const ARTICLES_DATA = [
     "image": "11-thung-ui-ninh-binh.jpg",
     "summary": "Nằm ẩn mình trong vùng lõi của Quần thể danh thắng Tràng An, Thung Ui sở hữu vẻ đẹp thanh thoát như bức tranh thủy mặc gắn liền với không gian văn hóa – lịch sử Hành cung Hoa Lư xưa.",
     "summary_en": "Tucked inside the core zone of Trang An, Thung Ui offers ink-wash painting scenery deeply connected to the historical and spiritual heritage of ancient Hoa Lu."
+  },
+  {
+    "id": "12",
+    "slug": "tam-coc-bich-dong",
+    "title": "Khu du lịch Tam Cốc – Bích Động",
+    "title_en": "Tam Coc – Bich Dong Scenic Area",
+    "subtitle": "'Vịnh Hạ Long trên cạn' với dòng sông Ngô Đồng uốn lượn qua ba hang đá tự nhiên",
+    "subtitle_en": "'Ha Long Bay on land' featuring the Ngo Dong River winding through three natural caves",
+    "category": "di-san",
+    "categoryLabel": "Di sản & Thi ca",
+    "categoryLabel_en": "Heritage & Poetry",
+    "location": "Xã Ninh Hải, Hoa Lư, Ninh Bình",
+    "location_en": "Ninh Hai Commune, Hoa Lu, Ninh Binh",
+    "mapQuery": "Khu du lịch Tam Cốc Bích Động, Ninh Hải, Hoa Lư, Ninh Bình",
+    "image": "12-tam-coc-bich-dong.jpg",
+    "summary": "Nổi tiếng với hành trình thuyền nan trên sông Ngô Đồng xuyên qua Hang Cả, Hang Hai, Hang Ba giữa cánh đồng lúa chín vàng hai bên bờ vào tháng 5–6.",
+    "summary_en": "Famous for sampan boat rides along the Ngo Dong River passing through Hang Ca, Hang Hai, and Hang Ba caves amidst golden rice fields in May and June."
+  },
+  {
+    "id": "13",
+    "slug": "hang-mua",
+    "title": "Khu du lịch Hang Múa",
+    "title_en": "Mua Cave & Ngoa Long Peak",
+    "subtitle": "Chinh phục 486 bậc đá dẫn lên đỉnh Ngọa Long Sơn ngắm trọn non nước Tam Cốc",
+    "subtitle_en": "Climb 486 stone steps to Ngoa Long Peak for a panoramic view of Tam Coc",
+    "category": "di-san",
+    "categoryLabel": "Di sản & Thi ca",
+    "categoryLabel_en": "Heritage & Poetry",
+    "location": "Thôn Khê Đầu Hạ, xã Ninh Xuân, Hoa Lư, Ninh Bình",
+    "location_en": "Khe Dau Ha Village, Ninh Xuan Commune, Hoa Lu, Ninh Binh",
+    "mapQuery": "Hang Múa, Ninh Xuân, Hoa Lư, Ninh Bình",
+    "image": "13-hang-mua.jpg",
+    "summary": "Gắn với truyền thuyết vua Trần về thưởng thức múa hát tại Hành cung Hoa Lư; nổi bật với lối đi mô phỏng Vạn Lý Trường Thành, tượng rồng đá và đầm sen dưới chân núi.",
+    "summary_en": "Linked to Tran Dynasty legends of royal dance performances; iconic for its stone stairway, stone dragon summit statue, and blooming lotus pond at the foot of the mountain."
   }
 ];

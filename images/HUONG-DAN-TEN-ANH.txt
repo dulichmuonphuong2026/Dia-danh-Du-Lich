@@ -1,0 +1,19 @@
+DANH SÁCH TÊN TỆP ẢNH CẦN CHÉP VÀO THƯ MỤC images/
+(Lưu ý: GitHub Pages chạy trên Linux có phân biệt chữ HOA / chữ thường, hãy đặt đúng tên chữ thường như bên dưới)
+
+- banner-ninh-binh.jpg          (Ảnh bìa Banner Trang chủ)
+- 01-co-do-hoa-lu.jpg           (Cố đô Hoa Lư)
+- 02-trang-an.png               (Quần thể danh thắng Tràng An)
+- 03-chua-bai-dinh.jpg          (Quần thể Chùa Bái Đính)
+- 04-nha-tho-phat-diem.jpg      (Nhà thờ đá Phát Diệm)
+- 05-chua-bich-dong.jpg         (Chùa Bích Động)
+- 06-dong-am-tien.jpg           (Chùa và Động Am Tiên)
+- 07-den-thai-vi.jpg            (Đền Thái Vi)
+- 08-den-thanh-nguyen.jpg       (Đền Thánh Nguyễn)
+- 09-nui-non-nuoc.jpg           (Chùa Non Nước & Núi Dục Thúy)
+- 10-den-dau-quan-chao.jpg      (Đền Dâu & Đền Quán Cháo)
+- 11-thung-ui-ninh-binh.jpg     (Thung Ui Ninh Bình)
+- 12-tam-coc-bich-dong.jpg      (Khu du lịch Tam Cốc – Bích Động)
+- 13-hang-mua.jpg               (Khu du lịch Hang Múa)
+
+Ảnh phụ (tùy chọn, tự động ẩn nếu chưa có tệp): thêm hậu tố -2 trước đuôi tệp, ví dụ: 01-co-do-hoa-lu-2.jpg

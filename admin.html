@@ -17,7 +17,7 @@
 </head>
 <body class="text-slate-800">
 
-  <!-- Màn hình đăng nhập -->
+  <!-- Màn hình đăng nhập (Xác thực băm SHA-256) -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-lg max-w-md w-full p-8 border border-emerald-100">
       <div class="text-center mb-6">
@@ -28,10 +28,13 @@
       <div class="space-y-4">
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu quản trị</label>
-          <input id="admin-pass" type="password" onkeydown="if(event.key==='Enter') checkLogin()" placeholder="Nhập mật khẩu (mặc định: ninhbinh2025)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          <input id="admin-pass" type="password" onkeydown="if(event.key==='Enter') checkLogin()" placeholder="Nhập mật khẩu quản trị" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
         </div>
         <button onclick="checkLogin()" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl transition">Đăng Nhập</button>
         <p id="login-err" class="text-red-600 text-sm text-center hidden">Mật khẩu không chính xác!</p>
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed pt-2 border-t border-slate-100">
+          Bảo mật 2 lớp: Xác thực giao diện bằng hàm băm SHA-256 và bảo vệ quyền ghi dữ liệu thực tế bằng GitHub Fine-grained Personal Access Token.
+        </p>
       </div>
     </div>
   </div>
@@ -45,8 +48,8 @@
           <p class="text-xs text-emerald-200">Biên tập bài viết song ngữ VI/EN, chú thích bản quyền ảnh/video &amp; Tạo mã QR Vector (.SVG)</p>
         </div>
         <div class="flex items-center gap-2">
-          <a href="index.html" target="_blank" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 rounded-lg text-sm font-medium">Xem Trang Chủ</a>
-          <button onclick="logout()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm">Đăng Xuất</button>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 rounded-lg text-sm font-medium">Xem Trang Chủ</a>
+          <button onclick="logoutAndClearToken()" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-600 rounded-lg text-sm font-medium">Xóa Token &amp; Đăng Xuất</button>
         </div>
       </div>
     </header>
@@ -83,7 +86,7 @@
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">Số thứ tự (ID) *</label>
-              <input id="f-id" type="text" placeholder="12" class="w-full px-3 py-2 border rounded-xl text-sm font-mono bg-slate-50" />
+              <input id="f-id" type="text" placeholder="14" class="w-full px-3 py-2 border rounded-xl text-sm font-mono bg-slate-50" />
             </div>
             <div class="md:col-span-3">
               <label class="block text-sm font-semibold mb-1">Tên tệp HTML (slug) *</label>
@@ -178,13 +181,14 @@
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Hình ảnh minh họa &amp; Chú thích nguồn bản quyền</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold mb-1">Tên tệp ảnh chính trong <code>images/</code></label>
-                <input id="f-img-file" type="file" accept="image/*" onchange="handleImageFileSelect(event)" class="w-full text-xs mb-1.5" />
+                <label class="block text-xs font-semibold mb-1">Ảnh chính trong <code>images/</code></label>
+                <input id="f-img-file" type="file" accept="image/*" onchange="handleImageFileSelect(event, 1)" class="w-full text-xs mb-1.5" />
                 <input id="f-img-path" type="text" placeholder="01-co-do-hoa-lu.jpg" class="w-full px-3 py-1.5 border rounded-lg text-xs font-mono bg-white" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Tên tệp ảnh phụ (-2) trong <code>images/</code> (tùy chọn)</label>
-                <input id="f-img2-path" type="text" placeholder="01-co-do-hoa-lu-2.jpg" class="w-full px-3 py-1.5 border rounded-lg text-xs font-mono bg-white mt-5" />
+                <label class="block text-xs font-semibold mb-1">Ảnh phụ (-2) trong <code>images/</code> (tùy chọn)</label>
+                <input id="f-img2-file" type="file" accept="image/*" onchange="handleImageFileSelect(event, 2)" class="w-full text-xs mb-1.5" />
+                <input id="f-img2-path" type="text" placeholder="01-co-do-hoa-lu-2.jpg" class="w-full px-3 py-1.5 border rounded-lg text-xs font-mono bg-white" />
               </div>
             </div>
 
@@ -293,19 +297,20 @@
           <p id="publish-status" class="text-sm font-medium text-emerald-700"></p>
         </div>
 
-        <!-- Cột phải: Trình tạo mã QR Tĩnh Vĩnh Viễn chuẩn Vector SVG -->
+        <!-- Cột phải: Trình tạo mã QR Tĩnh Vĩnh Viễn chuẩn Vector SVG & Bộ tính thông số kỹ thuật -->
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between h-fit sticky top-6">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">TÍCH HỢP KHẮC LASER / IN 3D</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">TÍCH HỢP IN UV / KHẮC LASER</span>
             <h3 class="text-base font-bold text-emerald-950">Mã QR Tĩnh Vĩnh Viễn (.SVG)</h3>
-            <p class="text-xs text-slate-500 mt-1">Mã QR tĩnh không bao giờ hết hạn, xuất định dạng Vector sắc nét cho máy khắc Laser.</p>
+            <p class="text-xs text-slate-500 mt-1">Mã QR tĩnh chuẩn ISO/IEC 18004, không bao giờ hết hạn, xuất Vector sắc nét.</p>
 
             <div class="mt-4">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Độ thoáng nét khắc (Mức sửa lỗi)</label>
-              <select id="qr-ecc-level" onchange="updateLiveQR()" class="w-full px-3 py-2 border rounded-xl text-xs bg-white font-medium">
-                <option value="L" selected>Siêu thoáng – Ít đường nét nhất (Level L - 7%)</option>
-                <option value="M">Cân bằng – Nét vừa phải (Level M - 15%)</option>
-                <option value="H">Dày đặc – Chống xước tối đa (Level H - 30%)</option>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mức sửa lỗi Reed-Solomon (Khuyến nghị M hoặc Q cho móc khóa)</label>
+              <select id="qr-ecc-level" onchange="renderQrFromInput()" class="w-full px-3 py-2 border rounded-xl text-xs bg-white font-medium">
+                <option value="L">Level L (7%) – Nét thoáng nhất (ít chống xước)</option>
+                <option value="M" selected>Level M (15%) – Cân bằng tối ưu (Khuyên dùng)</option>
+                <option value="Q">Level Q (25%) – Chống trầy xước tốt</option>
+                <option value="H">Level H (30%) – Chống trầy xước tối đa</option>
               </select>
             </div>
 
@@ -315,22 +320,29 @@
             </div>
 
             <div class="mt-3">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Đường dẫn đích được mã hóa (có thể sửa link ngắn)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Đường dẫn đích được mã hóa</label>
               <div class="flex gap-1.5">
                 <input id="qr-target-url" type="text" oninput="renderQrFromInput()" class="w-full px-3 py-2 border rounded-xl text-xs bg-emerald-50 text-emerald-900 font-mono" />
                 <button type="button" onclick="renderQrFromInput()" class="px-3 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-xs shrink-0">Tạo mã</button>
               </div>
             </div>
 
-            <div class="mt-5 p-4 bg-white border-2 border-dashed border-slate-300 rounded-2xl text-center">
+            <div class="mt-4 p-4 bg-white border-2 border-dashed border-slate-300 rounded-2xl text-center">
               <div id="qr-preview-box" class="bg-white p-2 inline-block"></div>
               <p class="text-[11px] font-bold tracking-wide text-slate-700 mt-2">QUÉT MÃ KHÁM PHÁ DI SẢN NINH BÌNH</p>
-              <p id="qr-spec-label" class="text-[10px] text-slate-400 mt-0.5">Chuẩn ISO/IEC 18004 • Sửa lỗi Level L (7%)</p>
+              <p id="qr-spec-label" class="text-[10px] text-slate-400 mt-0.5">Chuẩn ISO/IEC 18004 • Sửa lỗi Level M (15%)</p>
+            </div>
+
+            <!-- Thông số kỹ thuật tính toán tự động (Toán học & Kỹ thuật STEM) -->
+            <div id="qr-tech-metrics" class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700 space-y-1">
+              <div class="flex justify-between"><span>Độ dài URL:</span><strong id="qr-m-len">-</strong></div>
+              <div class="flex justify-between"><span>Ma trận điểm ảnh (Modules):</span><strong id="qr-m-grid">-</strong></div>
+              <div class="flex justify-between"><span>Cỡ 1 ô (trên móc khóa 25mm):</span><strong id="qr-m-size">-</strong></div>
+              <div id="qr-m-status" class="pt-1 text-center font-semibold text-emerald-700">Đang tính toán...</div>
             </div>
           </div>
 
-          <div class="mt-5 space-y-2">
-            <button type="button" onclick="renderQrFromInput()" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl text-sm shadow-sm">Tạo Lại Ảnh Mã QR Từ Liên Kết</button>
+          <div class="mt-4 space-y-2">
             <button type="button" onclick="downloadQrSvg()" class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl text-sm">Tải Mã QR Vector (.SVG)</button>
             <button type="button" onclick="downloadQrPng()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-xs">Tải Ảnh Mã QR (.PNG độ nét cao)</button>
           </div>
@@ -342,13 +354,14 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-lg font-bold text-emerald-950">Danh Sách Địa Danh Hiện Có</h2>
-            <p class="text-xs text-slate-500">Dữ liệu đọc trực tiếp từ <code>assets/data.js</code> (ARTICLES_DATA)</p>
+            <p class="text-xs text-slate-500">Dữ liệu đọc trực tiếp từ <code>assets/data.js</code> (ARTICLES_DATA). Xóa bài viết sẽ đồng bộ lên GitHub nếu đã cấu hình API.</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="post-count-badge" class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">0 bài viết</span>
             <button type="button" onclick="exportCurrentDataJs()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold">Tải data.js hiện tại</button>
           </div>
         </div>
+        <p id="delete-status" class="text-xs font-medium text-emerald-700 mb-3"></p>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
@@ -373,14 +386,14 @@
           <div class="space-y-3">
             <label class="block text-sm font-semibold">Đường dẫn ảnh bìa (Banner)</label>
             <input id="cfg-banner" type="text" placeholder="images/banner-ninh-binh.jpg" class="w-full px-3 py-2 border rounded-xl text-sm" />
-            <label class="block text-sm font-semibold">Độ rõ nét ảnh bìa: <span id="val-banner-op">45</span>%</label>
-            <input id="cfg-banner-op" type="range" min="0" max="100" value="45" oninput="document.getElementById('val-banner-op').innerText=this.value" class="w-full" />
+            <label class="block text-sm font-semibold">Độ rõ nét ảnh bìa: <span id="val-banner-op">85</span>%</label>
+            <input id="cfg-banner-op" type="range" min="0" max="100" value="85" oninput="document.getElementById('val-banner-op').innerText=this.value" class="w-full" />
           </div>
           <div class="space-y-3">
             <label class="block text-sm font-semibold">Đường dẫn ảnh nền chìm toàn trang</label>
             <input id="cfg-bg" type="text" placeholder="images/nen-trang-chu.jpg" class="w-full px-3 py-2 border rounded-xl text-sm" />
-            <label class="block text-sm font-semibold">Độ rõ nét ảnh nền chìm: <span id="val-bg-op">8</span>%</label>
-            <input id="cfg-bg-op" type="range" min="0" max="100" value="8" oninput="document.getElementById('val-bg-op').innerText=this.value" class="w-full" />
+            <label class="block text-sm font-semibold">Độ rõ nét ảnh nền chìm: <span id="val-bg-op">15</span>%</label>
+            <input id="cfg-bg-op" type="range" min="0" max="100" value="15" oninput="document.getElementById('val-bg-op').innerText=this.value" class="w-full" />
           </div>
         </div>
         <div class="flex flex-wrap gap-3">
@@ -393,6 +406,9 @@
       <!-- TAB 4: CẤU HÌNH GITHUB API -->
       <div id="tab-4" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200 max-w-2xl space-y-4">
         <h2 class="text-lg font-bold text-emerald-950 border-b pb-3">Cấu Hình Đồng Bộ GitHub API</h2>
+        <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 leading-relaxed">
+          <strong>Khuyến nghị bảo mật:</strong> Hãy tạo <strong>Fine-grained Personal Access Token</strong> trên GitHub, chỉ cấp quyền <code>Contents: Read and write</code> cho duy nhất kho chứa dự án này. Mặc định Token chỉ lưu trong phiên làm việc hiện tại (<code>sessionStorage</code>) và tự xóa khi đóng trình duyệt.
+        </div>
         <div>
           <label class="block text-sm font-semibold mb-1">Tên tài khoản GitHub (Owner) *</label>
           <input id="gh-owner" type="text" placeholder="dulichmuonphuong2026" class="w-full px-3 py-2 border rounded-xl text-sm" />
@@ -406,16 +422,26 @@
           <input id="gh-branch" type="text" value="main" class="w-full px-3 py-2 border rounded-xl text-sm" />
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1">Personal Access Token (Quyền repo) *</label>
-          <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <label class="block text-sm font-semibold mb-1">Fine-grained Personal Access Token *</label>
+          <input id="gh-token" type="password" placeholder="github_pat_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 border rounded-xl text-sm" />
         </div>
-        <button type="button" onclick="saveGithubConfig()" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-sm">Lưu Cấu Hình GitHub</button>
+        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+          <input id="gh-remember-token" type="checkbox" class="rounded border-slate-300" />
+          <span>Ghi nhớ Token trên máy cá nhân này (không chọn nếu dùng máy tính công cộng ở trường)</span>
+        </label>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="saveGithubConfig()" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl text-sm">Lưu Cấu Hình GitHub</button>
+          <button type="button" onclick="clearSavedToken()" class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-red-700 font-semibold rounded-xl text-sm border border-red-200">Xóa Token Đã Lưu</button>
+        </div>
         <p id="gh-status" class="text-sm text-emerald-700 font-medium"></p>
       </div>
     </main>
   </div>
 
   <script>
+    // Mã băm SHA-256 của mật khẩu quản trị mặc định (không lưu mật khẩu dạng văn bản thuần trong mã nguồn)
+    const DEFAULT_ADMIN_HASH = "8074e02a098afc6feac02a01e8ab1cf919e1892d6bdc2e2355928d9db2a1b9fb";
+
     const CATEGORY_MAP = {
       'lich-su': 'Lịch sử Vương triều',
       'di-san': 'Di sản & Thi ca',
@@ -440,10 +466,112 @@
 
     let postsList = (typeof ARTICLES_DATA !== 'undefined' && Array.isArray(ARTICLES_DATA))
       ? [...ARTICLES_DATA]
-      : (Array.isArray(window.DI_SAN_DATA) ? [...window.DI_SAN_DATA] : []);
+      : [];
 
     let currentSvgString = "";
     let selectedImageBase64 = "";
+    let selectedImage2Base64 = "";
+
+    // Làm sạch chuỗi chống XSS khi chèn vào HTML
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Hàm băm SHA-256 (dùng Web Crypto API trên HTTPS, tự dự phòng thuần JS khi mở file://)
+    async function sha256Hex(message) {
+      if (window.crypto && window.crypto.subtle) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return sha256Fallback(message);
+    }
+
+    function sha256Fallback(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const maxWord = Math.pow(2, 32);
+      let result = '', words = [], asciiBitLength = ascii.length * 8;
+      let hash = [], k = [], primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += '\x80';
+      while (ascii.length % 64 - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = (asciiBitLength);
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash.slice(0);
+        hash = hash.slice(0, 8);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+            + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    function getGithubToken() {
+      return sessionStorage.getItem('gh_token') || localStorage.getItem('gh_token') || '';
+    }
+
+    function clearSavedToken() {
+      sessionStorage.removeItem('gh_token');
+      localStorage.removeItem('gh_token');
+      document.getElementById('gh-token').value = '';
+      document.getElementById('gh-remember-token').checked = false;
+      const status = document.getElementById('gh-status');
+      if (status) status.innerText = 'Đã xóa toàn bộ GitHub Token khỏi trình duyệt!';
+    }
+
+    function logoutAndClearToken() {
+      sessionStorage.removeItem('gh_token');
+      localStorage.removeItem('gh_token');
+      location.reload();
+    }
+
+    async function checkLogin() {
+      const pass = document.getElementById('admin-pass').value;
+      const hashedInput = await sha256Hex(pass);
+      const savedHash = localStorage.getItem('nb_admin_pass_hash');
+      if (hashedInput === DEFAULT_ADMIN_HASH || (savedHash && hashedInput === savedHash)) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        initAdmin();
+      } else {
+        document.getElementById('login-err').classList.remove('hidden');
+      }
+    }
 
     function getNextPostId() {
       if (!postsList.length) return '01';
@@ -454,22 +582,6 @@
       return String(maxNum + 1).padStart(2, '0');
     }
 
-    function checkLogin() {
-      const pass = document.getElementById('admin-pass').value;
-      const savedPass = localStorage.getItem('nb_admin_pass');
-      if (pass === 'ninhbinh2025' || pass === 'ninhbinh2026' || (savedPass && pass === savedPass)) {
-        document.getElementById('login-screen').classList.add('hidden');
-        document.getElementById('admin-panel').classList.remove('hidden');
-        initAdmin();
-      } else {
-        document.getElementById('login-err').classList.remove('hidden');
-      }
-    }
-
-    function logout() {
-      location.reload();
-    }
-
     function initAdmin() {
       if (window.location.protocol === 'file:') {
         document.getElementById('file-protocol-warn').classList.remove('hidden');
@@ -477,11 +589,12 @@
       const owner = localStorage.getItem('gh_owner') || '';
       const repo = localStorage.getItem('gh_repo') || '';
       const branch = localStorage.getItem('gh_branch') || 'main';
-      const token = localStorage.getItem('gh_token') || '';
+      const token = getGithubToken();
       document.getElementById('gh-owner').value = owner;
       document.getElementById('gh-repo').value = repo;
       document.getElementById('gh-branch').value = branch;
       document.getElementById('gh-token').value = token;
+      document.getElementById('gh-remember-token').checked = Boolean(localStorage.getItem('gh_token'));
 
       const detectedProjectBase = (() => {
         if (!window.location.origin.startsWith('http')) {
@@ -503,11 +616,11 @@
       document.getElementById('qr-base-url').value = savedBase;
 
       if (typeof SITE_CONFIG !== 'undefined') {
-        document.getElementById('cfg-banner').value = SITE_CONFIG.bannerImage || 'images/banner-ninh-binh.jpg';
-        document.getElementById('cfg-banner-op').value = Math.round((SITE_CONFIG.bannerOpacity ?? 0.45) * 100);
+        document.getElementById('cfg-banner').value = (SITE_CONFIG.bannerImage || 'images/banner-ninh-binh.jpg').replace(/\\/g, '/');
+        document.getElementById('cfg-banner-op').value = Math.round((SITE_CONFIG.bannerOpacity ?? 0.85) * 100);
         document.getElementById('val-banner-op').innerText = document.getElementById('cfg-banner-op').value;
-        document.getElementById('cfg-bg').value = SITE_CONFIG.bgImage ?? SITE_CONFIG.pageBgImage ?? '';
-        document.getElementById('cfg-bg-op').value = Math.round((SITE_CONFIG.bgOpacity ?? SITE_CONFIG.pageBgOpacity ?? 0.08) * 100);
+        document.getElementById('cfg-bg').value = (SITE_CONFIG.bgImage ?? SITE_CONFIG.pageBgImage ?? '').replace(/\\/g, '/');
+        document.getElementById('cfg-bg-op').value = Math.round((SITE_CONFIG.bgOpacity ?? SITE_CONFIG.pageBgOpacity ?? 0.15) * 100);
         document.getElementById('val-bg-op').innerText = document.getElementById('cfg-bg-op').value;
       }
 
@@ -538,23 +651,32 @@
       const idVal = document.getElementById('f-id').value.trim() || getNextPostId();
       if (slug && !document.getElementById('f-img-file').files.length) {
         document.getElementById('f-img-path').value = `${idVal}-${slug}.jpg`;
+      }
+      if (slug && !document.getElementById('f-img2-file').files.length) {
         document.getElementById('f-img2-path').value = `${idVal}-${slug}-2.jpg`;
       }
       updateLiveQR();
     }
 
-    function handleImageFileSelect(event) {
+    function handleImageFileSelect(event, slot) {
       const file = event.target.files[0];
       if (!file) return;
       const idVal = document.getElementById('f-id').value.trim() || getNextPostId();
       const slug = document.getElementById('f-slug').value.trim() || toSlug(file.name.replace(/\.[^.]+$/, ''));
       const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-      document.getElementById('f-img-path').value = `${idVal}-${slug}.${ext}`;
+
+      if (slot === 1) {
+        document.getElementById('f-img-path').value = `${idVal}-${slug}.${ext}`;
+      } else {
+        document.getElementById('f-img2-path').value = `${idVal}-${slug}-2.${ext}`;
+      }
 
       const reader = new FileReader();
       reader.onload = function (e) {
         const result = e.target.result || '';
-        selectedImageBase64 = result.includes(',') ? result.split(',')[1] : '';
+        const b64 = result.includes(',') ? result.split(',')[1] : '';
+        if (slot === 1) selectedImageBase64 = b64;
+        else selectedImage2Base64 = b64;
       };
       reader.readAsDataURL(file);
     }
@@ -570,27 +692,47 @@
 
     function renderQrFromInput() {
       const targetUrl = document.getElementById('qr-target-url').value.trim() || 'https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich';
-      const ecc = document.getElementById('qr-ecc-level').value || 'L';
+      const ecc = document.getElementById('qr-ecc-level').value || 'M';
       const eccTextMap = {
         L: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level L (7%)',
         M: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level M (15%)',
+        Q: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level Q (25%)',
         H: 'Chuẩn ISO/IEC 18004 • Sửa lỗi Level H (30%)'
       };
       document.getElementById('qr-spec-label').innerText = eccTextMap[ecc];
+      document.getElementById('qr-m-len').innerText = `${targetUrl.length} ký tự`;
 
       const previewBox = document.getElementById('qr-preview-box');
       if (typeof qrcode === 'function') {
         const qr = qrcode(0, ecc);
         qr.addData(targetUrl);
         qr.make();
+        const moduleCount = qr.getModuleCount();
+        const qrVersion = Math.round((moduleCount - 17) / 4);
+        const moduleSizeMm = 25 / moduleCount;
+
+        document.getElementById('qr-m-grid').innerText = `Version ${qrVersion} (${moduleCount}×${moduleCount})`;
+        document.getElementById('qr-m-size').innerText = `${moduleSizeMm.toFixed(2)} mm/ô`;
+
+        const statusEl = document.getElementById('qr-m-status');
+        if (moduleSizeMm >= 0.45) {
+          statusEl.className = 'pt-1 text-center font-semibold text-emerald-700';
+          statusEl.innerText = '✓ Đạt chuẩn in UV / khắc Laser sắc nét (≥ 0.45 mm/ô)';
+        } else {
+          statusEl.className = 'pt-1 text-center font-semibold text-amber-700';
+          statusEl.innerText = '⚠ Nét khá mảnh (< 0.45 mm/ô): Nên rút gọn URL hoặc hạ mức sửa lỗi';
+        }
+
         const svgTag = qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
         currentSvgString = svgTag;
         previewBox.innerHTML = svgTag;
       } else {
-        // Phương án dự phòng nếu thư viện CDN chưa tải được
         const fallbackUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=${ecc}&data=${encodeURIComponent(targetUrl)}`;
         currentSvgString = "";
         previewBox.innerHTML = `<img id="qr-fallback-img" src="${fallbackUrl}" alt="Mã QR" class="w-[200px] h-[200px] mx-auto block" crossorigin="anonymous" />`;
+        document.getElementById('qr-m-grid').innerText = 'Chế độ dự phòng API';
+        document.getElementById('qr-m-size').innerText = '-';
+        document.getElementById('qr-m-status').innerText = 'Đang dùng máy chủ dự phòng tạo ảnh QR';
       }
     }
 
@@ -604,7 +746,7 @@
         a.click();
       } else {
         const targetUrl = document.getElementById('qr-target-url').value.trim();
-        const ecc = document.getElementById('qr-ecc-level').value || 'L';
+        const ecc = document.getElementById('qr-ecc-level').value || 'M';
         window.open(`https://api.qrserver.com/v1/create-qr-code/?size=500x500&format=svg&ecc=${ecc}&data=${encodeURIComponent(targetUrl)}`, '_blank');
       }
     }
@@ -632,7 +774,7 @@
         img.src = url;
       } else {
         const targetUrl = document.getElementById('qr-target-url').value.trim();
-        const ecc = document.getElementById('qr-ecc-level').value || 'L';
+        const ecc = document.getElementById('qr-ecc-level').value || 'M';
         window.open(`https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&format=png&ecc=${ecc}&data=${encodeURIComponent(targetUrl)}`, '_blank');
       }
     }
@@ -667,14 +809,14 @@
         const enTitle = p.title_en || p.titleEn || '';
         return `
         <tr class="hover:bg-slate-50">
-          <td class="p-3 font-mono font-bold text-emerald-900">${p.id || String(idx + 1).padStart(2, '0')}</td>
+          <td class="p-3 font-mono font-bold text-emerald-900">${escapeHtml(p.id || String(idx + 1).padStart(2, '0'))}</td>
           <td class="p-3">
-            <div class="font-semibold text-slate-900">${p.title} ${enTitle ? `<span class="text-xs font-normal text-sky-700">/ ${enTitle}</span>` : ''}</div>
-            <div class="text-xs text-slate-500 line-clamp-1">${p.subtitle || ''}</div>
+            <div class="font-semibold text-slate-900">${escapeHtml(p.title)} ${enTitle ? `<span class="text-xs font-normal text-sky-700">/ ${escapeHtml(enTitle)}</span>` : ''}</div>
+            <div class="text-xs text-slate-500 line-clamp-1">${escapeHtml(p.subtitle || '')}</div>
           </td>
-          <td class="p-3 text-slate-600">${p.categoryLabel || CATEGORY_MAP[p.category] || p.category}</td>
-          <td class="p-3 font-mono text-xs text-emerald-800">bai-viet/${p.slug}.html</td>
-          <td class="p-3 font-mono text-xs text-slate-500">${p.image || ''}</td>
+          <td class="p-3 text-slate-600">${escapeHtml(p.categoryLabel || CATEGORY_MAP[p.category] || p.category)}</td>
+          <td class="p-3 font-mono text-xs text-emerald-800">bai-viet/${escapeHtml(p.slug)}.html</td>
+          <td class="p-3 font-mono text-xs text-slate-500">${escapeHtml(p.image || '')}</td>
           <td class="p-3 text-center space-x-2 whitespace-nowrap">
             <button onclick="editPost(${idx})" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded text-xs font-semibold">Sửa &amp; Tạo QR</button>
             <button onclick="deletePost(${idx})" class="px-2.5 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded text-xs font-semibold">Xóa</button>
@@ -707,7 +849,9 @@
       switchTab(1);
       clearEditorFields();
       selectedImageBase64 = "";
+      selectedImage2Base64 = "";
       document.getElementById('f-img-file').value = "";
+      document.getElementById('f-img2-file').value = "";
       document.getElementById('form-heading').innerText = `Chỉnh Sửa Bài Viết (${p.id}): ${p.title}`;
       document.getElementById('f-id').value = p.id || String(idx + 1).padStart(2, '0');
       document.getElementById('f-title').value = p.title || '';
@@ -888,17 +1032,41 @@
       reader.readAsText(file, 'UTF-8');
     }
 
-    function deletePost(idx) {
-      if (!confirm('Bạn có chắc muốn xóa bài viết này khỏi danh sách?')) return;
+    async function deletePost(idx) {
+      const target = postsList[idx];
+      if (!target) return;
+      if (!confirm(`Bạn có chắc muốn xóa bài viết "${target.title}"?`)) return;
+
       postsList.splice(idx, 1);
       renderPostsTable();
+
+      const owner = localStorage.getItem('gh_owner');
+      const repo = localStorage.getItem('gh_repo');
+      const branch = localStorage.getItem('gh_branch') || 'main';
+      const token = getGithubToken();
+      const statusEl = document.getElementById('delete-status');
+
+      if (owner && repo && token) {
+        statusEl.innerText = `Đang đồng bộ xóa bài viết "${target.slug}.html" lên GitHub...`;
+        try {
+          await deleteFileGithub(owner, repo, branch, token, `bai-viet/${target.slug}.html`, `Xóa bài viết ${target.slug}`);
+          await pushFileGithub(owner, repo, branch, token, 'assets/data.js', toBase64Utf8(generateDataJsContent()), `Cập nhật data.js sau khi xóa ${target.slug}`);
+          statusEl.innerText = `Đã xóa "${target.title}" và đồng bộ thành công lên GitHub!`;
+        } catch (err) {
+          statusEl.innerText = `Đã xóa khỏi danh sách cục bộ nhưng lỗi đồng bộ GitHub: ${err.message}`;
+        }
+      } else {
+        statusEl.innerText = 'Đã xóa khỏi danh sách tạm. Hãy bấm "Tải data.js hiện tại" để lưu lại hoặc cấu hình GitHub API ở Tab 4 để xóa đồng bộ.';
+      }
     }
 
     function resetForm() {
       document.getElementById('form-heading').innerText = 'Thêm Địa Danh Di Sản Mới (Song Ngữ)';
       clearEditorFields();
       document.getElementById('f-img-file').value = '';
+      document.getElementById('f-img2-file').value = '';
       selectedImageBase64 = '';
+      selectedImage2Base64 = '';
       document.getElementById('f-id').value = getNextPostId();
       previewYoutube();
       updateLiveQR();
@@ -909,49 +1077,52 @@
         .split(/\n\s*\n/)
         .map(p => p.trim())
         .filter(Boolean)
-        .map(p => `        <p>${p.replace(/\n/g, '<br>')}</p>`)
+        .map(p => `        <p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
         .join('\n');
     }
 
     function buildArticleHtml() {
-      const id = document.getElementById('f-id').value.trim() || getNextPostId();
-      const titleVi = document.getElementById('f-title').value.trim();
-      const titleEn = document.getElementById('f-title-en').value.trim() || titleVi;
+      const id = escapeHtml(document.getElementById('f-id').value.trim() || getNextPostId());
+      const rawTitleVi = document.getElementById('f-title').value.trim();
+      const rawTitleEn = document.getElementById('f-title-en').value.trim() || rawTitleVi;
+      const titleVi = escapeHtml(rawTitleVi);
+      const titleEn = escapeHtml(rawTitleEn);
+      const jsSafeTitleVi = rawTitleVi.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
       const slug = document.getElementById('f-slug').value.trim();
-      const subVi = document.getElementById('f-subtitle').value.trim();
-      const subEn = document.getElementById('f-subtitle-en').value.trim() || subVi;
+      const subVi = escapeHtml(document.getElementById('f-subtitle').value.trim());
+      const subEn = escapeHtml(document.getElementById('f-subtitle-en').value.trim() || document.getElementById('f-subtitle').value.trim());
 
       const catKey = document.getElementById('f-cat').value;
-      const catVi = CATEGORY_MAP[catKey] || 'Di sản & Thi ca';
-      const catEn = CATEGORY_EN_MAP[catKey] || 'Heritage & Poetry';
+      const catVi = escapeHtml(CATEGORY_MAP[catKey] || 'Di sản & Thi ca');
+      const catEn = escapeHtml(CATEGORY_EN_MAP[catKey] || 'Heritage & Poetry');
 
-      const locVi = document.getElementById('f-loc').value.trim() || 'Tỉnh Ninh Bình';
-      const locEn = document.getElementById('f-loc-en').value.trim() || 'Ninh Binh Province';
-      const rankVi = document.getElementById('f-rank').value.trim() || 'Di tích Lịch sử – Văn hóa';
-      const rankEn = document.getElementById('f-rank-en').value.trim() || 'Historical and Cultural Monument';
-      const timeVi = document.getElementById('f-time').value.trim() || 'Quanh năm';
-      const timeEn = document.getElementById('f-time-en').value.trim() || 'Year-round';
+      const locVi = escapeHtml(document.getElementById('f-loc').value.trim() || 'Tỉnh Ninh Bình');
+      const locEn = escapeHtml(document.getElementById('f-loc-en').value.trim() || 'Ninh Binh Province');
+      const rankVi = escapeHtml(document.getElementById('f-rank').value.trim() || 'Di tích Lịch sử – Văn hóa');
+      const rankEn = escapeHtml(document.getElementById('f-rank-en').value.trim() || 'Historical and Cultural Monument');
+      const timeVi = escapeHtml(document.getElementById('f-time').value.trim() || 'Quanh năm');
+      const timeEn = escapeHtml(document.getElementById('f-time-en').value.trim() || 'Year-round');
 
-      const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '');
-      const img2File = (document.getElementById('f-img2-path').value.trim() || imgFile.replace(/(\.[^.]+)$/, '-2$1')).replace(/^(\.\.\/)?images\//, '');
+      const imgFile = escapeHtml((document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '').replace(/\\/g, '/'));
+      const img2File = escapeHtml((document.getElementById('f-img2-path').value.trim() || imgFile.replace(/(\.[^.]+)$/, '-2$1')).replace(/^(\.\.\/)?images\//, '').replace(/\\/g, '/'));
 
-      const img1CapVi = document.getElementById('f-img1-cap-vi').value.trim() || `Toàn cảnh di tích ${titleVi}, Ninh Bình.`;
-      const img1CapEn = document.getElementById('f-img1-cap-en').value.trim() || `Panoramic view of ${titleEn}, Ninh Binh.`;
-      const img1SrcVi = document.getElementById('f-img1-src-vi').value.trim() || 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình';
-      const img1SrcEn = document.getElementById('f-img1-src-en').value.trim() || 'Photo / Source: Ninh Binh Heritage Project Archive';
+      const img1CapVi = escapeHtml(document.getElementById('f-img1-cap-vi').value.trim() || `Toàn cảnh di tích ${rawTitleVi}, Ninh Bình.`);
+      const img1CapEn = escapeHtml(document.getElementById('f-img1-cap-en').value.trim() || `Panoramic view of ${rawTitleEn}, Ninh Binh.`);
+      const img1SrcVi = escapeHtml(document.getElementById('f-img1-src-vi').value.trim() || 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình');
+      const img1SrcEn = escapeHtml(document.getElementById('f-img1-src-en').value.trim() || 'Photo / Source: Ninh Binh Heritage Project Archive');
 
-      const img2CapVi = document.getElementById('f-img2-cap-vi').value.trim() || `Kiến trúc và cảnh quan văn hóa tại ${titleVi}.`;
-      const img2CapEn = document.getElementById('f-img2-cap-en').value.trim() || `Architecture and cultural scenery at ${titleEn}.`;
-      const img2SrcVi = document.getElementById('f-img2-src-vi').value.trim() || 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình';
-      const img2SrcEn = document.getElementById('f-img2-src-en').value.trim() || 'Photo / Source: Ninh Binh Heritage Project Archive';
+      const img2CapVi = escapeHtml(document.getElementById('f-img2-cap-vi').value.trim() || `Kiến trúc và cảnh quan văn hóa tại ${rawTitleVi}.`);
+      const img2CapEn = escapeHtml(document.getElementById('f-img2-cap-en').value.trim() || `Architecture and cultural scenery at ${rawTitleEn}.`);
+      const img2SrcVi = escapeHtml(document.getElementById('f-img2-src-vi').value.trim() || 'Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình');
+      const img2SrcEn = escapeHtml(document.getElementById('f-img2-src-en').value.trim() || 'Photo / Source: Ninh Binh Heritage Project Archive');
 
       const ytId = extractYoutubeId(document.getElementById('f-video').value.trim());
-      const vidCapVi = document.getElementById('f-vid-cap-vi').value.trim() || `Video giới thiệu không gian văn hóa – cảnh quan ${titleVi}.`;
-      const vidCapEn = document.getElementById('f-vid-cap-en').value.trim() || `Introduction video showcasing the culture and landscape of ${titleEn}.`;
-      const vidSrcVi = document.getElementById('f-vid-src-vi').value.trim() || (ytId ? `Nguồn: Kênh YouTube (ID: ${ytId})` : 'Nguồn: Tư liệu Dự án Di Sản Ninh Bình');
-      const vidSrcEn = document.getElementById('f-vid-src-en').value.trim() || (ytId ? `Source: YouTube Channel (ID: ${ytId})` : 'Source: Ninh Binh Heritage Project Archive');
+      const vidCapVi = escapeHtml(document.getElementById('f-vid-cap-vi').value.trim() || `Video giới thiệu không gian văn hóa – cảnh quan ${rawTitleVi}.`);
+      const vidCapEn = escapeHtml(document.getElementById('f-vid-cap-en').value.trim() || `Introduction video showcasing the culture and landscape of ${rawTitleEn}.`);
+      const vidSrcVi = escapeHtml(document.getElementById('f-vid-src-vi').value.trim() || (ytId ? `Nguồn: Kênh YouTube (ID: ${ytId})` : 'Nguồn: Tư liệu Dự án Di Sản Ninh Bình'));
+      const vidSrcEn = escapeHtml(document.getElementById('f-vid-src-en').value.trim() || (ytId ? `Source: YouTube Channel (ID: ${ytId})` : 'Source: Ninh Binh Heritage Project Archive'));
 
-      const mapQuery = document.getElementById('f-map').value.trim() || `${titleVi}, Ninh Bình`;
+      const mapQuery = escapeHtml(document.getElementById('f-map').value.trim() || `${rawTitleVi}, Ninh Bình`);
 
       const sec1ViHtml = paragraphsToHtml(document.getElementById('f-sec1').value.trim());
       const sec1EnHtml = paragraphsToHtml(document.getElementById('f-sec1-en').value.trim() || document.getElementById('f-sec1').value.trim());
@@ -959,26 +1130,6 @@
       const sec2EnHtml = paragraphsToHtml(document.getElementById('f-sec2-en').value.trim() || document.getElementById('f-sec2').value.trim());
       const sec3ViHtml = paragraphsToHtml(document.getElementById('f-sec3').value.trim());
       const sec3EnHtml = paragraphsToHtml(document.getElementById('f-sec3-en').value.trim() || document.getElementById('f-sec3').value.trim());
-
-      const currentIndex = postsList.findIndex(item => item.slug === slug);
-      const prevPost = currentIndex > 0 ? postsList[currentIndex - 1] : null;
-      const nextPost = (currentIndex >= 0 && currentIndex < postsList.length - 1) ? postsList[currentIndex + 1] : null;
-
-      const prevHtml = prevPost
-        ? `<a href="${prevPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
-          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
-          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">${prevPost.id}. ${prevPost.title}</span>
-          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">${prevPost.id}. ${prevPost.title_en || prevPost.titleEn || prevPost.title}</span>
-        </a>`
-        : `<div class="flex-1"></div>`;
-
-      const nextHtml = nextPost
-        ? `<a href="${nextPost.slug}.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
-          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
-          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">${nextPost.id}. ${nextPost.title}</span>
-          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">${nextPost.id}. ${nextPost.title_en || nextPost.titleEn || nextPost.title}</span>
-        </a>`
-        : `<div class="flex-1"></div>`;
 
       const videoBlock = ytId ? `
       <!-- Khối Video giới thiệu có chú thích nguồn bản quyền -->
@@ -1016,7 +1167,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
@@ -1029,7 +1179,6 @@
         </div>
       </a>
 
-      <!-- Menu trên máy tính -->
       <nav class="hidden md:flex items-center gap-5">
         <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
           <span data-lang-block="vi">Trang chủ</span>
@@ -1049,14 +1198,12 @@
           <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
           <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
-        <!-- Nút chuyển ngôn ngữ VI | EN -->
         <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
           <button type="button" data-set-lang="vi" class="lang-switch-btn px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
           <button type="button" data-set-lang="en" class="lang-switch-btn px-2.5 py-1 rounded-full text-stone-600 hover:text-emerald-900 transition">EN</button>
         </div>
       </nav>
 
-      <!-- Cụm nút trên điện thoại -->
       <div class="flex items-center gap-2 md:hidden">
         <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
           <button type="button" data-set-lang="vi" class="lang-switch-btn px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
@@ -1070,7 +1217,6 @@
       </div>
     </div>
 
-    <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
         <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
@@ -1091,7 +1237,6 @@
   </header>
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
-    <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
       <a href="../index.html" class="hover:text-emerald-900 font-medium">
         <span data-lang-block="vi">Trang chủ</span>
@@ -1109,7 +1254,6 @@
       </span>
     </nav>
 
-    <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
         <span data-lang-block="vi">Địa danh số ${id} • ${catVi}</span>
@@ -1123,12 +1267,11 @@
       <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">${subEn}</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
     <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
       <img src="../images/${imgFile}"
-           alt="${titleVi.replace(/"/g, '&quot;')}"
+           alt="${titleVi}"
            class="w-full max-h-[480px] object-cover bg-emerald-950"
-           onerror="handlePublicFallbackImage(this, '${titleVi.replace(/'/g, "\\'")}')">
+           onerror="handlePublicFallbackImage(this, '${jsSafeTitleVi}')">
       <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
         <span class="italic">
           <span data-lang-block="vi">${img1CapVi}</span>
@@ -1141,7 +1284,6 @@
       </figcaption>
     </figure>
 
-    <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
@@ -1169,7 +1311,6 @@
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
         <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
@@ -1193,10 +1334,9 @@ ${sec2ViHtml}
 ${sec2EnHtml}
       </div>
 
-      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
       <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
         <img src="../images/${img2File}"
-             alt="Cảnh quan ${titleVi.replace(/"/g, '&quot;')}"
+             alt="Cảnh quan ${titleVi}"
              class="w-full max-h-[420px] object-cover"
              onerror="this.closest('figure').style.display='none'">
         <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
@@ -1224,18 +1364,14 @@ ${sec3EnHtml}
       </div>
     </article>
 
-    <!-- Khối Bản đồ & Chỉ đường Google Maps -->
     <section id="google-map-section"
-             data-map-query="${mapQuery.replace(/"/g, '&quot;')}"
-             data-place-title="${titleVi.replace(/"/g, '&quot;')}"
-             data-place-title-en="${titleEn.replace(/"/g, '&quot;')}">
+             data-map-query="${mapQuery}"
+             data-place-title="${titleVi}"
+             data-place-title-en="${titleEn}">
     </section>
 
-    <!-- Thanh chuyển bài Trước / Sau -->
-    <div class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
-      ${prevHtml}
-      ${nextHtml}
-    </div>
+    <!-- Thanh chuyển bài Trước / Sau (tự động đồng bộ từ assets/data.js qua script.js) -->
+    <div id="article-prev-next" class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4"></div>
   </main>
 
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
@@ -1270,7 +1406,7 @@ ${sec3EnHtml}
         </h4>
         <ul class="space-y-2 text-sm">
           <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
-          <li><a href="../index.html#danh-sach-bai-viet" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+          <li><a href="../index.html#danh-muc" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
           <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
         </ul>
       </div>
@@ -1300,7 +1436,7 @@ const ARTICLES_DATA = ${JSON.stringify(postsList, null, 2)};
       const titleEn = document.getElementById('f-title-en').value.trim() || title;
       const slug = document.getElementById('f-slug').value.trim();
       const catKey = document.getElementById('f-cat').value;
-      const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '');
+      const imgFile = (document.getElementById('f-img-path').value.trim() || `${id}-${slug}.jpg`).replace(/^(\.\.\/)?images\//, '').replace(/\\/g, '/');
 
       const entry = {
         id: id,
@@ -1356,19 +1492,35 @@ const ARTICLES_DATA = ${JSON.stringify(postsList, null, 2)};
     function saveGithubConfig() {
       const owner = document.getElementById('gh-owner').value.trim();
       const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const token = document.getElementById('gh-token').value.trim();
+      const remember = document.getElementById('gh-remember-token').checked;
+
       localStorage.setItem('gh_owner', owner);
       localStorage.setItem('gh_repo', repo);
-      localStorage.setItem('gh_branch', document.getElementById('gh-branch').value.trim() || 'main');
-      localStorage.setItem('gh_token', document.getElementById('gh-token').value.trim());
+      localStorage.setItem('gh_branch', branch);
+
+      sessionStorage.setItem('gh_token', token);
+      if (remember) localStorage.setItem('gh_token', token);
+      else localStorage.removeItem('gh_token');
+
       if (owner && repo) {
         localStorage.setItem('qr_base_url', `https://${owner}.github.io/${repo}`);
       }
-      document.getElementById('gh-status').innerText = 'Đã lưu cấu hình GitHub API thành công!';
+      document.getElementById('gh-status').innerText = remember
+        ? 'Đã lưu cấu hình GitHub API (ghi nhớ Token trên máy cá nhân)!'
+        : 'Đã lưu cấu hình GitHub API (Token chỉ giữ trong phiên làm việc hiện tại)!';
       initAdmin();
     }
 
+    // Mã hóa UTF-8 sang Base64 theo chuẩn hiện đại (không dùng unescape đã lỗi thời)
     function toBase64Utf8(str) {
-      return btoa(unescape(encodeURIComponent(str)));
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
     }
 
     async function pushFileGithub(owner, repo, branch, token, path, base64Content, message) {
@@ -1390,44 +1542,69 @@ const ARTICLES_DATA = ${JSON.stringify(postsList, null, 2)};
         },
         body: JSON.stringify({ message, content: base64Content, branch, ...(sha ? { sha } : {}) })
       });
-      if (!res.ok) throw new Error(`Lỗi cập nhật ${path}: ${res.status}`);
+      if (!res.ok) throw new Error(`Lỗi cập nhật ${path}: HTTP ${res.status}`);
+    }
+
+    async function deleteFileGithub(owner, repo, branch, token, path, message) {
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+      });
+      if (!checkRes.ok) return; // Tệp không tồn tại trên repo
+      const info = await checkRes.json();
+      const res = await fetch(apiUrl, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message, sha: info.sha, branch })
+      });
+      if (!res.ok) throw new Error(`Lỗi xóa ${path}: HTTP ${res.status}`);
     }
 
     async function publishToGithub() {
       const owner = localStorage.getItem('gh_owner');
       const repo = localStorage.getItem('gh_repo');
       const branch = localStorage.getItem('gh_branch') || 'main';
-      const token = localStorage.getItem('gh_token');
+      const token = getGithubToken();
       const slug = document.getElementById('f-slug').value.trim();
       if (!owner || !repo || !token) return alert('Vui lòng nhập đầy đủ thông tin ở Tab 4: Cấu Hình GitHub API!');
       if (!slug) return alert('Vui lòng nhập tên địa danh!');
 
       const statusEl = document.getElementById('publish-status');
-      statusEl.innerText = 'Đang đồng bộ bài viết song ngữ và dữ liệu lên GitHub...';
+      statusEl.innerText = 'Đang đồng bộ bài viết song ngữ, hình ảnh và dữ liệu lên GitHub...';
 
       try {
         const dataJsContent = upsertCurrentPostToData();
         const htmlContent = buildArticleHtml();
-        const imgFile = document.getElementById('f-img-path').value.trim();
+        const imgFile = document.getElementById('f-img-path').value.trim().replace(/\\/g, '/');
+        const img2File = document.getElementById('f-img2-path').value.trim().replace(/\\/g, '/');
 
         if (selectedImageBase64 && imgFile) {
-          await pushFileGithub(owner, repo, branch, token, `images/${imgFile}`, selectedImageBase64, `Tải ảnh ${imgFile}`);
+          await pushFileGithub(owner, repo, branch, token, `images/${imgFile}`, selectedImageBase64, `Tải ảnh chính ${imgFile}`);
+        }
+        if (selectedImage2Base64 && img2File) {
+          await pushFileGithub(owner, repo, branch, token, `images/${img2File}`, selectedImage2Base64, `Tải ảnh phụ ${img2File}`);
         }
         await pushFileGithub(owner, repo, branch, token, `bai-viet/${slug}.html`, toBase64Utf8(htmlContent), `Cập nhật bài viết song ngữ ${slug}`);
         await pushFileGithub(owner, repo, branch, token, 'assets/data.js', toBase64Utf8(dataJsContent), `Cập nhật danh mục assets/data.js`);
-        statusEl.innerText = 'Đồng bộ thành công lên GitHub! Mã QR tĩnh đã sẵn sàng tải xuống ở cột bên phải.';
+        statusEl.innerText = 'Đồng bộ thành công lên GitHub! Mã QR tĩnh chuẩn Vector (.SVG) đã sẵn sàng tải xuống ở cột bên phải.';
       } catch (err) {
         statusEl.innerText = 'Lỗi đồng bộ: ' + err.message;
       }
     }
 
     function buildSiteConfigJs() {
+      const cleanBanner = (document.getElementById('cfg-banner').value.trim() || 'images/banner-ninh-binh.jpg').replace(/\\/g, '/');
+      const cleanBg = document.getElementById('cfg-bg').value.trim().replace(/\\/g, '/');
       const cfg = {
-        bannerImage: document.getElementById('cfg-banner').value.trim() || 'images/banner-ninh-binh.jpg',
+        bannerImage: cleanBanner,
         bannerOpacity: Number(document.getElementById('cfg-banner-op').value) / 100,
-        bgImage: document.getElementById('cfg-bg').value.trim(),
+        bgImage: cleanBg,
         bgOpacity: Number(document.getElementById('cfg-bg-op').value) / 100,
-        pageBgImage: document.getElementById('cfg-bg').value.trim(),
+        pageBgImage: cleanBg,
         pageBgOpacity: Number(document.getElementById('cfg-bg-op').value) / 100
       };
       return `// Cấu hình giao diện Trang chủ Di Sản Văn Hóa Ninh Bình
@@ -1447,7 +1624,7 @@ window.SITE_CONFIG = ${JSON.stringify(cfg, null, 2)};
       const owner = localStorage.getItem('gh_owner');
       const repo = localStorage.getItem('gh_repo');
       const branch = localStorage.getItem('gh_branch') || 'main';
-      const token = localStorage.getItem('gh_token');
+      const token = getGithubToken();
       if (!owner || !repo || !token) return alert('Vui lòng nhập đầy đủ thông tin ở Tab 4: Cấu Hình GitHub API!');
 
       const statusEl = document.getElementById('cfg-status');
