@@ -10,7 +10,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
@@ -23,7 +22,6 @@
         </div>
       </a>
 
-      <!-- Menu trên máy tính -->
       <nav class="hidden md:flex items-center gap-5">
         <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
           <span data-lang-block="vi">Trang chủ</span>
@@ -43,18 +41,16 @@
           <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
           <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
-        <!-- Nút chuyển ngôn ngữ VI | EN -->
         <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
-          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
-          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2.5 py-1 rounded-full text-stone-700 hover:text-emerald-900 transition">EN</button>
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2.5 py-1 rounded-full text-stone-600 hover:text-emerald-900 transition">EN</button>
         </div>
       </nav>
 
-      <!-- Cụm nút trên điện thoại -->
       <div class="flex items-center gap-2 md:hidden">
         <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
-          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
-          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2 py-0.5 rounded-full text-stone-700">EN</button>
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2 py-0.5 rounded-full text-stone-600">EN</button>
         </div>
         <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +60,6 @@
       </div>
     </div>
 
-    <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
         <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
@@ -85,7 +80,6 @@
   </header>
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
-    <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
       <a href="../index.html" class="hover:text-emerald-900 font-medium">
         <span data-lang-block="vi">Trang chủ</span>
@@ -93,8 +87,8 @@
       </a>
       <span>/</span>
       <span class="text-amber-800 font-medium">
-        <span data-lang-block="vi">Di sản & Thi ca</span>
-        <span data-lang-block="en" class="hidden">Heritage & Poetry</span>
+        <span data-lang-block="vi">Di sản &amp; Thi ca</span>
+        <span data-lang-block="en" class="hidden">Heritage &amp; Poetry</span>
       </span>
       <span>/</span>
       <span class="text-stone-800 font-semibold">
@@ -103,23 +97,21 @@
       </span>
     </nav>
 
-    <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        <span data-lang-block="vi">Địa danh số 02 • Di sản & Thi ca</span>
-        <span data-lang-block="en" class="hidden">Heritage Site #02 • Heritage & Poetry</span>
+        <span data-lang-block="vi">Địa danh số 02 • Di sản &amp; Thi ca</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #02 • Heritage &amp; Poetry</span>
       </span>
       <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
         <span data-lang-block="vi">Quần thể danh thắng Tràng An</span>
         <span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span>
       </h1>
       <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">Di sản Văn hóa và Thiên nhiên Thế giới hỗn hợp đầu tiên của Đông Nam Á</p>
-      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">Southeast Asia's first mixed Cultural and Natural World Heritage Site</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">Southeast Asia&#39;s first mixed Cultural and Natural World Heritage Site</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
     <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
-      <img src="../images/02-trang-an.jpg"
+      <img src="../images/02-trang-an.png"
            alt="Quần thể danh thắng Tràng An"
            class="w-full max-h-[480px] object-cover bg-emerald-950"
            onerror="handlePublicFallbackImage(this, 'Quần thể danh thắng Tràng An')">
@@ -135,7 +127,6 @@
       </figcaption>
     </figure>
 
-    <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
@@ -163,17 +154,16 @@
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
         <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
         <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
       </h2>
       <div data-lang-block="vi" class="space-y-4">
-        <p>Tràng An được các nhà khảo cổ học quốc tế đánh giá là một 'bảo tàng địa chất và nhân văn ngoài trời' độc nhất vô nhị. Các cuộc khai quật tại hang Trống, hang Bói, mái đá Ông Hay cho thấy dấu vết cư trú liên tục của con người tiền sử qua nhiều biến động khí hậu lớn từ cuối kỷ Pleistocene sang kỷ Holocene (cách ngày nay từ 30.000 năm đến thời kỳ lịch sử), minh chứng cho sự thích ứng kỳ diệu của cư dân cổ Việt Nam trước mực nước biển dâng.</p>
+        <p>Tràng An được các nhà khảo cổ học quốc tế đánh giá là một &#39;bảo tàng địa chất và nhân văn ngoài trời&#39; độc nhất vô nhị. Các cuộc khai quật tại hang Trống, hang Bói, mái đá Ông Hay cho thấy dấu vết cư trú liên tục của con người tiền sử qua nhiều biến động khí hậu lớn từ cuối kỷ Pleistocene sang kỷ Holocene (cách ngày nay từ 30.000 năm đến thời kỳ lịch sử), minh chứng cho sự thích ứng kỳ diệu của cư dân cổ Việt Nam trước mực nước biển dâng.</p>
       </div>
       <div data-lang-block="en" class="hidden space-y-4">
-        <p>Internationally recognized by archaeologists as a unique 'open-air geological and human museum,' Trang An bears continuous traces of prehistoric human habitation. Excavations at Trong Cave, Boi Cave, and Ong Hay Rock Shelter reveal human adaptation across major climatic shifts from the Late Pleistocene to the Holocene (spanning 30,000 years into the historical era), demonstrating remarkable resilience against rising sea levels.</p>
+        <p>Internationally recognized by archaeologists as a unique &#39;open-air geological and human museum,&#39; Trang An bears continuous traces of prehistoric human habitation. Excavations at Trong Cave, Boi Cave, and Ong Hay Rock Shelter reveal human adaptation across major climatic shifts from the Late Pleistocene to the Holocene (spanning 30,000 years into the historical era), demonstrating remarkable resilience against rising sea levels.</p>
       </div>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
@@ -187,13 +177,12 @@
         <p>Đền Trần (Tràng An): Ngôi đền đá cổ kính do vua Đinh Tiên Hoàng khởi dựng thờ thần Quý Minh Đại Vương (một trong Tứ trấn Hoa Lư), sau này được vua Trần Thái Tông tu sửa.</p>
       </div>
       <div data-lang-block="en" class="hidden space-y-4">
-        <p>Trang An's cultural landscape blends water-filled limestone caves (Bright Cave, Dark Cave, Wine-Brewing Cave, Dia Linh Cave) with historical temples tied to the Dinh and Tran dynasties:</p>
+        <p>Trang An&#39;s cultural landscape blends water-filled limestone caves (Bright Cave, Dark Cave, Wine-Brewing Cave, Dia Linh Cave) with historical temples tied to the Dinh and Tran dynasties:</p>
         <p>Trinh Temple: Dedicated to four meritorious officials of the Dinh Dynasty who guarded the royal treasury.</p>
-        <p>Khong Palace: Nestled on a narrow strip of land backing onto Khong Cave, honoring seven loyal Dinh mandarins who sacrificed their lives to protect the secret of King Dinh Tien Hoang's tomb.</p>
-        <p>Tran Temple (Trang An): An ancient stone temple founded by King Dinh Tien Hoang to worship Saint Quy Minh Dai Vuong (one of Hoa Lu's Four Guardian Deities), later restored by King Tran Thai Tong.</p>
+        <p>Khong Palace: Nestled on a narrow strip of land backing onto Khong Cave, honoring seven loyal Dinh mandarins who sacrificed their lives to protect the secret of King Dinh Tien Hoang&#39;s tomb.</p>
+        <p>Tran Temple (Trang An): An ancient stone temple founded by King Dinh Tien Hoang to worship Saint Quy Minh Dai Vuong (one of Hoa Lu&#39;s Four Guardian Deities), later restored by King Tran Thai Tong.</p>
       </div>
 
-      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
       <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
         <img src="../images/02-trang-an-2.jpg"
              alt="Cảnh quan Quần thể danh thắng Tràng An"
@@ -211,6 +200,28 @@
         </figcaption>
       </figure>
 
+      <!-- Khối Video giới thiệu có chú thích nguồn bản quyền -->
+      <figure class="my-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
+        <div class="px-4 py-2.5 bg-emerald-50/80 border-b border-stone-200">
+          <h3 class="font-serif-display text-lg font-bold text-emerald-950">
+            <span data-lang-block="vi">Video giới thiệu Quần thể danh thắng Tràng An</span>
+            <span data-lang-block="en" class="hidden">Introduction Video: Trang An Scenic Landscape Complex</span>
+          </h3>
+        </div>
+        <div class="aspect-video w-full bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/ge0KrKhMoCc" title="Video Quần thể danh thắng Tràng An" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+          <span class="italic">
+            <span data-lang-block="vi">Video giới thiệu không gian văn hóa – cảnh quan Quần thể danh thắng Tràng An.</span>
+            <span data-lang-block="en" class="hidden">Introduction video showcasing the culture and landscape of Trang An Scenic Landscape Complex.</span>
+          </span>
+          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+            <span data-lang-block="vi">Nguồn: Kênh YouTube (ID: ge0KrKhMoCc)</span>
+            <span data-lang-block="en" class="hidden">Source: YouTube Channel (ID: ge0KrKhMoCc)</span>
+          </span>
+        </figcaption>
+      </figure>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
         <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
@@ -224,25 +235,14 @@
       </div>
     </article>
 
-    <!-- Khối Bản đồ & Chỉ đường Google Maps -->
     <section id="google-map-section"
              data-map-query="Khu du lịch sinh thái Tràng An, Ninh Bình"
-             data-place-title="Quần thể danh thắng Tràng An">
+             data-place-title="Quần thể danh thắng Tràng An"
+             data-place-title-en="Trang An Scenic Landscape Complex">
     </section>
 
-    <!-- Thanh chuyển bài Trước / Sau -->
-    <div id="article-prev-next" class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
-      <a href="co-do-hoa-lu.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-left">
-          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">&larr; Bài trước</span><span data-lang-block="en" class="hidden">&larr; Previous</span></span>
-          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">01. Cố đô Hoa Lư</span>
-          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">01. Hoa Lu Ancient Capital</span>
-        </a>
-      <a href="chua-bai-dinh.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
-          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
-          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">03. Quần thể Chùa Bái Đính</span>
-          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">03. Bai Dinh Pagoda Complex</span>
-        </a>
-    </div>
+    <!-- Thanh chuyển bài Trước / Sau (tự động đồng bộ từ assets/data.js qua script.js) -->
+    <div id="article-prev-next" class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4"></div>
   </main>
 
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">

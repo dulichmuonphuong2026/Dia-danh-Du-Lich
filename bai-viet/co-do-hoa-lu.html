@@ -10,7 +10,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Thanh điều hướng cố định -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="../index.html" class="flex items-center gap-2.5 group">
@@ -23,7 +22,6 @@
         </div>
       </a>
 
-      <!-- Menu trên máy tính -->
       <nav class="hidden md:flex items-center gap-5">
         <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
           <span data-lang-block="vi">Trang chủ</span>
@@ -43,18 +41,16 @@
           <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
           <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
         </a>
-        <!-- Nút chuyển ngôn ngữ VI | EN -->
         <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
-          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
-          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2.5 py-1 rounded-full text-stone-700 hover:text-emerald-900 transition">EN</button>
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2.5 py-1 rounded-full text-stone-600 hover:text-emerald-900 transition">EN</button>
         </div>
       </nav>
 
-      <!-- Cụm nút trên điện thoại -->
       <div class="flex items-center gap-2 md:hidden">
         <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
-          <button type="button" data-lang-btn="vi" onclick="setSiteLanguage('vi')" class="px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
-          <button type="button" data-lang-btn="en" onclick="setSiteLanguage('en')" class="px-2 py-0.5 rounded-full text-stone-700">EN</button>
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2 py-0.5 rounded-full text-stone-600">EN</button>
         </div>
         <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,7 +60,6 @@
       </div>
     </div>
 
-    <!-- Ngăn kéo Menu trên điện thoại -->
     <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
       <div class="flex flex-col gap-1">
         <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
@@ -85,7 +80,6 @@
   </header>
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
-    <!-- Đường dẫn điều hướng (Breadcrumb) -->
     <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
       <a href="../index.html" class="hover:text-emerald-900 font-medium">
         <span data-lang-block="vi">Trang chủ</span>
@@ -103,7 +97,6 @@
       </span>
     </nav>
 
-    <!-- Tiêu đề bài viết -->
     <header class="mb-6">
       <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
         <span data-lang-block="vi">Địa danh số 01 • Lịch sử Vương triều</span>
@@ -114,12 +107,11 @@
         <span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span>
       </h1>
       <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">Kinh đô đầu tiên của nhà nước phong kiến tập quyền Việt Nam (968–1010)</p>
-      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">The first capital of Vietnam's centralized feudal state (968–1010)</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">The first capital of Vietnam&#39;s centralized feudal state (968–1010)</p>
     </header>
 
-    <!-- Khung ảnh minh họa chính có chú thích địa danh & nguồn bản quyền -->
     <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
-      <img src="../images/01-co-do-hoa-lu.jpg"
+      <img src="../images/01-co-do-hoa-lu.JPG"
            alt="Cố đô Hoa Lư"
            class="w-full max-h-[480px] object-cover bg-emerald-950"
            onerror="handlePublicFallbackImage(this, 'Cố đô Hoa Lư')">
@@ -135,7 +127,6 @@
       </figcaption>
     </figure>
 
-    <!-- Bảng thông tin nhanh di tích -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
@@ -163,7 +154,6 @@
       </div>
     </div>
 
-    <!-- Nội dung chi tiết bài viết (Song ngữ Việt - Anh) -->
     <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
         <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
@@ -182,18 +172,17 @@
       </h2>
       <div data-lang-block="vi" class="space-y-4">
         <p>Kinh thành Hoa Lư xưa rộng khoảng 300 ha, bao gồm Thành Ngoại, Thành Nội và Thành Nam, lợi dụng địa thế núi đá vôi trùng điệp làm tường thành tự nhiên và hệ thống sông Hoàng Long, sông Sào Khê làm hào lũy phòng thủ.</p>
-        <p>Đền vua Đinh Tiên Hoàng: Xây dựng theo kiểu 'nội công ngoại quốc' trên trục thần đạo đối xứng qua đường dũng đạo, phía trước lấy núi Mã Yên làm bình phong, phía sau tựa vào núi Dù. Di tích nổi tiếng với hai bảo vật quốc gia là Long sàng bằng đá nguyên khối chạm khắc rồng mây tinh xảo thế kỷ XVII.</p>
+        <p>Đền vua Đinh Tiên Hoàng: Xây dựng theo kiểu &#39;nội công ngoại quốc&#39; trên trục thần đạo đối xứng qua đường dũng đạo, phía trước lấy núi Mã Yên làm bình phong, phía sau tựa vào núi Dù. Di tích nổi tiếng với hai bảo vật quốc gia là Long sàng bằng đá nguyên khối chạm khắc rồng mây tinh xảo thế kỷ XVII.</p>
         <p>Đền vua Lê Đại Hành: Cách đền vua Đinh khoảng 300 m, quy mô nhỏ hơn nhưng mang vẻ đẹp cổ kính với nghệ thuật chạm khắc gỗ, đá điêu luyện. Gian giữa thờ vua Lê Đại Hành, bên trái thờ Thái hậu Dương Vân Nga, bên phải thờ vua Lê Ngọa Triều.</p>
       </div>
       <div data-lang-block="en" class="hidden space-y-4">
         <p>The ancient Hoa Lu Citadel covered roughly 300 hectares, comprising the Outer, Inner, and Southern Citadels. It utilized towering limestone mountains as natural ramparts alongside the Hoang Long and Sao Khe rivers as defensive moats.</p>
-        <p>Temple of King Dinh Tien Hoang: Built in the traditional 'Noi Cong Ngoai Quoc' layout along a symmetrical sacred axis, flanked by Mount Ma Yen in front as a natural screen and backed by Mount Du. The temple houses two National Treasures: monolithic stone dragon beds intricately carved with dragons and clouds from the 17th century.</p>
-        <p>Temple of King Le Dai Hanh: Located about 300 meters from King Dinh's temple, smaller in scale yet radiating timeless antiquity with masterful wood and stone carvings. Its central sanctuary honors King Le Dai Hanh, flanked by Empress Dowager Duong Van Nga on the left and King Le Ngoa Trieu on the right.</p>
+        <p>Temple of King Dinh Tien Hoang: Built in the traditional &#39;Noi Cong Ngoai Quoc&#39; layout along a symmetrical sacred axis, flanked by Mount Ma Yen in front as a natural screen and backed by Mount Du. The temple houses two National Treasures: monolithic stone dragon beds intricately carved with dragons and clouds from the 17th century.</p>
+        <p>Temple of King Le Dai Hanh: Located about 300 meters from King Dinh&#39;s temple, smaller in scale yet radiating timeless antiquity with masterful wood and stone carvings. Its central sanctuary honors King Le Dai Hanh, flanked by Empress Dowager Duong Van Nga on the left and King Le Ngoa Trieu on the right.</p>
       </div>
 
-      <!-- Ảnh phụ tùy chọn kèm chú thích bản quyền (tự động ẩn nếu chưa có tệp ảnh -2 trong thư mục images/) -->
       <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
-        <img src="../images/01-co-do-hoa-lu-2.jpg"
+        <img src="../images/01-co-do-hoa-lu-2.JPG"
              alt="Cảnh quan Cố đô Hoa Lư"
              class="w-full max-h-[420px] object-cover"
              onerror="this.closest('figure').style.display='none'">
@@ -218,25 +207,18 @@
         <p>Ngoài hai ngôi đền chính, quần thể Cố đô còn lưu giữ Chùa Nhất Trụ (nơi có cột kinh Phật bằng đá dựng năm 995 thời Lê Hoàn), Bia cửa Đông, Lăng vua Đinh, Lăng vua Lê trên núi Mã Yên. Cố đô Hoa Lư là biểu tượng của ý chí độc lập, tự chủ và tinh thần dựng nước của dân tộc Việt Nam sau hơn một nghìn năm Bắc thuộc.</p>
       </div>
       <div data-lang-block="en" class="hidden space-y-4">
-        <p>Beyond the two main temples, the ancient capital complex preserves Nhat Tru Pagoda (housing a stone Buddhist sutra pillar erected in 995 under King Le Hoan), the East Gate Stele, and the Royal Tombs of King Dinh and King Le atop Mount Ma Yen. Hoa Lu Ancient Capital stands as an enduring symbol of Vietnam's independence, self-reliance, and nation-building spirit after over a millennium of northern domination.</p>
+        <p>Beyond the two main temples, the ancient capital complex preserves Nhat Tru Pagoda (housing a stone Buddhist sutra pillar erected in 995 under King Le Hoan), the East Gate Stele, and the Royal Tombs of King Dinh and King Le atop Mount Ma Yen. Hoa Lu Ancient Capital stands as an enduring symbol of Vietnam&#39;s independence, self-reliance, and nation-building spirit after over a millennium of northern domination.</p>
       </div>
     </article>
 
-    <!-- Khối Bản đồ & Chỉ đường Google Maps -->
     <section id="google-map-section"
              data-map-query="Cố đô Hoa Lư, Trường Yên, Hoa Lư, Ninh Bình"
-             data-place-title="Cố đô Hoa Lư">
+             data-place-title="Cố đô Hoa Lư"
+             data-place-title-en="Hoa Lu Ancient Capital">
     </section>
 
-    <!-- Thanh chuyển bài Trước / Sau -->
-    <div id="article-prev-next" class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4">
-      <div class="flex-1"></div>
-      <a href="quan-the-danh-thang-trang-an.html" class="flex-1 p-4 bg-white border border-stone-200 rounded-xl hover:border-emerald-700 transition text-right">
-          <span class="text-xs text-stone-500 block"><span data-lang-block="vi">Bài tiếp theo &rarr;</span><span data-lang-block="en" class="hidden">Next &rarr;</span></span>
-          <span class="font-serif-display font-bold text-emerald-950" data-lang-block="vi">02. Quần thể danh thắng Tràng An</span>
-          <span class="font-serif-display font-bold text-emerald-950 hidden" data-lang-block="en">02. Trang An Scenic Landscape Complex</span>
-        </a>
-    </div>
+    <!-- Thanh chuyển bài Trước / Sau (tự động đồng bộ từ assets/data.js qua script.js) -->
+    <div id="article-prev-next" class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4"></div>
   </main>
 
   <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
