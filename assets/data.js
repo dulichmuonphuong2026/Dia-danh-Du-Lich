@@ -13,7 +13,7 @@ const ARTICLES_DATA = [
     "location": "Xã Trường Yên, Hoa Lư, Ninh Bình",
     "location_en": "Truong Yen Commune, Hoa Lu, Ninh Binh",
     "mapQuery": "Cố đô Hoa Lư, Trường Yên, Hoa Lư, Ninh Bình",
-    "image": "01-co-do-hoa-lu.jpg",
+    "image": "01-co-do-hoa-lu.JPG",
     "summary": "Gắn liền với ba triều đại Đinh, Tiền Lê và khởi đầu nhà Lý; nổi bật với Đền vua Đinh, Đền vua Lê và Long sàng đá nguyên khối thế kỷ XVII.",
     "summary_en": "Associated with the Dinh, Early Le, and early Ly dynasties; renowned for the temples of King Dinh and King Le and 17th-century monolithic stone dragon thrones."
   },
