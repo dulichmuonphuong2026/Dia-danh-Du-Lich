@@ -1,9 +1,9 @@
 DANH SÁCH TÊN TỆP ẢNH CẦN CHÉP VÀO THƯ MỤC images/
-(Lưu ý: GitHub Pages chạy trên Linux có phân biệt chữ HOA / chữ thường, hãy đặt đúng tên chữ thường như bên dưới)
+(Lưu ý: GitHub Pages chạy trên Linux có phân biệt chữ HOA / chữ thường, hãy đặt tên đúng từng chữ như bên dưới)
 
 - banner-ninh-binh.jpg          (Ảnh bìa Banner Trang chủ)
-- 01-co-do-hoa-lu.jpg           (Cố đô Hoa Lư)
-- 02-trang-an.png               (Quần thể danh thắng Tràng An)
+- 01-co-do-hoa-lu.JPG           (Cố đô Hoa Lư)
+- 02-trang-an.jpg               (Quần thể danh thắng Tràng An)
 - 03-chua-bai-dinh.jpg          (Quần thể Chùa Bái Đính)
 - 04-nha-tho-phat-diem.jpg      (Nhà thờ đá Phát Diệm)
 - 05-chua-bich-dong.jpg         (Chùa Bích Động)
@@ -16,4 +16,6 @@ DANH SÁCH TÊN TỆP ẢNH CẦN CHÉP VÀO THƯ MỤC images/
 - 12-tam-coc-bich-dong.jpg      (Khu du lịch Tam Cốc – Bích Động)
 - 13-hang-mua.jpg               (Khu du lịch Hang Múa)
 
-Ảnh phụ (tùy chọn, tự động ẩn nếu chưa có tệp): thêm hậu tố -2 trước đuôi tệp, ví dụ: 01-co-do-hoa-lu-2.jpg
+- favicon.png                   (Biểu tượng nhỏ trên thẻ trình duyệt)
+
+Ảnh phụ (tùy chọn): chọn ở trang quản trị, tệp sẽ có hậu tố -2, ví dụ: 01-co-do-hoa-lu-2.jpg

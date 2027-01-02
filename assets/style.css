@@ -22,7 +22,13 @@ body {
 .article-body p {
   line-height: 1.85;
   margin-bottom: 1.15rem;
-  text-align: justify;
+}
+
+/* Chỉ căn đều hai bên khi màn hình đủ rộng, tránh khoảng trống lớn trên điện thoại */
+@media (min-width: 768px) {
+  .article-body p {
+    text-align: justify;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

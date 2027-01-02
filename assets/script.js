@@ -5,28 +5,28 @@ const UI_I18N = {
     brandSubtitle: "Cẩm nang văn hóa & du lịch",
     navHome: "Trang chủ",
     navDestinations: "Địa danh Văn hóa",
-    navAdmin: "Quản trị",
-    navAdminMobile: "Trang Quản trị (Admin)",
     navExplore: "Khám phá ngay",
     mobileListLabel: "Danh sách địa danh",
     heroBadge: "Cẩm Nang Số Di Sản & Du Lịch",
     heroTitle: "Khám Phá Vùng Đất Cố Đô Hoa Lư – Di Sản Ninh Bình",
-    heroDesc: "Tra cứu nhanh lịch sử, kiến trúc, video giới thiệu và bản đồ chỉ đường tới các danh thắng tiêu biểu tại Ninh Bình.",
+    heroDesc: "Tra cứu nhanh lịch sử, kiến trúc và bản đồ chỉ đường tới các danh thắng tiêu biểu tại Ninh Bình.",
     heroBtnExplore: "Khám phá các địa danh",
     heroBtnStart: "Bắt đầu từ Cố đô Hoa Lư →",
     sectionKicker: "Hành trình khám phá",
     sectionTitle: "Danh Mục Địa Danh Tiêu Biểu",
-    sectionDesc: "Chọn từng địa danh để xem chi tiết lịch sử, kiến trúc, video và chỉ đường Google Maps.",
+    sectionDesc: "Chọn từng địa danh để xem chi tiết lịch sử, kiến trúc và chỉ đường Google Maps.",
     searchPlaceholder: "Tìm tên địa danh (hỗ trợ gõ không dấu: hoa lu, trang an...)",
     filterAll: "Tất cả",
     filterHistory: "Lịch sử Vương triều",
     filterHeritage: "Di sản & Thi ca",
     filterSpiritual: "Kiến trúc Tâm linh",
     filterFolk: "Tín ngưỡng Dân gian",
+    searchLabel: "Tìm địa danh",
+    menuLabel: "Mở menu",
     emptyResult: "Không tìm thấy địa danh phù hợp với từ khóa của bạn.",
     btnDirections: "Chỉ đường",
     btnReadMore: "Đọc bài viết",
-    footerTitle: "Cẩm Nang Số Di Sản Văn Hóa Ninh Bình",
+    footerTitle: "© 2026 Cẩm Nang Số Di Sản Văn Hóa Ninh Bình",
     footerSub: "Dự án STEM & Quảng bá Du lịch Địa phương",
     mapKicker: "Bản đồ & Lộ trình di chuyển",
     mapTitlePrefix: "Vị trí ",
@@ -40,28 +40,28 @@ const UI_I18N = {
     brandSubtitle: "Cultural & Travel Digital Guide",
     navHome: "Home",
     navDestinations: "Cultural Sites",
-    navAdmin: "Admin",
-    navAdminMobile: "Admin Dashboard",
     navExplore: "Explore Now",
     mobileListLabel: "Heritage Destinations",
     heroBadge: "Digital Heritage & Travel Guide",
     heroTitle: "Discover Hoa Lu Ancient Capital – Heritage of Ninh Binh",
-    heroDesc: "Quickly explore history, architecture, introduction videos, and Google Maps directions to iconic landmarks in Ninh Binh.",
+    heroDesc: "Quickly explore history, architecture, and Google Maps directions to iconic landmarks in Ninh Binh.",
     heroBtnExplore: "Explore Destinations",
     heroBtnStart: "Start with Hoa Lu Ancient Capital →",
     sectionKicker: "Discovery Journey",
     sectionTitle: "Featured Heritage Destinations",
-    sectionDesc: "Select any landmark to explore its history, architecture, video, and Google Maps directions.",
+    sectionDesc: "Select any landmark to explore its history, architecture, and Google Maps directions.",
     searchPlaceholder: "Search destinations (e.g., Hoa Lu, Trang An, Hang Mua...)",
     filterAll: "All",
     filterHistory: "Dynastic History",
     filterHeritage: "Heritage & Poetry",
     filterSpiritual: "Spiritual Architecture",
     filterFolk: "Folk Beliefs",
+    searchLabel: "Search destinations",
+    menuLabel: "Open menu",
     emptyResult: "No destinations matched your search keywords.",
     btnDirections: "Directions",
     btnReadMore: "Read more",
-    footerTitle: "Ninh Binh Cultural Heritage Digital Guide",
+    footerTitle: "© 2026 Ninh Binh Cultural Heritage Digital Guide",
     footerSub: "STEM Project & Local Tourism Promotion",
     mapKicker: "Map & Navigation",
     mapTitlePrefix: "Location of ",
@@ -113,6 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('search-input');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const emptyMsg = document.getElementById('empty-result');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-menu-drawer');
   let activeCategory = 'all';
 
   function renderNavMenus() {
@@ -146,9 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
         item.title, item.title_en,
         item.subtitle, item.subtitle_en,
         item.summary, item.summary_en,
-        item.location, item.location_en
+        item.location, item.location_en,
+        item.categoryLabel, item.categoryLabel_en
       ].filter(Boolean).join(' '));
-      return matchCat && haystack.includes(keyword);
+      return matchCat && keyword.split(/\s+/).every(word => haystack.includes(word));
     });
 
     if (emptyMsg) {
@@ -182,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="font-serif-display text-xl font-bold text-stone-900 mb-2 leading-snug">
               <a href="bai-viet/${safeSlug}.html" class="hover:text-emerald-800 transition">${title}</a>
             </h3>
-            <p class="text-sm text-stone-600 line-clamp-3 mb-4 flex-1 leading-relaxed">${summary}</p>
+            <div class="flex-1 mb-4"><p class="text-sm text-stone-600 line-clamp-3 leading-relaxed">${summary}</p></div>
             <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
               <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.mapQuery || item.title)}"
                  target="_blank" rel="noopener noreferrer"
@@ -308,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (searchInput) {
       searchInput.placeholder = dict.searchPlaceholder;
+      searchInput.setAttribute('aria-label', dict.searchLabel);
     }
 
     document.querySelectorAll('[data-lang-block]').forEach(block => {
@@ -315,8 +319,9 @@ document.addEventListener('DOMContentLoaded', () => {
       block.classList.toggle('hidden', blockLang !== currentLang);
     });
 
-    document.querySelectorAll('.lang-switch-btn').forEach(btn => {
-      const btnLang = btn.getAttribute('data-set-lang');
+    document.querySelectorAll('.lang-switch-btn, [data-lang-btn]').forEach(btn => {
+      const btnLang = btn.getAttribute('data-set-lang') || btn.getAttribute('data-lang-btn');
+      btn.setAttribute('aria-pressed', String(btnLang === currentLang));
       if (btnLang === currentLang) {
         btn.classList.add('bg-emerald-900', 'text-white');
         btn.classList.remove('text-stone-600');
@@ -324,6 +329,14 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.classList.remove('bg-emerald-900', 'text-white');
         btn.classList.add('text-stone-600');
       }
+    });
+
+    if (mobileBtn) mobileBtn.setAttribute('aria-label', dict.menuLabel);
+    // Ảnh trong bài: dùng chú thích theo ngôn ngữ đang chọn làm mô tả ảnh
+    document.querySelectorAll('main figure').forEach(fig => {
+      const img = fig.querySelector('img');
+      const cap = fig.querySelector(`figcaption [data-lang-block="${currentLang}"]`);
+      if (img && cap) img.alt = cap.textContent.trim();
     });
 
     renderNavMenus();
@@ -338,11 +351,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileDrawer = document.getElementById('mobile-menu-drawer');
   if (mobileBtn && mobileDrawer) {
     mobileBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('hidden');
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
     });
   }
 
@@ -363,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  window.setSiteLanguage = applyLanguage;
   applyLanguage(currentLang);
 });
 

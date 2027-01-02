@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Quần thể danh thắng Tràng An – Di Sản Văn Hóa Ninh Bình</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Kỳ quan hang động karst xuyên thủy kết hợp di chỉ khảo cổ người tiền sử hơn 30.000 năm và hệ thống đền phủ linh thiêng thời Đinh – Trần.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Quần thể danh thắng Tràng An – Di Sản Văn Hóa Ninh Bình">
+  <meta property="og:description" content="Kỳ quan hang động karst xuyên thủy kết hợp di chỉ khảo cổ người tiền sử hơn 30.000 năm và hệ thống đền phủ linh thiêng thời Đinh – Trần.">
+  <meta property="og:url" content="https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich/bai-viet/quan-the-danh-thang-trang-an.html">
+  <meta property="og:image" content="https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich/images/02-trang-an.jpg">
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="stylesheet" href="../assets/tailwind.css">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="min-h-screen flex flex-col">
@@ -16,7 +23,7 @@
         <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
         <div>
           <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
-          <span class="font-serif-display font-bold text-lg text-emerald-950 hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
           <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
           <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
         </div>
@@ -33,7 +40,7 @@
             <span data-lang-block="en" class="hidden">Cultural Sites</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block">
+          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block group-focus-within:block">
             <ul id="nav-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-stone-100"></ul>
           </div>
         </div>
@@ -52,7 +59,7 @@
           <button type="button" data-set-lang="vi" class="lang-switch-btn px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
           <button type="button" data-set-lang="en" class="lang-switch-btn px-2 py-0.5 rounded-full text-stone-600">EN</button>
         </div>
-        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu">
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -70,7 +77,7 @@
           <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
           <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
         </a>
-        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-400">
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-500">
           <span data-lang-block="vi">Danh sách địa danh</span>
           <span data-lang-block="en" class="hidden">Heritage Sites</span>
         </p>
@@ -111,7 +118,7 @@
     </header>
 
     <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
-      <img src="../images/02-trang-an.png"
+      <img src="../images/02-trang-an.jpg"
            alt="Quần thể danh thắng Tràng An"
            class="w-full max-h-[480px] object-cover bg-emerald-950"
            onerror="handlePublicFallbackImage(this, 'Quần thể danh thắng Tràng An')">
@@ -133,8 +140,8 @@
           <span data-lang-block="vi">Vị trí địa lý</span>
           <span data-lang-block="en" class="hidden">Location</span>
         </span>
-        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Vùng lõi rộng 6.172 ha thuộc Hoa Lư và lân cận, Ninh Bình</p>
-        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">6,172-hectare core zone in Hoa Lu and surrounding areas, Ninh Binh</p>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Vùng lõi rộng 6.226 ha, tỉnh Ninh Bình</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">6,226-hectare core zone, Ninh Binh Province</p>
       </div>
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
@@ -160,10 +167,10 @@
         <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
       </h2>
       <div data-lang-block="vi" class="space-y-4">
-        <p>Tràng An được các nhà khảo cổ học quốc tế đánh giá là một &#39;bảo tàng địa chất và nhân văn ngoài trời&#39; độc nhất vô nhị. Các cuộc khai quật tại hang Trống, hang Bói, mái đá Ông Hay cho thấy dấu vết cư trú liên tục của con người tiền sử qua nhiều biến động khí hậu lớn từ cuối kỷ Pleistocene sang kỷ Holocene (cách ngày nay từ 30.000 năm đến thời kỳ lịch sử), minh chứng cho sự thích ứng kỳ diệu của cư dân cổ Việt Nam trước mực nước biển dâng.</p>
+        <p>Tràng An được các nhà khảo cổ học quốc tế đánh giá là một “bảo tàng địa chất và nhân văn ngoài trời” độc nhất vô nhị. Các cuộc khai quật tại hang Trống, hang Bói, mái đá Ông Hay cho thấy dấu vết cư trú liên tục của con người tiền sử qua nhiều biến động khí hậu lớn từ cuối kỷ Pleistocene sang kỷ Holocene (cách ngày nay từ 30.000 năm đến thời kỳ lịch sử), minh chứng cho sự thích ứng kỳ diệu của cư dân cổ Việt Nam trước mực nước biển dâng.</p>
       </div>
       <div data-lang-block="en" class="hidden space-y-4">
-        <p>Internationally recognized by archaeologists as a unique &#39;open-air geological and human museum,&#39; Trang An bears continuous traces of prehistoric human habitation. Excavations at Trong Cave, Boi Cave, and Ong Hay Rock Shelter reveal human adaptation across major climatic shifts from the Late Pleistocene to the Holocene (spanning 30,000 years into the historical era), demonstrating remarkable resilience against rising sea levels.</p>
+        <p>Internationally recognized by archaeologists as a unique “open-air geological and human museum,” Trang An bears continuous traces of prehistoric human habitation. Excavations at Trong Cave, Boi Cave, and Ong Hay Rock Shelter reveal human adaptation across major climatic shifts from the Late Pleistocene to the Holocene (spanning 30,000 years into the historical era), demonstrating remarkable resilience against rising sea levels.</p>
       </div>
 
       <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
@@ -183,22 +190,6 @@
         <p>Tran Temple (Trang An): An ancient stone temple founded by King Dinh Tien Hoang to worship Saint Quy Minh Dai Vuong (one of Hoa Lu&#39;s Four Guardian Deities), later restored by King Tran Thai Tong.</p>
       </div>
 
-      <figure class="my-6 rounded-xl overflow-hidden border border-stone-200 bg-white">
-        <img src="../images/02-trang-an-2.jpg"
-             alt="Cảnh quan Quần thể danh thắng Tràng An"
-             class="w-full max-h-[420px] object-cover"
-             onerror="this.closest('figure').style.display='none'">
-        <figcaption class="px-4 py-2.5 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-          <span class="italic">
-            <span data-lang-block="vi">Hệ thống di tích lịch sử – tâm linh hòa quyện giữa lòng Di sản Thế giới Tràng An.</span>
-            <span data-lang-block="en" class="hidden">Historical and spiritual temples nestled within the heart of Trang An World Heritage Site.</span>
-          </span>
-          <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
-            <span data-lang-block="vi">Ảnh / Nguồn: Tư liệu Dự án Di Sản Ninh Bình</span>
-            <span data-lang-block="en" class="hidden">Photo / Source: Ninh Binh Heritage Project Archive</span>
-          </span>
-        </figcaption>
-      </figure>
 
       <!-- Khối Video giới thiệu có chú thích nguồn bản quyền -->
       <figure class="my-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
@@ -217,8 +208,8 @@
             <span data-lang-block="en" class="hidden">Introduction video showcasing the culture and landscape of Trang An Scenic Landscape Complex.</span>
           </span>
           <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
-            <span data-lang-block="vi">Nguồn: Kênh YouTube (ID: ge0KrKhMoCc)</span>
-            <span data-lang-block="en" class="hidden">Source: YouTube Channel (ID: ge0KrKhMoCc)</span>
+            <span data-lang-block="vi">Nguồn: YouTube, video “Khám Phá Tràng An - Ninh Bình”</span>
+            <span data-lang-block="en" class="hidden">Source: YouTube, video “Khám Phá Tràng An - Ninh Bình”</span>
           </span>
         </figcaption>
       </figure>
@@ -278,13 +269,12 @@
         <ul class="space-y-2 text-sm">
           <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
           <li><a href="../index.html#danh-muc" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
-          <li><a href="../admin.html" class="text-stone-500 hover:text-amber-300 transition text-xs"><span data-lang-block="vi">Quản trị nội dung</span><span data-lang-block="en" class="hidden">Content Admin</span></a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
-      <span data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch Ninh Bình.</span>
-      <span data-lang-block="en" class="hidden">Ninh Binh Culture &amp; Tourism Digital Handbook.</span>
+      <span data-lang-block="vi">© 2026 Dự án STEM Cẩm Nang Số Di Sản Văn Hóa Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">© 2026 Ninh Binh Cultural Heritage Digital Guide, a student STEM project.</span>
     </div>
   </footer>
 
