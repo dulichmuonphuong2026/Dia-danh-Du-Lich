@@ -220,5 +220,22 @@ const ARTICLES_DATA = [
     "image": "13-hang-mua.jpg",
     "summary": "Gắn với truyền thuyết vua Trần về thưởng thức múa hát; nổi bật với lối đi mô phỏng Vạn Lý Trường Thành, tượng rồng đá và đầm sen dưới chân núi.",
     "summary_en": "Linked to Tran Dynasty legends of royal dance performances; iconic for its stone stairway, stone dragon summit statue, and blooming lotus pond at the foot of the mountain."
+  },
+  {
+    "id": "14",
+    "slug": "pho-co-hoa-lu",
+    "title": "Phố cổ Hoa Lư",
+    "title_en": "Hoa Lu Old Town",
+    "subtitle": "Điểm đến mới về đêm bên hồ Kỳ Lân, lấy cảm hứng từ văn hóa Đại Việt thế kỷ X",
+    "subtitle_en": "A new evening destination by Ky Lan Lake, inspired by 10th-century Dai Viet culture",
+    "category": "tam-linh",
+    "categoryLabel": "Kiến trúc Tâm linh",
+    "categoryLabel_en": "Spiritual Architecture",
+    "location": "Khu vực núi và hồ Kỳ Lân, phường Hoa Lư, tỉnh Ninh Bình (phường Tân Thành, thành phố Ninh Bình cũ)",
+    "location_en": "Ky Lan Mountain and Lake area, Hoa Lu Ward, Ninh Binh Province (formerly Tan Thanh Ward, Ninh Binh City)",
+    "mapQuery": "Phố cổ Hoa Lư",
+    "image": "14-pho-co-hoa-lu.jpg",
+    "summary": "Khu phố du lịch mới bên hồ Kỳ Lân, khánh thành năm 2022; nổi bật với đèn lồng, thuyền trên hồ, tháp Tứ Ân, các gian hàng làng nghề và những chương trình nghệ thuật về đêm.",
+    "summary_en": "A new tourism quarter by Ky Lan Lake, opened in 2022 and known for its lanterns, boat rides, Tu An Tower, craft stalls, and evening art performances."
   }
 ];
