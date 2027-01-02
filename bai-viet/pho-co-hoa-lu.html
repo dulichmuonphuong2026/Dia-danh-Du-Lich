@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Phố cổ Hoa Lư – Di Sản Văn Hóa Ninh Bình</title>
+  <meta name="description" content="Khu phố du lịch mới bên hồ Kỳ Lân, khánh thành năm 2022; nổi bật với đèn lồng, thuyền trên hồ, tháp Tứ Ân, các gian hàng làng nghề và những chương trình nghệ thuật về đêm.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Phố cổ Hoa Lư – Di Sản Văn Hóa Ninh Bình">
+  <meta property="og:description" content="Khu phố du lịch mới bên hồ Kỳ Lân, khánh thành năm 2022; nổi bật với đèn lồng, thuyền trên hồ, tháp Tứ Ân, các gian hàng làng nghề và những chương trình nghệ thuật về đêm.">
+  <meta property="og:url" content="https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich/bai-viet/pho-co-hoa-lu.html">
+  <meta property="og:image" content="https://dulichmuonphuong2026.github.io/Dia-danh-Du-Lich/images/14-pho-co-hoa-lu.jpg">
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="../index.html" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-emerald-900 text-amber-300 flex items-center justify-center font-serif-display font-bold text-lg shadow">NB</span>
+        <div>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block leading-none" data-lang-block="vi">Di Sản Ninh Bình</span>
+          <span class="font-serif-display font-bold text-lg text-emerald-950 block hidden leading-none" data-lang-block="en">Ninh Binh Heritage</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase" data-lang-block="vi">Cẩm nang Văn hóa &amp; Du lịch</span>
+          <span class="text-[11px] text-stone-500 tracking-wider uppercase hidden" data-lang-block="en">Culture &amp; Tourism Guide</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="../index.html" class="text-sm font-semibold text-emerald-900 hover:text-amber-700 transition">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <div class="relative group">
+          <button class="text-sm font-medium text-stone-700 hover:text-emerald-900 flex items-center gap-1 py-2">
+            <span data-lang-block="vi">Địa danh Văn hóa</span>
+            <span data-lang-block="en" class="hidden">Cultural Sites</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute right-0 mt-0 w-72 bg-white border border-stone-200 rounded-xl shadow-xl p-2 hidden group-hover:block group-focus-within:block">
+            <ul id="nav-dropdown-list" class="max-h-96 overflow-y-auto divide-y divide-stone-100"></ul>
+          </div>
+        </div>
+        <a href="#google-map-section" class="text-sm font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full hover:bg-emerald-100 transition">
+          <span data-lang-block="vi">Bản đồ &amp; Chỉ đường</span>
+          <span data-lang-block="en" class="hidden">Map &amp; Directions</span>
+        </a>
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2.5 py-1 rounded-full bg-emerald-900 text-white transition">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2.5 py-1 rounded-full text-stone-600 hover:text-emerald-900 transition">EN</button>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <div class="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-bold">
+          <button type="button" data-set-lang="vi" class="lang-switch-btn px-2 py-0.5 rounded-full bg-emerald-900 text-white">VI</button>
+          <button type="button" data-set-lang="en" class="lang-switch-btn px-2 py-0.5 rounded-full text-stone-600">EN</button>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-700 hover:bg-stone-100" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-drawer" class="hidden md:hidden bg-white border-t border-stone-200 px-4 py-3 shadow-lg">
+      <div class="flex flex-col gap-1">
+        <a href="../index.html" class="px-3 py-2 font-semibold text-emerald-900 bg-emerald-50 rounded-lg">
+          <span data-lang-block="vi">Trang chủ</span>
+          <span data-lang-block="en" class="hidden">Home</span>
+        </a>
+        <a href="#google-map-section" class="px-3 py-2 font-medium text-amber-800 bg-amber-50 rounded-lg">
+          <span data-lang-block="vi">Xem bản đồ &amp; chỉ đường</span>
+          <span data-lang-block="en" class="hidden">View Map &amp; Directions</span>
+        </a>
+        <p class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-stone-500">
+          <span data-lang-block="vi">Danh sách địa danh</span>
+          <span data-lang-block="en" class="hidden">Heritage Sites</span>
+        </p>
+        <ul id="mobile-nav-list" class="max-h-64 overflow-y-auto space-y-0.5"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+    <nav class="text-xs sm:text-sm text-stone-500 mb-6 flex flex-wrap items-center gap-2">
+      <a href="../index.html" class="hover:text-emerald-900 font-medium">
+        <span data-lang-block="vi">Trang chủ</span>
+        <span data-lang-block="en" class="hidden">Home</span>
+      </a>
+      <span>/</span>
+      <span class="text-amber-800 font-medium">
+        <span data-lang-block="vi">Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Spiritual Architecture</span>
+      </span>
+      <span>/</span>
+      <span class="text-stone-800 font-semibold">
+        <span data-lang-block="vi">Phố cổ Hoa Lư</span>
+        <span data-lang-block="en" class="hidden">Hoa Lu Old Town</span>
+      </span>
+    </nav>
+
+    <header class="mb-6">
+      <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+        <span data-lang-block="vi">Địa danh số 14 • Kiến trúc Tâm linh</span>
+        <span data-lang-block="en" class="hidden">Heritage Site #14 • Spiritual Architecture</span>
+      </span>
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight mb-3">
+        <span data-lang-block="vi">Phố cổ Hoa Lư</span>
+        <span data-lang-block="en" class="hidden">Hoa Lu Old Town</span>
+      </h1>
+      <p class="text-lg text-stone-600 leading-relaxed" data-lang-block="vi">Điểm đến mới về đêm bên hồ Kỳ Lân, lấy cảm hứng từ văn hóa Đại Việt thế kỷ X</p>
+      <p class="text-lg text-stone-600 leading-relaxed hidden" data-lang-block="en">A new evening destination by Ky Lan Lake, inspired by 10th-century Dai Viet culture</p>
+    </header>
+
+    <figure class="mb-8 rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-white">
+      <img src="../images/14-pho-co-hoa-lu.jpg"
+           alt="Phố cổ Hoa Lư"
+           class="w-full max-h-[480px] object-cover bg-emerald-950"
+           onerror="handlePublicFallbackImage(this, 'Phố cổ Hoa Lư')">
+      <figcaption class="px-4 py-3 bg-stone-50 border-t border-stone-200 text-xs sm:text-sm text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="italic">
+          <span data-lang-block="vi">Fan page: Phố cổ Hoa Lư</span>
+          <span data-lang-block="en" class="hidden">Fan page: Phố cổ Hoa Lư</span>
+        </span>
+        <span class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 px-2.5 py-0.5 rounded-full self-start sm:self-auto shrink-0">
+          <span data-lang-block="vi">Ảnh: Cát trắng / Wikimedia Commons, CC BY-SA 4.0</span>
+          <span data-lang-block="en" class="hidden">Photo: Cát trắng / Wikimedia Commons, CC BY-SA 4.0 (resized)</span>
+        </span>
+      </figcaption>
+    </figure>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Vị trí địa lý</span>
+          <span data-lang-block="en" class="hidden">Location</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Khu vực núi và hồ Kỳ Lân, phường Hoa Lư, tỉnh Ninh Bình (phường Tân Thành, thành phố Ninh Bình cũ)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Ky Lan Mountain and Lake area, Hoa Lu Ward, Ninh Binh Province (formerly Tan Thanh Ward, Ninh Binh City)</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Xếp hạng Di sản</span>
+          <span data-lang-block="en" class="hidden">Heritage Status</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Khu phố du lịch – văn hóa mới, khánh thành ngày 27/1/2022 (không phải di tích xếp hạng)</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">A new cultural and tourism quarter, opened on January 27, 2022 (not a listed heritage site)</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+          <span data-lang-block="vi">Thời điểm lý tưởng</span>
+          <span data-lang-block="en" class="hidden">Best Time to Visit</span>
+        </span>
+        <p class="text-sm text-stone-800 font-medium" data-lang-block="vi">Buổi tối, khoảng 18:00 – 21:30; cuối tuần và ngày lễ nhộn nhịp nhất</p>
+        <p class="text-sm text-stone-800 font-medium hidden" data-lang-block="en">Evenings, around 6:00 – 9:30 PM; liveliest on weekends and holidays</p>
+      </div>
+    </div>
+
+    <article class="article-body bg-white rounded-2xl border border-stone-200 p-6 sm:p-10 shadow-sm">
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mb-3 pb-2 border-b border-stone-200">
+        <span data-lang-block="vi">1. Bối cảnh lịch sử và nguồn gốc hình thành</span>
+        <span data-lang-block="en" class="hidden">1. Historical Context and Origins</span>
+      </h2>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Phố cổ Hoa Lư là khu phố du lịch nằm quanh núi và hồ Kỳ Lân, ngay trung tâm phường Hoa Lư. Tuy mang tên “phố cổ”, đây không phải khu phố hình thành từ nhiều thế kỷ trước mà là một không gian mới, do Doanh nghiệp Xây dựng Xuân Trường đầu tư và khánh thành ngày 27/1/2022, sát Tết Nhâm Dần.<br>Khu phố lấy cảm hứng từ văn hóa Đại Việt thế kỷ X, thời Hoa Lư là kinh đô của nhà Đinh và nhà Tiền Lê. Núi Kỳ Lân ở trung tâm khu phố cao hơn 50 m, được xem là một trong “tứ đại danh sơn” của Ninh Bình, cùng với núi Ngọc Mỹ Nhân, núi Non Nước và núi Lớ.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Hoa Lu Old Town is a tourism quarter around Ky Lan Mountain and Ky Lan Lake, in the center of Hoa Lu Ward. Despite its name, it is not a neighborhood that grew up centuries ago. It is a new space developed by Xuan Truong Construction Enterprise and opened on January 27, 2022, just before the Lunar New Year.<br>The quarter draws on Dai Viet culture of the 10th century, when Hoa Lu was the capital of the Dinh and Early Le dynasties. Ky Lan Mountain, at its heart, rises more than 50 m and is regarded as one of the “four great mountains” of Ninh Binh, together with Ngoc My Nhan, Non Nuoc, and Lo.</p>
+      </div>
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        <span data-lang-block="vi">2. Đặc điểm kiến trúc và cảnh quan văn hóa</span>
+        <span data-lang-block="en" class="hidden">2. Architectural Features and Cultural Landscape</span>
+      </h2>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Hồ Kỳ Lân là điểm nhấn của toàn khu. Giữa hồ có tháp Tứ Ân, tỏa sáng khi trời tối. Dưới chân núi là chùa Bạc, một bảo tháp cao 27 m với ba tầng mái, xây bằng đá granite đỏ. Đèn lồng nhiều màu treo dọc phố đi bộ và trên những con thuyền đưa khách dạo quanh hồ.<br>Khu phố có khoảng 80 gian hàng (số liệu tháng 4/2026), phần lớn bán món ăn và đặc sản địa phương, còn lại là đồ thủ công, quà lưu niệm, viết thư pháp và cho thuê trang phục truyền thống. Du khách muốn ngắm toàn cảnh có thể leo các bậc đá lên đỉnh núi Kỳ Lân vào lúc hoàng hôn. Lối đi khá dốc và hẹp nên cần đi chậm.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Ky Lan Lake is the centerpiece of the quarter. Tu An Tower stands in the middle of the lake and lights up after dark. At the foot of the mountain is Bac Pagoda, a 27 m tower with three tiers of roofs, built of red granite. Colorful lanterns hang along the walking street and on the boats that carry visitors around the lake.<br>The quarter has about 80 stalls (as of April 2026). Most sell food and local specialties, while the rest offer handicrafts, souvenirs, calligraphy, and traditional costumes for rent. For a full view, visitors can climb the stone steps to the top of Ky Lan Mountain at sunset. The path is steep and narrow, so take it slowly.</p>
+      </div>
+
+
+
+      <h2 class="font-serif-display text-2xl font-bold text-emerald-950 mt-8 mb-3 pb-2 border-b border-stone-200">
+        <span data-lang-block="vi">3. Giá trị văn hóa – tâm linh tiêu biểu</span>
+        <span data-lang-block="en" class="hidden">3. Cultural and Spiritual Significance</span>
+      </h2>
+      <div data-lang-block="vi" class="space-y-4">
+        <p>Phố cổ Hoa Lư đưa văn hóa truyền thống đến gần du khách trẻ. Buổi tối ở đây có hát xẩm, hát chèo, hòa tấu nhạc cụ dân tộc, trò chơi dân gian và chương trình “Kỳ Lân thi ca” bên hồ. Từ tháng 12/2025, sân khấu Thủy Đình có thêm chương trình xiếc thực cảnh “Anh hùng cờ lau”, kể chuyện Đinh Bộ Lĩnh từ thuở tập trận cờ lau đến khi dẹp loạn 12 sứ quân.<br>Khu phố mở cửa tất cả các ngày trong tuần và không thu vé vào cửa. Đi thuyền trên hồ và xem “Anh hùng cờ lau” cần mua vé riêng. Lịch diễn và giá vé có thể thay đổi, du khách nên hỏi trước khi đến.</p>
+      </div>
+      <div data-lang-block="en" class="hidden space-y-4">
+        <p>Hoa Lu Old Town brings traditional culture closer to young visitors. Evenings here feature xam and cheo singing, traditional instrument ensembles, folk games, and the “Ky Lan Thi Ca” poetry and music program by the lake. Since December 2025, the Thuy Dinh stage has also hosted “Anh Hung Co Lau” (The Reed Flag Hero), a live circus show that follows Dinh Bo Linh from his childhood mock battles with reed flags to his victory over the 12 warlords.<br>The quarter is open every day of the week, and entry is free. Boat rides on the lake and the “Anh Hung Co Lau” show require separate tickets. Schedules and prices may change, so check before you visit.</p>
+      </div>
+    </article>
+
+    <section id="google-map-section"
+             data-map-query="Phố cổ Hoa Lư"
+             data-place-title="Phố cổ Hoa Lư"
+             data-place-title-en="Hoa Lu Old Town">
+    </section>
+
+    <!-- Thanh chuyển bài Trước / Sau (tự động đồng bộ từ assets/data.js qua script.js) -->
+    <div id="article-prev-next" class="mt-8 flex flex-col sm:flex-row items-stretch justify-between gap-4"></div>
+  </main>
+
+  <footer class="bg-emerald-950 text-stone-300 mt-16 border-t border-emerald-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="font-serif-display text-xl font-bold text-white mb-2">
+          <span data-lang-block="vi">Di Sản Văn Hóa Ninh Bình</span>
+          <span data-lang-block="en" class="hidden">Ninh Binh Cultural Heritage</span>
+        </h3>
+        <p class="text-sm text-stone-400 leading-relaxed" data-lang-block="vi">
+          Chuyên trang giới thiệu các địa danh lịch sử, kiến trúc tâm linh và danh thắng tiêu biểu nhất của vùng đất Cố đô Hoa Lư.
+        </p>
+        <p class="text-sm text-stone-400 leading-relaxed hidden" data-lang-block="en">
+          Digital handbook introducing the most iconic historical sites, spiritual architecture, and scenic landscapes of Hoa Lu Ancient Capital.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Khám phá nhanh</span>
+          <span data-lang-block="en" class="hidden">Quick Explore</span>
+        </h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="co-do-hoa-lu.html" class="hover:text-white transition"><span data-lang-block="vi">Cố đô Hoa Lư</span><span data-lang-block="en" class="hidden">Hoa Lu Ancient Capital</span></a></li>
+          <li><a href="quan-the-danh-thang-trang-an.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể danh thắng Tràng An</span><span data-lang-block="en" class="hidden">Trang An Scenic Landscape Complex</span></a></li>
+          <li><a href="chua-bai-dinh.html" class="hover:text-white transition"><span data-lang-block="vi">Quần thể Chùa Bái Đính</span><span data-lang-block="en" class="hidden">Bai Dinh Pagoda Complex</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">
+          <span data-lang-block="vi">Điều hướng</span>
+          <span data-lang-block="en" class="hidden">Navigation</span>
+        </h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../index.html" class="hover:text-white transition"><span data-lang-block="vi">&larr; Quay về Trang chủ</span><span data-lang-block="en" class="hidden">&larr; Back to Home</span></a></li>
+          <li><a href="../index.html#danh-muc" class="hover:text-white transition"><span data-lang-block="vi">Danh mục địa danh</span><span data-lang-block="en" class="hidden">Heritage Directory</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-emerald-900/80 py-4 text-center text-xs text-stone-400">
+      <span data-lang-block="vi">© 2026 Dự án STEM Cẩm Nang Số Di Sản Văn Hóa Ninh Bình.</span>
+      <span data-lang-block="en" class="hidden">© 2026 Ninh Binh Cultural Heritage Digital Guide, a student STEM project.</span>
+    </div>
+  </footer>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
